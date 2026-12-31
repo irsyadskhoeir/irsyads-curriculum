@@ -47,3 +47,19 @@ CREATE TABLE IF NOT EXISTS followups(
  percent INTEGER NOT NULL CHECK(percent BETWEEN 0 AND 100),
  report TEXT NOT NULL
 );
+
+-- Ajuan staf beserta jejaknya. Ditambahkan tanpa mengubah tabel di atas.
+CREATE TABLE IF NOT EXISTS ajuan (
+  id INTEGER PRIMARY KEY,
+  data TEXT NOT NULL CHECK(json_valid(data) AND json_extract(data,'$.id')=id)
+);
+CREATE TABLE IF NOT EXISTS ajuan_log (
+  id INTEGER PRIMARY KEY,
+  ajuan INTEGER NOT NULL REFERENCES ajuan(id),
+  data TEXT NOT NULL CHECK(json_valid(data))
+);
+CREATE INDEX IF NOT EXISTS jejak_ajuan ON ajuan_log(ajuan,id);
+CREATE TABLE IF NOT EXISTS setelan (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  data TEXT NOT NULL CHECK(json_valid(data))
+);

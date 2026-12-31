@@ -31,6 +31,7 @@ Mulai dari [AGENTS.md](AGENTS.md) untuk aturan kerja dan [docs/PETA_SITUS_TAYANG
 | `shared/` | Hak akses, validasi dan perubahan status yang digunakan kedua server |
 | `src/cari.rs`, `src/istilah.json` | Pencarian dan istilah bantu berdasarkan R36a |
 | `src/tim.rs`, `src/presentasi.rs`, `src/profil.rs` | Ruang tim, paparan dan profil Wakakur |
+| `src/ajuan.rs` | Ajuan, laporan dan catatan mengajar; lihat [panduannya](docs/AJUAN.md) |
 | `identitas.css`, `assets/seni/` | Identitas visual, ilustrasi dan animasi |
 | `style.css` | Gaya; warna dan huruf dasarnya dari `assets/tokens.css` |
 
