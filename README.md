@@ -1,76 +1,47 @@
 # Irsyads Curriculum
 
-Sumber baru `curriculum.irsyads.com` dengan Rust, Leptos, dan WebAssembly. Modul ini dipasang di jalur `/kurikulum/`.
+Portal kurikulum MA ICN di jalur `/kurikulum/`. Antarmuka Leptos dikompilasi ke WebAssembly. Server Rust menggunakan Axum dan SQLite. Trunk membuat berkas pemuat WebAssembly secara otomatis. Pengembangan dan pengemasan tidak memerlukan Node.js, React, Remotion, atau kode JavaScript buatan pengembang.
 
-**Status:** fondasi. Situs yang tayang sekarang masih versi lama (HTML dan JavaScript). Repo ini belum terpasang di alamat asli.
+Repositori ini publik. Penayangan ke domain utama merupakan keputusan pemilik. Baca [aturan kerja](AGENTS.md), [panduan layanan](docs/RUANG_TIM.md) dan [peta situs](docs/PETA_SITUS_TAYANG.md).
 
-Mulai dari [AGENTS.md](AGENTS.md) untuk aturan kerja dan [docs/PETA_SITUS_TAYANG.md](docs/PETA_SITUS_TAYANG.md) untuk halaman yang perlu dibangun ulang.
+## Ruang publik dan internal
 
-## Susunan
-
-| Berkas | Isi |
+| Jalur | Fungsi |
 | --- | --- |
-| `content/kalender.json` | Kalender akademik |
-| `content/sop.json` | Buku SOP |
-| `src/data.rs` | Bentuk data dan tes isinya |
-| `src/halaman.rs` | Tampilan setiap halaman |
-| `src/lib.rs` | Alamat halaman, kepala, dan kaki situs |
-| `src/tema.rs` | Tema terang dan gelap |
-| `src/bin/kemas.rs` | Pengemas hasil build |
-| `style.css` | Gaya; warna dan huruf dasarnya dari `assets/tokens.css` |
+| `/kurikulum/` | Beranda, akses cepat dan agenda terdekat menurut waktu Jakarta |
+| `/kurikulum/kalender/` | Kalender yang dapat disaring berdasarkan bulan dan jenis kegiatan |
+| `/kurikulum/sop/` | Pencarian kode, kejadian, bidang atau formulir |
+| `/kurikulum/sop/sop-07/` | Contoh halaman prosedur. Langkah lengkap diambil setelah login |
+| `/kurikulum/pustaka/` | Katalog buku dengan unduhan untuk tim |
+| `/kurikulum/tim/` | Login, akun, pemantauan, pengajuan, tinjauan dan pelaporan |
+| `/kurikulum/paparan/` | Presentasi raker untuk tim dengan navigasi papan ketik |
 
-## Mengisi kalender
-
-```json
-{
-  "tahun": "2026/2027",
-  "status": "usulan",
-  "versi": "contoh",
-  "sumber": "nama dokumen sumber",
-  "kegiatan": [
-    { "mulai": "2026-07-13", "selesai": "2026-07-17", "judul": "Contoh kegiatan", "jenis": "kegiatan", "catatan": "" }
-  ]
-}
-```
-
-- `status`: `belum-ada`, `usulan`, atau `disahkan`.
-- `jenis`: `belajar`, `penilaian`, `libur`, atau `kegiatan`.
-- Urutkan menurut tanggal mulai.
-
-## Mengisi buku SOP
-
-```json
-{
-  "judul": "Buku SOP Bidang Kurikulum",
-  "status": "usulan",
-  "versi": "contoh",
-  "dokumen": [
-    {
-      "kode": "contoh-prosedur",
-      "judul": "Contoh prosedur",
-      "status": "usulan",
-      "ringkasan": "Satu kalimat tentang kegunaannya.",
-      "bagian": [{ "judul": "Langkah", "isi": ["Langkah pertama", "Langkah kedua"] }]
-    }
-  ]
-}
-```
-
-`kode` menjadi alamat, misalnya `/kurikulum/sop/contoh-prosedur/`.
+Kalender memuat 146 entri dari **Kalender Akademik MA ICN 2026/2027, Master v4.3, 30 Desember 2026**. Katalog memuat 47 prosedur berdasarkan **Buku III, R36a**. Keduanya ditandai sebagai usulan. Sebutan arsip, rencana, konfirmasi dan tetap di setiap kegiatan mengikuti bahan sumber. Rincian SOP, formulir, bahan rapat, data kerja serta akun disimpan terpisah dari kode publik.
 
 ## Menjalankan
 
-Perlu Rust dengan target `wasm32-unknown-unknown` dan [Trunk](https://trunkrs.dev).
+Pasang Rust stabil, target WebAssembly, kompiler C untuk SQLite dan Trunk. Versi yang diuji adalah Trunk 0.22.3. Jalankan perintah di akar repositori.
 
 ```sh
+rustup show
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
-trunk serve                      # http://127.0.0.1:4590/kurikulum/
 trunk build --release
-cargo run --bin kemas -- dist rilis
+cargo run --locked --bin kemas -- dist rilis
+cargo build --release --locked -p ruang-kurikulum
+./target/release/ruang-kurikulum init data/akses-awal.txt
+./target/release/ruang-kurikulum serve --local-http
 ```
 
-`rilis` harus folder baru. Hasilnya berkas statis dengan satu berkas HTML untuk setiap alamat.
+Buka http://127.0.0.1:3100/kurikulum/ dan pilih **Masuk tim**. Baca berkas akses secara pribadi. Ganti sandi lalu hapus berkas sementara. Jalankan `init` hanya sekali per basis data dan gunakan folder keluaran baru untuk setiap eksekusi `kemas`. Tanpa paket internal, layanan membuat ruang kerja kosong dan akun dapat mengisi data melalui menu masing-masing.
 
-## Lisensi
+Untuk pengembangan tampilan publik saja, `trunk serve` melayani http://127.0.0.1:4590/kurikulum/. Penggunaan fitur bersama memerlukan server Axum. Jangan menggunakan `dist` sebagai direktori produksi karena alamat halaman dibuat pada langkah `kemas`.
 
-Huruf Plus Jakarta Sans dan Playfair Display memakai SIL Open Font License; teksnya ada di `assets/fonts`. Kode dan isi lain belum diberi lisensi.
+## Perawatan
+
+- Tetapkan jalur di `src/lib.rs` dan `Trunk.toml` secara konsisten. Jalur di server dan tautan aplikasi menggunakan awalan yang sama.
+- Perbarui data publik di `content/kalender.json` dan `content/sop.json` dari sumber yang ditunjuk pemilik. Status yang tersedia adalah `belum-ada`, `usulan`, dan `disahkan`. Urutkan tanggal kalender menurut waktu mulai. Kode SOP menjadi bagian dari URL.
+- Struktur dan uji data ada di `src/data.rs`, penelusuran di `src/cari.rs`. Untuk menguji variasi pencarian tambahan, arahkan `KASUS_SOP` ke berkas JSON lokal berisi pasangan frasa dan nomor SOP. Angka 0 berarti tidak ada kecocokan.
+- Komponen tampilan ada di `src/halaman.rs`, `src/tim.rs` dan `src/presentasi.rs`. Aturan otorisasi berada di `server/src`. Periksa kembali akses semua peran setelah perubahan.
+- Plus Jakarta Sans dan Playfair Display memakai SIL Open Font License di `assets/fonts`. Kode serta isi lainnya belum diberi lisensi.

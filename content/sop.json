@@ -1,6 +1,1183 @@
 {
+  "dokumen": [
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Perencanaan"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 100"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-22",
+        "F-26"
+      ],
+      "judul": "Peninjauan Buku Pedoman",
+      "kata": "revisi buku kurikulum pengesahan perubahan kebijakan tim pengembang",
+      "kode": "sop-01",
+      "ringkasan": "Pedoman perlu ditinjau ulang",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Perencanaan"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 101"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-01"
+      ],
+      "judul": "Penyusunan Perencanaan Proses Pembelajaran",
+      "kata": "modul administrasi buku kerja guru ATP rpp perangkat belum dikumpulkan",
+      "kode": "sop-02",
+      "ringkasan": "Perangkat ajar belum lengkap",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Perencanaan"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 102"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-03",
+        "F-22"
+      ],
+      "judul": "Penyusunan dan Perubahan Jadwal Pelajaran",
+      "kata": "perubahan jadwal tukar jam geser jadwal lintas rombel izin memakai JP jadwal tabrakan",
+      "kode": "sop-03",
+      "ringkasan": "Jadwal pelajaran bentrok",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Perencanaan"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 103"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-03"
+      ],
+      "judul": "Integrasi Kurikulum Formal, Diniyah, dan Tahfidz",
+      "kata": "integrasi tahfiz tahfidz pesantren jam ganda beban asrama",
+      "kode": "sop-04",
+      "ringkasan": "Jadwal diniyah dan pelajaran formal bertumpuk",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Perencanaan"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 104"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-06"
+      ],
+      "judul": "Matrikulasi",
+      "kata": "matrikulasi siswa kelas x tes awal penempatan murid baru",
+      "kode": "sop-05",
+      "ringkasan": "Murid baru perlu pemetaan awal",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 105"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-04"
+      ],
+      "judul": "Pelaksanaan Kegiatan Pembelajaran",
+      "kata": "proses belajar mengajar kbm harian kegiatan kelas jurnal pelajaran",
+      "kode": "sop-06",
+      "ringkasan": "Pelajaran akan dimulai",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 106"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-04",
+        "F-31"
+      ],
+      "judul": "Guru Piket Harian",
+      "kata": "guru belum datang guru terlambat piket jam kosong guru belum masuk tidak ada guru kelas kosong",
+      "kode": "sop-07",
+      "ringkasan": "Kelas kosong saat jam pelajaran",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 107"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-03"
+      ],
+      "judul": "Ketidakhadiran Guru dan Penugasan Guru Pengganti",
+      "kata": "guru tidak masuk guru sakit guru absen guru tidak hadir guru izin guru pengganti guru cuti guru berhalangan",
+      "kode": "sop-08",
+      "ringkasan": "Guru izin atau berhalangan hadir",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 108"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-16"
+      ],
+      "judul": "Dispensasi Guru dan Murid",
+      "kata": "dispensasi kegiatan surat tugas izin tidak ikut pelajaran keluar sekolah",
+      "kode": "sop-09",
+      "ringkasan": "Murid atau guru memerlukan dispensasi",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 109"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02"
+      ],
+      "judul": "Pemberian Tugas dan Pekerjaan Rumah",
+      "kata": "pr pekerjaan rumah tugas menumpuk banyak tugas proyek kuota tugas",
+      "kode": "sop-10",
+      "ringkasan": "Tugas dalam satu hari terlalu banyak",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 110"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-04",
+        "F-05",
+        "F-10",
+        "F-12"
+      ],
+      "judul": "Wali Kelas Bidang Akademik",
+      "kata": "alfa alpa bolos absen sebagian jam kehadiran absensi izin sakit terlambat wali kelas",
+      "kode": "sop-11",
+      "ringkasan": "Murid tidak hadir tanpa keterangan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 111"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-29"
+      ],
+      "judul": "Penggunaan Laboratorium dan Pelaksanaan Praktikum",
+      "kata": "praktikum lab alat rusak keselamatan praktikum pinjam lab",
+      "kode": "sop-12",
+      "ringkasan": "Guru akan memakai laboratorium",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 112"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-03",
+        "F-16"
+      ],
+      "judul": "Pembelajaran di Luar Kelas",
+      "kata": "outing class studi lapangan kunjungan industri pembelajaran luar kelas wisata edukasi",
+      "kode": "sop-13",
+      "ringkasan": "Kelas akan melakukan kunjungan belajar",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 113"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-15",
+        "F-23"
+      ],
+      "judul": "Pengelolaan E-Learning dan Platform Pembelajaran Digital",
+      "kata": "elearning e learning lms akun lupa sandi kelas digital materi daring gangguan platform",
+      "kode": "sop-14",
+      "ringkasan": "Platform pembelajaran bermasalah",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 114"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-03",
+        "F-29",
+        "F-23"
+      ],
+      "judul": "Pelaksanaan Pembelajaran di Luar Jam Kerja",
+      "kata": "konsultasi tambahan les privat kartu pendampingan individual bimbingan tambahan luar jam",
+      "kode": "sop-15",
+      "ringkasan": "Murid perlu bimbingan di luar jam kerja",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Kegiatan belajar"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 115"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-29",
+        "F-03"
+      ],
+      "judul": "Pemesanan Ruang Belajar di Luar Jam Kerja",
+      "kata": "pinjam ruangan booking kelas pesan ruang ruang bentrok fasilitas sarpras",
+      "kode": "sop-16",
+      "ringkasan": "Ruang belajar perlu dipesan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan murid"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 116"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-04",
+        "F-08",
+        "F-25",
+        "F-30",
+        "F-27"
+      ],
+      "judul": "Klinik Pembelajaran dan Belajar Pilihan Terbimbing",
+      "kata": "klinik senin malam belajar pilihan rujukan remedial senin pilihan terbimbing",
+      "kode": "sop-17",
+      "ringkasan": "Murid perlu klinik atau belajar pilihan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan murid"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 118"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "judul": "Belajar Malam Terbimbing",
+      "kata": "belajar malam terbimbing asrama pengakuan jp malam selasa rabu kamis",
+      "kode": "sop-18",
+      "ringkasan": "Sesi malam akan dihitung sebagai jam belajar",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan murid"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 119"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-05",
+        "F-08",
+        "F-12"
+      ],
+      "judul": "Pendampingan Murid Bermasalah Akademik",
+      "kata": "nilai turun masalah akademik tiga kali remedial belum tuntas kesulitan belajar tertinggal bk",
+      "kode": "sop-19",
+      "ringkasan": "Murid tetap kesulitan setelah pendampingan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan murid"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 120"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-19"
+      ],
+      "judul": "Layanan Akademik bagi Murid Sakit Berkepanjangan",
+      "kata": "siswa sakit lama santri sakit dirawat rawat inap opname uks surat dokter murid sakit",
+      "kode": "sop-20",
+      "ringkasan": "Murid sakit berkepanjangan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan murid"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 121"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-04",
+        "F-31"
+      ],
+      "judul": "Pemanggilan Murid dan Pengendalian Akses Gedung Utama",
+      "kata": "panggil siswa keluar kelas pemanggilan anak izin keluar kelas akses gedung resepsionis",
+      "kode": "sop-21",
+      "ringkasan": "Murid dipanggil saat pelajaran",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan murid"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 122"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-26"
+      ],
+      "judul": "Penerimaan Tamu dan Observasi Kelas oleh Pihak Luar",
+      "kata": "tamu kunjungan sekolah observasi pihak luar studi banding rombongan humas",
+      "kode": "sop-22",
+      "ringkasan": "Tamu mengajukan observasi kelas",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 123"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-06",
+        "F-08"
+      ],
+      "judul": "Penilaian Proses dan Hasil Pembelajaran",
+      "kata": "asesmen formatif sumatif nilai bobot kktp tujuan pembelajaran rubrik kisi kisi",
+      "kode": "sop-23",
+      "ringkasan": "Guru perlu menetapkan kriteria penilaian",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 124"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-10",
+        "F-11"
+      ],
+      "judul": "Pengelolaan Aplikasi Penilaian",
+      "kata": "koreksi nilai salah nilai ubah nilai rdm salah input nilai terkunci aplikasi rapor digital leger",
+      "kode": "sop-24",
+      "ringkasan": "Nilai terkunci atau salah input di RDM",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 125"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-06",
+        "F-07",
+        "F-10",
+        "F-14"
+      ],
+      "judul": "Asesmen Sumatif Tengah Semester",
+      "kata": "sts uts pts asesmen sumatif tengah semester soal tengah semester",
+      "kode": "sop-25",
+      "ringkasan": "Panitia menyiapkan ujian tengah semester",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 126"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-06",
+        "F-07",
+        "F-10",
+        "F-14"
+      ],
+      "judul": "Asesmen Sumatif Akhir Semester",
+      "kata": "asas sas uas pas ujian akhir semester ujian akhir tahun jadwal asesmen",
+      "kode": "sop-26",
+      "ringkasan": "Ujian akhir semester perlu dijadwalkan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 127"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-07",
+        "F-08",
+        "F-25"
+      ],
+      "judul": "Asesmen Susulan, Remedial, dan Pengayaan",
+      "kata": "tidak hadir ujian sakit saat ujian ujian susulan remedial remidi pengayaan asesmen ulang",
+      "kode": "sop-27",
+      "ringkasan": "Murid tidak ikut ujian atau perlu remedial",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 128"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-15",
+        "F-18"
+      ],
+      "judul": "Penanganan Kecurangan Akademik dan Penjaminan Integritas Asesmen",
+      "kata": "menyontek mencontek nyontek curang plagiasi plagiat plagiarisme kebocoran soal pakai ai",
+      "kode": "sop-28",
+      "ringkasan": "Ada dugaan kecurangan akademik",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 129"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-16"
+      ],
+      "judul": "Rekognisi Prestasi Berdasarkan Bukti Capaian",
+      "kata": "sertifikat juara medali pengakuan prestasi konversi nilai lomba rekognisi prestasi",
+      "kode": "sop-29",
+      "ringkasan": "Prestasi lomba diajukan untuk nilai",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 130"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-10",
+        "F-11"
+      ],
+      "judul": "Pengolahan dan Pembagian Laporan Hasil Belajar",
+      "kata": "rapot rapor bermasalah pembagian rapor cetak rapor keberatan orang tua komplain nilai rapor tertunda",
+      "kode": "sop-30",
+      "ringkasan": "Rapor belum sah atau ada keberatan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 131"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-05",
+        "F-12",
+        "F-13"
+      ],
+      "judul": "Rapat Pleno Kenaikan Kelas dan Kelulusan",
+      "kata": "pleno naik kelas tidak naik kelas nilai kurang syarat kenaikan prapleno keputusan dewan guru",
+      "kode": "sop-31",
+      "ringkasan": "Kenaikan kelas perlu ditelaah",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 132"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-12",
+        "F-13"
+      ],
+      "judul": "Asesmen Madrasah dan Kelulusan Kelas XII",
+      "kata": "am ujian madrasah kelulusan kelas 12 kelas xii syarat lulus",
+      "kode": "sop-32",
+      "ringkasan": "Kelas XII akan mengikuti Asesmen Madrasah",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 133"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-14"
+      ],
+      "judul": "Asesmen Nasional Berbasis Komputer",
+      "kata": "anbk an tka akmi proktor teknisi asesmen nasional berbasis komputer",
+      "kode": "sop-33",
+      "ringkasan": "Madrasah menyiapkan asesmen nasional",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 134"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-19"
+      ],
+      "judul": "Mutasi Murid Masuk dan Keluar",
+      "kata": "mutasi masuk keluar siswa pindahan pindah sekolah transfer berkas pindah madrasah",
+      "kode": "sop-34",
+      "ringkasan": "Murid pindah sekolah",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 135"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-08"
+      ],
+      "judul": "Asesmen dan Pelaporan Program Tahfidz",
+      "kata": "tahfiz tahfidz hafalan setoran al quran halaqah laporan juz",
+      "kode": "sop-35",
+      "ringkasan": "Capaian tahfidz perlu dilaporkan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 136"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-17"
+      ],
+      "judul": "Penyelenggaraan Program Bahasa Arab dan Bahasa Inggris",
+      "kata": "placement test bahasa arab inggris kelas bahasa pembagian level",
+      "kode": "sop-36",
+      "ringkasan": "Murid perlu penempatan kelompok bahasa",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 137"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-16",
+        "F-26"
+      ],
+      "judul": "Pembinaan Olimpiade dan Kompetisi Akademik",
+      "kata": "osn ksm omi kompetisi akademik seleksi peserta lomba pembinaan olimpiade",
+      "kode": "sop-37",
+      "ringkasan": "Madrasah menyeleksi peserta olimpiade",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 138"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-16"
+      ],
+      "judul": "Kelas Khusus Persiapan Olimpiade dan Karantina Pembinaan",
+      "kata": "karantina lomba pemusatan latihan kelas khusus olimpiade intensif",
+      "kode": "sop-38",
+      "ringkasan": "Peserta lomba akan mengikuti karantina",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 139"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-16"
+      ],
+      "judul": "Izin Latihan Lomba Berkala",
+      "kata": "izin latihan lomba berkala dispensasi lomba jadwal latihan rutin meninggalkan kelas",
+      "kode": "sop-39",
+      "ringkasan": "Latihan lomba memakai jam pelajaran",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 140"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-17"
+      ],
+      "judul": "Studi Lanjut Kelas X–XII dan Alumni",
+      "kata": "jurusan kuliah perguruan tinggi alumni minat karier snbp snbt pilihan mapel prodi",
+      "kode": "sop-40",
+      "ringkasan": "Murid merencanakan studi lanjut",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 141"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-03"
+      ],
+      "judul": "Pembelajaran dan Pesantren Ramadan",
+      "kata": "ramadhan ramadan puasa pesantren kilat jam khusus libur lebaran",
+      "kode": "sop-41",
+      "ringkasan": "Jadwal belajar berubah selama Ramadan",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Layanan khusus"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 142"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-03",
+        "F-19"
+      ],
+      "judul": "Pembelajaran Saat Darurat dan Karantina Kesehatan",
+      "kata": "bencana banjir gempa wabah karantina kesehatan darurat sekolah ditutup pemulangan murid",
+      "kode": "sop-42",
+      "ringkasan": "Keadaan darurat mengganggu pembelajaran",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Guru dan organisasi"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 143"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-20",
+        "F-28"
+      ],
+      "judul": "Pengawasan Kegiatan Pembelajaran",
+      "kata": "supervisi akademik observasi kelas guru penilaian kinerja guru kunjungan supervisor",
+      "kode": "sop-43",
+      "ringkasan": "Kepala Madrasah menjadwalkan supervisi",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Guru dan organisasi"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 144"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-20"
+      ],
+      "judul": "Induksi Guru Baru dan Microteaching",
+      "kata": "orientasi guru baru induksi microteaching praktik mengajar mentor",
+      "kode": "sop-44",
+      "ringkasan": "Guru baru mulai bertugas",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Guru dan organisasi"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 145"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-21"
+      ],
+      "judul": "MGMP Internal dan Pengembangan Keprofesian Berkelanjutan",
+      "kata": "mgmp komunitas belajar kbg pkb pelatihan workshop diseminasi",
+      "kode": "sop-45",
+      "ringkasan": "Guru memerlukan pengembangan profesi",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Guru dan organisasi"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 146"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-24"
+      ],
+      "judul": "Serah Terima Jabatan dan Transisi Penugasan Bidang Kurikulum",
+      "kata": "serah terima jabatan sertijab pergantian tugas alih akses akun inventaris arsip",
+      "kode": "sop-46",
+      "ringkasan": "Ada pergantian penanggung jawab",
+      "status": "usulan"
+    },
+    {
+      "bagian": [
+        {
+          "isi": [
+            "Asesmen dan rapor"
+          ],
+          "judul": "Bidang"
+        },
+        {
+          "isi": [
+            "Buku III, halaman 147"
+          ],
+          "judul": "Rujukan"
+        }
+      ],
+      "formulir": [
+        "F-08",
+        "F-09",
+        "F-12",
+        "F-25"
+      ],
+      "judul": "Penyelenggaraan Semester Pendek",
+      "kata": "sp semester pendek setelah asas peserta sp nilai di bawah standar pemulihan akhir semester",
+      "kode": "sop-47",
+      "ringkasan": "Murid perlu mengikuti Semester Pendek",
+      "status": "usulan"
+    }
+  ],
   "judul": "Buku SOP Bidang Kurikulum",
-  "status": "belum-ada",
-  "versi": "",
-  "dokumen": []
+  "status": "usulan",
+  "versi": "R36a"
 }

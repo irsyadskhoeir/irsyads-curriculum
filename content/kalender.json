@@ -1,7 +1,1030 @@
 {
+  "kegiatan": [
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Kedatangan awal murid dari Indonesia Timur dan wilayah prioritas sesuai pembagian kelompok.",
+      "mulai": "2026-06-20",
+      "selesai": "2026-06-21"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Pengenalan lingkungan madrasah dan awal matrikulasi tahap I.",
+      "mulai": "2026-06-22",
+      "selesai": "2026-06-22"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Tes awal untuk memetakan kesiapan sebelum matrikulasi tahap I.",
+      "mulai": "2026-06-23",
+      "selesai": "2026-06-23"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Pembelajaran matrikulasi tahap I bagi kelompok kedatangan awal.",
+      "mulai": "2026-06-24",
+      "selesai": "2026-06-26"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Matrikulasi tahap I dilanjutkan setelah akhir pekan.",
+      "mulai": "2026-06-29",
+      "selesai": "2026-06-30"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "libur",
+      "judul": "Libur akhir tahun pelajaran.",
+      "mulai": "2026-07-01",
+      "selesai": "2026-07-02"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Tes akhir matrikulasi tahap I.",
+      "mulai": "2026-07-03",
+      "selesai": "2026-07-03"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Kedatangan murid reguler sesuai pengaturan asrama.",
+      "mulai": "2026-07-04",
+      "selesai": "2026-07-05"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Masa Taaruf Siswa Madrasah bagi murid baru.",
+      "mulai": "2026-07-06",
+      "selesai": "2026-07-11"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Matrikulasi tahap II. Pembentukan ekstrakurikuler dan klub bidang studi pukul 16.00 WIB.",
+      "mulai": "2026-07-13",
+      "selesai": "2026-07-17"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Evaluasi dan penutupan rangkaian matrikulasi pekan ini.",
+      "mulai": "2026-07-18",
+      "selesai": "2026-07-18"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Persiapan pembelajaran semester ganjil.",
+      "mulai": "2026-07-19",
+      "selesai": "2026-07-19"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Lanjutan matrikulasi tahap II.",
+      "mulai": "2026-07-20",
+      "selesai": "2026-07-24"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Persiapan administrasi ekstrakurikuler pukul 16.00 WIB.",
+      "mulai": "2026-07-20",
+      "selesai": "2026-07-20"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Pembelajaran reguler dan kegiatan ekstrakurikuler dimulai.",
+      "mulai": "2026-07-27",
+      "selesai": "2026-07-27"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Upacara bendera pukul 06.30–07.00 WIB, dilanjutkan pembelajaran reguler.",
+      "mulai": "2026-08-03",
+      "selesai": "2026-08-03"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Agenda ceramah dan pengajian madrasah.",
+      "mulai": "2026-08-08",
+      "selesai": "2026-08-08"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Upacara Hari Pramuka pukul 06.30–07.00 WIB.",
+      "mulai": "2026-08-14",
+      "selesai": "2026-08-14"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Akhir masa karantina dan awal pesiar sesuai ketentuan asrama.",
+      "mulai": "2026-08-15",
+      "selesai": "2026-08-15"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional memperingati HUT Ke-81 Kemerdekaan Republik Indonesia.",
+      "mulai": "2026-08-17",
+      "selesai": "2026-08-17"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Muhadharah Kubra setelah salat Isya.",
+      "mulai": "2026-08-21",
+      "selesai": "2026-08-21"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Kegiatan Open House madrasah.",
+      "mulai": "2026-08-22",
+      "selesai": "2026-08-22"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Pengumuman Latihan Dasar Kepemimpinan Santri pukul 06.45–07.00 WIB.",
+      "mulai": "2026-08-24",
+      "selesai": "2026-08-24"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Maulid Nabi Muhammad saw. dan agenda peringatan di masjid.",
+      "mulai": "2026-08-25",
+      "selesai": "2026-08-25"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Latihan Dasar Kepemimpinan Santri. Rangkaian kegiatan berlanjut hingga Minggu.",
+      "mulai": "2026-08-28",
+      "selesai": "2026-08-28"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Latihan Dasar Kepemimpinan Santri. Rangkaian kegiatan berlanjut hingga Minggu.",
+      "mulai": "2026-08-29",
+      "selesai": "2026-08-29"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Latihan Dasar Kepemimpinan Santri. Rangkaian kegiatan berlanjut hingga Minggu.",
+      "mulai": "2026-08-30",
+      "selesai": "2026-08-30"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Pembukaan rekrutmen Organisasi Siswa Intra Madrasah (OSIM).",
+      "mulai": "2026-09-01",
+      "selesai": "2026-09-01"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Masa kampanye calon ketua OSIM pada pekan pertama September.",
+      "mulai": "2026-09-02",
+      "selesai": "2026-09-02"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Masa kampanye calon ketua OSIM pada pekan pertama September.",
+      "mulai": "2026-09-03",
+      "selesai": "2026-09-03"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Masa kampanye calon ketua OSIM pada pekan pertama September.",
+      "mulai": "2026-09-04",
+      "selesai": "2026-09-04"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Masa kampanye calon ketua OSIM pada pekan pertama September.",
+      "mulai": "2026-09-05",
+      "selesai": "2026-09-05"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Masa kampanye calon ketua OSIM pada pekan pertama September.",
+      "mulai": "2026-09-06",
+      "selesai": "2026-09-06"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Upacara bendera dan pembelajaran reguler.",
+      "mulai": "2026-09-07",
+      "selesai": "2026-09-07"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Pemilihan ketua OSIM dan MPS.",
+      "mulai": "2026-09-11",
+      "selesai": "2026-09-11"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Muhadharah Kubra.",
+      "mulai": "2026-09-18",
+      "selesai": "2026-09-18"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Rincian kegiatan belajar pada lima hari ini belum terkonfirmasi. STS dimulai pada 28 September.",
+      "mulai": "2026-09-21",
+      "selesai": "2026-09-25"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Sumatif Tengah Semester ganjil.",
+      "mulai": "2026-09-28",
+      "selesai": "2026-09-30"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Menonton film sejarah bersama.",
+      "mulai": "2026-09-30",
+      "selesai": "2026-09-30"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Sumatif Tengah Semester ganjil dan peringatan Hari Kesaktian Pancasila.",
+      "mulai": "2026-10-01",
+      "selesai": "2026-10-01"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Hari terakhir STS ganjil. Kegiatan Malam Syahdu pukul 20.00 WIB.",
+      "mulai": "2026-10-02",
+      "selesai": "2026-10-02"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Upacara bendera dan pembukaan Bulan Bahasa.",
+      "mulai": "2026-10-05",
+      "selesai": "2026-10-05"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Penyampaian rapor tengah semester dan lokakarya kesiswaan.",
+      "mulai": "2026-10-10",
+      "selesai": "2026-10-10"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Muhadharah Kubra.",
+      "mulai": "2026-10-16",
+      "selesai": "2026-10-16"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Peringatan Hari Santri Nasional dan kegiatan keasramaan.",
+      "mulai": "2026-10-22",
+      "selesai": "2026-10-22"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Pembukaan pendaftaran murid baru gelombang I dan pengumpulan berkas.",
+      "mulai": "2026-10-26",
+      "selesai": "2026-10-26"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Upacara Hari Sumpah Pemuda.",
+      "mulai": "2026-10-28",
+      "selesai": "2026-10-28"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Puncak Bulan Bahasa.",
+      "mulai": "2026-10-31",
+      "selesai": "2026-10-31"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Kegiatan pembelajaran di luar kelas.",
+      "mulai": "2026-11-05",
+      "selesai": "2026-11-05"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Upacara Hari Pahlawan. Kelas X mengikuti penyesuaian jadwal pembelajaran.",
+      "mulai": "2026-11-10",
+      "selesai": "2026-11-10"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Pekan murajaah Al-Qur’an bersamaan dengan pembelajaran reguler.",
+      "mulai": "2026-11-16",
+      "selesai": "2026-11-20"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Ujian tahfiz Al-Qur’an sesuai kelompok.",
+      "mulai": "2026-11-23",
+      "selesai": "2026-11-24"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "belajar",
+      "judul": "Peringatan Hari Guru Nasional. Pembelajaran dimulai pukul 12.00 WIB.",
+      "mulai": "2026-11-25",
+      "selesai": "2026-11-25"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Lanjutan ujian tahfiz Al-Qur’an.",
+      "mulai": "2026-11-26",
+      "selesai": "2026-11-27"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Asesmen Sumatif Akhir Semester (ASAS) ganjil dimulai dan berlanjut hingga 9 Desember.",
+      "mulai": "2026-11-30",
+      "selesai": "2026-11-30"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Lanjutan Asesmen Sumatif Akhir Semester ganjil.",
+      "mulai": "2026-12-01",
+      "selesai": "2026-12-04"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Lanjutan asesmen akhir semester ganjil.",
+      "mulai": "2026-12-07",
+      "selesai": "2026-12-09"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Pengumpulan draf karya tulis ilmiah pukul 11.30–12.00 WIB.",
+      "mulai": "2026-12-09",
+      "selesai": "2026-12-09"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Semester pendek (SP) bagi peserta terjadwal. Ujian susulan terpisah dari SP. Rangkaian ujian asrama berlangsung 10–15 Desember.",
+      "mulai": "2026-12-10",
+      "selesai": "2026-12-12"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Rangkaian ujian asrama berlanjut. Tidak ada sesi semester pendek pada tanggal ini.",
+      "mulai": "2026-12-13",
+      "selesai": "2026-12-13"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Sesi semester pendek hari Senin dan rangkaian ujian asrama.",
+      "mulai": "2026-12-14",
+      "selesai": "2026-12-14"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Kegiatan antarkelas.",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-16"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Maraton dan penutupan rangkaian ujian asrama.",
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-15"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Satu Hari Bersama Guru Pamong dan seminar daring Parents Academy pukul 16.00 WIB.",
+      "mulai": "2026-12-17",
+      "selesai": "2026-12-17"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "Presentasi murid dan pembagian rapor daring sesuai jadwal keluarga.",
+      "mulai": "2026-12-18",
+      "selesai": "2026-12-18"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "penilaian",
+      "judul": "ICN Awards, pembagian rapor luring pukul 10.00–12.30 WIB, kemudian kepulangan murid.",
+      "mulai": "2026-12-19",
+      "selesai": "2026-12-19"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "libur",
+      "judul": "Libur semester ganjil.",
+      "mulai": "2026-12-21",
+      "selesai": "2026-12-23"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Natal.",
+      "mulai": "2026-12-24",
+      "selesai": "2026-12-24"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Natal.",
+      "mulai": "2026-12-25",
+      "selesai": "2026-12-25"
+    },
+    {
+      "catatan": "Arsip",
+      "jenis": "kegiatan",
+      "judul": "Batas pendaftaran dan pengumpulan berkas murid baru gelombang I saat libur semester.",
+      "mulai": "2026-12-26",
+      "selesai": "2026-12-26"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Tahun Baru 2027 dalam masa libur semester.",
+      "mulai": "2027-01-01",
+      "selesai": "2027-01-01"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "kegiatan",
+      "judul": "Hari terakhir libur semester murid.",
+      "mulai": "2027-01-02",
+      "selesai": "2027-01-02"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "kegiatan",
+      "judul": "Murid kembali ke asrama sesuai Surat 011 butir 5. Hari Amal Bakti Kementerian Agama.",
+      "mulai": "2027-01-03",
+      "selesai": "2027-01-03"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Awal semester genap, upacara bendera dan pendampingan wali kelas.",
+      "mulai": "2027-01-04",
+      "selesai": "2027-01-04"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Isra Mikraj Nabi Muhammad saw.",
+      "mulai": "2027-01-05",
+      "selesai": "2027-01-05"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Penguatan sains pukul 07.00–08.30 WIB. X.1 Biologi, X.2 Kimia, X.3 Fisika.",
+      "mulai": "2027-01-06",
+      "selesai": "2027-01-06"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Latihan membaca bukti. X.1 pukul 07.00–08.30, X.2 pukul 08.30–10.00 dan X.3 pukul 10.15–11.45 WIB.",
+      "mulai": "2027-01-07",
+      "selesai": "2027-01-07"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Literasi dan numerasi. X.1 dan X.3 melalui Matematika, X.2 melalui Bahasa Indonesia.",
+      "mulai": "2027-01-08",
+      "selesai": "2027-01-08"
+    },
+    {
+      "catatan": "SNMB",
+      "jenis": "penilaian",
+      "judul": "Calon murid gelombang I mengikuti tes potensi akademik berbasis komputer dan psikotes.",
+      "mulai": "2027-01-09",
+      "selesai": "2027-01-09"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Pembelajaran reguler penuh dan pendampingan.",
+      "mulai": "2027-01-11",
+      "selesai": "2027-01-15"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Pemeriksaan hitungan pada jam Matematika di X.2.",
+      "mulai": "2027-01-11",
+      "selesai": "2027-01-11"
+    },
+    {
+      "catatan": "SNMB",
+      "jenis": "penilaian",
+      "judul": "Pengumuman hasil tes potensi akademik gelombang I bagi calon murid.",
+      "mulai": "2027-01-12",
+      "selesai": "2027-01-12"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Guru memeriksa kemajuan belajar dan menawarkan klinik sesuai kebutuhan.",
+      "mulai": "2027-01-18",
+      "selesai": "2027-01-22"
+    },
+    {
+      "catatan": "SNMB",
+      "jenis": "kegiatan",
+      "judul": "Wawancara calon murid gelombang I sesuai undangan panitia.",
+      "mulai": "2027-01-23",
+      "selesai": "2027-01-23"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Nonpeserta belajar bersama guru yang tersedia. Peserta SARL mendapat pemulihan materi yang terlewat.",
+      "mulai": "2027-01-25",
+      "selesai": "2027-01-29"
+    },
+    {
+      "catatan": "SNMB",
+      "jenis": "kegiatan",
+      "judul": "Pemeriksaan kesehatan calon murid gelombang I sesuai jadwal panitia.",
+      "mulai": "2027-01-30",
+      "selesai": "2027-01-30"
+    },
+    {
+      "catatan": "SNMB",
+      "jenis": "kegiatan",
+      "judul": "Pembukaan pendaftaran dan pengumpulan berkas calon murid gelombang II.",
+      "mulai": "2027-02-02",
+      "selesai": "2027-02-02"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Imlek. Kegiatan Muhadharah Kubra menunggu konfirmasi waktu.",
+      "mulai": "2027-02-05",
+      "selesai": "2027-02-05"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Tahun Baru Imlek.",
+      "mulai": "2027-02-06",
+      "selesai": "2027-02-06"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Rencana penyesuaian awal Ramadan. Jam belajar dan kegiatan asrama mengikuti edaran madrasah.",
+      "mulai": "2027-02-08",
+      "selesai": "2027-02-10"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Pembelajaran Ramadan dan Syahrun Ma’al Qur’an.",
+      "mulai": "2027-02-11",
+      "selesai": "2027-02-12"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rencana dua sesi untuk kegiatan Al-Qur’an.",
+      "mulai": "2027-02-11",
+      "selesai": "2027-02-11"
+    },
+    {
+      "catatan": "Konfirmasi",
+      "jenis": "kegiatan",
+      "judul": "Daurah Al-Qur’an. Waktu kegiatan dan kokurikuler menunggu pemberitahuan.",
+      "mulai": "2027-02-13",
+      "selesai": "2027-02-13"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Pembelajaran Ramadan, kegiatan Al-Qur’an dan pesantren kilat.",
+      "mulai": "2027-02-15",
+      "selesai": "2027-02-19"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Pesantren kilat dan penguatan menjelang sumatif tengah semester.",
+      "mulai": "2027-02-22",
+      "selesai": "2027-02-23"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rencana peringatan Nuzulul Qur’an dalam pekan penguatan.",
+      "mulai": "2027-02-24",
+      "selesai": "2027-02-24"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Lanjutan kegiatan Al-Qur’an, pesantren kilat dan persiapan asesmen.",
+      "mulai": "2027-02-25",
+      "selesai": "2027-02-26"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Sumatif Tengah Semester genap.",
+      "mulai": "2027-03-01",
+      "selesai": "2027-03-05"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rencana kajian dan buka puasa bersama.",
+      "mulai": "2027-03-05",
+      "selesai": "2027-03-05"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Awal rencana jeda sekitar Idulfitri. Tunggu surat resmi sebelum mengatur perjalanan.",
+      "mulai": "2027-03-06",
+      "selesai": "2027-03-07"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Hari Suci Nyepi.",
+      "mulai": "2027-03-08",
+      "selesai": "2027-03-08"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Idulfitri.",
+      "mulai": "2027-03-09",
+      "selesai": "2027-03-09"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Idulfitri.",
+      "mulai": "2027-03-10",
+      "selesai": "2027-03-11"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Idulfitri.",
+      "mulai": "2027-03-12",
+      "selesai": "2027-03-12"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rencana jeda madrasah pada akhir pekan.",
+      "mulai": "2027-03-13",
+      "selesai": "2027-03-14"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Idulfitri.",
+      "mulai": "2027-03-15",
+      "selesai": "2027-03-15"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "libur",
+      "judul": "Usulan libur lokal madrasah. Kepastian tanggal kembali mengikuti surat resmi.",
+      "mulai": "2027-03-16",
+      "selesai": "2027-03-19"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Usulan waktu kembali ke asrama setelah Idulfitri. Tunggu pemberitahuan perjalanan.",
+      "mulai": "2027-03-20",
+      "selesai": "2027-03-21"
+    },
+    {
+      "catatan": "Konfirmasi",
+      "jenis": "belajar",
+      "judul": "Rencana halalbihalal dan penyesuaian belajar. Durasi pembelajaran menyusul.",
+      "mulai": "2027-03-22",
+      "selesai": "2027-03-22"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Wafat Yesus Kristus.",
+      "mulai": "2027-03-25",
+      "selesai": "2027-03-25"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Wafat Yesus Kristus. Agenda malam menunggu konfirmasi.",
+      "mulai": "2027-03-26",
+      "selesai": "2027-03-26"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Kebangkitan Yesus Kristus (Paskah).",
+      "mulai": "2027-03-28",
+      "selesai": "2027-03-28"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Upacara bendera dan pembelajaran reguler.",
+      "mulai": "2027-04-05",
+      "selesai": "2027-04-05"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "belajar",
+      "judul": "Penguatan keterampilan untuk persiapan projek sains dan teknologi.",
+      "mulai": "2027-04-12",
+      "selesai": "2027-04-16"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Awal pekan projek dan pameran sains, teknologi, rekayasa dan matematika (STEM).",
+      "mulai": "2027-04-19",
+      "selesai": "2027-04-20"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Projek STEM, upacara Hari Kartini dan pentas seni.",
+      "mulai": "2027-04-21",
+      "selesai": "2027-04-21"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Projek STEM dan kegiatan lingkungan hidup untuk Hari Bumi.",
+      "mulai": "2027-04-22",
+      "selesai": "2027-04-22"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Akhir rangkaian projek dan pameran STEM.",
+      "mulai": "2027-04-23",
+      "selesai": "2027-04-23"
+    },
+    {
+      "catatan": "SNMB",
+      "jenis": "kegiatan",
+      "judul": "Pendaftaran dan pengumpulan berkas calon murid gelombang II ditutup.",
+      "mulai": "2027-04-28",
+      "selesai": "2027-04-28"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Muhadharah Kubra.",
+      "mulai": "2027-04-30",
+      "selesai": "2027-04-30"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Hari Buruh Internasional.",
+      "mulai": "2027-05-01",
+      "selesai": "2027-05-01"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Hari Pendidikan Nasional.",
+      "mulai": "2027-05-02",
+      "selesai": "2027-05-02"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Upacara Hari Pendidikan Nasional.",
+      "mulai": "2027-05-03",
+      "selesai": "2027-05-03"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rencana rihlah ilmiah bagi peserta yang mendapat dispensasi.",
+      "mulai": "2027-05-04",
+      "selesai": "2027-05-05"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Kenaikan Yesus Kristus.",
+      "mulai": "2027-05-06",
+      "selesai": "2027-05-06"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rencana lanjutan rihlah ilmiah. Jadwal peserta menunggu pemberitahuan.",
+      "mulai": "2027-05-07",
+      "selesai": "2027-05-07"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Iduladha.",
+      "mulai": "2027-05-17",
+      "selesai": "2027-05-17"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Iduladha.",
+      "mulai": "2027-05-18",
+      "selesai": "2027-05-18"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Cuti bersama Waisak.",
+      "mulai": "2027-05-19",
+      "selesai": "2027-05-19"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Waisak dan peringatan Hari Kebangkitan Nasional.",
+      "mulai": "2027-05-20",
+      "selesai": "2027-05-20"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Penguatan materi dan klinik menjelang asesmen akhir tahun.",
+      "mulai": "2027-05-24",
+      "selesai": "2027-05-26"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Rencana dua hari pertama Asesmen Sumatif Akhir Semester genap.",
+      "mulai": "2027-05-27",
+      "selesai": "2027-05-28"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Asesmen Sumatif Akhir Semester genap.",
+      "mulai": "2027-05-31",
+      "selesai": "2027-05-31"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Hari Lahir Pancasila. Tidak ada ASAS.",
+      "mulai": "2027-06-01",
+      "selesai": "2027-06-01"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Lanjutan Asesmen Sumatif Akhir Semester genap hingga Jumat, 4 Juni.",
+      "mulai": "2027-06-02",
+      "selesai": "2027-06-04"
+    },
+    {
+      "catatan": "Tetap",
+      "jenis": "libur",
+      "judul": "Libur nasional Tahun Baru Islam.",
+      "mulai": "2027-06-06",
+      "selesai": "2027-06-06"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Verifikasi awal dan pemberitahuan semester pendek secara pribadi.",
+      "mulai": "2027-06-07",
+      "selesai": "2027-06-07"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Semester pendek bagi peserta terverifikasi. Hasilnya diperiksa kembali pada 11 Juni.",
+      "mulai": "2027-06-08",
+      "selesai": "2027-06-11"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Verifikasi hasil semester pendek dan pencatatan kasus tertunda.",
+      "mulai": "2027-06-11",
+      "selesai": "2027-06-11"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Kegiatan antarkelas dan prapleno. Petugas masing-masing kegiatan terpisah.",
+      "mulai": "2027-06-14",
+      "selesai": "2027-06-14"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Lanjutan kegiatan antarkelas dan rencana Panggung Gembira.",
+      "mulai": "2027-06-15",
+      "selesai": "2027-06-17"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "kegiatan",
+      "judul": "Rapat pleno guru. Pengawasan kegiatan murid berlangsung terpisah.",
+      "mulai": "2027-06-15",
+      "selesai": "2027-06-15"
+    },
+    {
+      "catatan": "Konfirmasi",
+      "jenis": "penilaian",
+      "judul": "Pemeriksaan akhir dan pencetakan rapor. Tunggu pemberitahuan resmi.",
+      "mulai": "2027-06-18",
+      "selesai": "2027-06-18"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "penilaian",
+      "judul": "Rencana pembagian rapor yang telah terverifikasi. Wali kelas menghubungi keluarga jika diperlukan tindak lanjut.",
+      "mulai": "2027-06-19",
+      "selesai": "2027-06-19"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "libur",
+      "judul": "Libur akhir tahun pelajaran.",
+      "mulai": "2027-06-21",
+      "selesai": "2027-06-30"
+    },
+    {
+      "catatan": "Rencana",
+      "jenis": "libur",
+      "judul": "Libur akhir tahun pelajaran 2026/2027.",
+      "mulai": "2027-07-01",
+      "selesai": "2027-07-10"
+    }
+  ],
+  "status": "usulan",
+  "sumber": "Kalender Akademik MA ICN, bahan raker 30 Desember 2026",
   "tahun": "2026/2027",
-  "status": "belum-ada",
-  "versi": "",
-  "sumber": "",
-  "kegiatan": []
+  "versi": "Master v4.3"
 }

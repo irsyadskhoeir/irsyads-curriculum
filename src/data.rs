@@ -89,6 +89,10 @@ pub struct Sop {
     pub judul: String,
     pub status: Status,
     pub ringkasan: String,
+    #[serde(default)]
+    pub kata: String,
+    #[serde(default)]
+    pub formulir: Vec<String>,
     pub bagian: Vec<Bagian>,
 }
 

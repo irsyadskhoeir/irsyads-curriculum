@@ -1,0 +1,49 @@
+CREATE TABLE IF NOT EXISTS users(
+ id INTEGER PRIMARY KEY,
+ username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ name TEXT NOT NULL,
+ role TEXT NOT NULL CHECK(role IN ('admin','kepala','wakakur','koordinator','guru')),
+ active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)),
+ must_change INTEGER NOT NULL DEFAULT 1,
+ passhash TEXT NOT NULL,
+ revision INTEGER NOT NULL DEFAULT 1,
+ updated INTEGER NOT NULL DEFAULT (unixepoch())
+);
+CREATE TABLE IF NOT EXISTS sessions(
+ token_hash TEXT PRIMARY KEY,
+ user_id INTEGER NOT NULL REFERENCES users(id),
+ csrf TEXT NOT NULL,
+ expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS session_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS failures(
+ bucket TEXT NOT NULL, stamp INTEGER NOT NULL DEFAULT (unixepoch())
+);
+CREATE INDEX IF NOT EXISTS failure_time ON failures(stamp);
+CREATE TABLE IF NOT EXISTS entries(
+ id INTEGER PRIMARY KEY,
+ kind TEXT NOT NULL CHECK(kind IN ('program','evaluasi','kebutuhan','raker')),
+ code TEXT NOT NULL UNIQUE,
+ data TEXT NOT NULL CHECK(json_valid(data)),
+ source TEXT CHECK(source IS NULL OR json_valid(source)),
+ stage TEXT NOT NULL DEFAULT 'Draf' CHECK(stage IN ('Draf','Diajukan','Perlu revisi','Disetujui')),
+ creator INTEGER REFERENCES users(id),
+ updated_by INTEGER REFERENCES users(id),
+ updated INTEGER NOT NULL DEFAULT (unixepoch()),
+ revision INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX IF NOT EXISTS entries_kind ON entries(kind);
+CREATE TABLE IF NOT EXISTS events(
+ id INTEGER PRIMARY KEY, entry INTEGER REFERENCES entries(id),
+ actor INTEGER NOT NULL REFERENCES users(id),
+ actor_role TEXT NOT NULL, action TEXT NOT NULL,
+ note TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL,
+ snapshot TEXT, stamp INTEGER NOT NULL DEFAULT (unixepoch())
+);
+CREATE INDEX IF NOT EXISTS entry_events ON events(entry,id);
+CREATE TABLE IF NOT EXISTS markers(name TEXT PRIMARY KEY, version INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS followups(
+ entry INTEGER PRIMARY KEY REFERENCES entries(id),
+ percent INTEGER NOT NULL CHECK(percent BETWEEN 0 AND 100),
+ report TEXT NOT NULL
+);

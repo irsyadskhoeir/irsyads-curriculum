@@ -8,3 +8,10 @@ node_modules/
 *.xlsx
 *.docx
 *.pdf
+/data/
+/private/
+/rilis/
+*.sqlite*
+*.db
+*.pem
+/akses*.txt

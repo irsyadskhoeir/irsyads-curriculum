@@ -5,11 +5,11 @@ Situs lama di `https://curriculum.irsyads.com` masih HTML dan JavaScript. Halama
 ## Tahap 1: halaman umum
 
 - [x] Kerangka situs, alamat, tema, dan pengemas
-- [ ] Kalender akademik baru (`kalender.html`), menunggu dokumen dari pemilik
-- [ ] Buku SOP baru, menunggu dokumen dari pemilik
-- [ ] Beranda (`index.html`)
+- [x] Kalender akademik baru dari Master v4.3, status usulan
+- [x] Indeks SOP R36a, rincian dalam paket internal
+- [x] Beranda (`index.html`)
 - [ ] Jadwal mengajar (`jadwal.html`), tanpa nama guru
-- [ ] Dokumen kurikulum (`kom.html`, `buku-kurikulum.html`)
+- [ ] Dokumen kurikulum (katalog selesai, halaman KOM terpisah belum dipindah) (`kom.html`, `buku-kurikulum.html`)
 - [ ] Struktur dan KKTP (`struktur.html`)
 - [ ] Kokurikuler (`kokurikuler.html`)
 - [ ] Program unggulan (`unggulan.html`, `program.html`)
@@ -26,3 +26,7 @@ Jangan mulai sebelum pemilik menetapkan aturan akses dan server.
 - [ ] Asesmen dan bank soal (`asesmen.html`)
 - [ ] Buku kerja guru (`buku-kerja.html`)
 - [ ] Admin kurikulum (`admin.html`)
+
+## Ruang kerja yang ditambahkan
+
+Login staf, program, evaluasi, kebutuhan dan hasil raker menggunakan layanan Rust khusus. Cakupan dan perannya ada di [panduan ruang tim](RUANG_TIM.md). Modul data murid tidak termasuk dalam perubahan ini.
