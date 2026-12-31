@@ -1,0 +1,27 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sayap" x1="0" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffdaa1"/></linearGradient>
+    <linearGradient id="kaca" x2=".25" y2="1"><stop stop-color="#fffbdc"/><stop offset=".48" stop-color="#ffcd65"/><stop offset="1" stop-color="#d8802e"/></linearGradient>
+    <g id="lampion">
+      <path stroke="#ffdf99" d="M0-159V-41M0 28V55" stroke-width="1.2"/>
+      <circle cy="-57" r="3" fill="#eab25e"/><circle cy="-40" r="3.8" stroke="#ffda91" stroke-width="2"/>
+      <path d="M-18-15L0-38 18-15V11L0 33 -18 11Z" fill="#12283c" stroke="#ebbb77" stroke-width="2"/>
+      <path d="M-14-13H14V11H-14Z" fill="url(#kaca)"/>
+      <path d="M-6-15V11M6-15V11M-19-15H19M-18 12H18M-7-17L0-35 7-17M-7 12L0 31 7 12" stroke="#9d6131" stroke-width="2.2"/>
+      <circle cy="47" r="3" fill="#ffe9a2"/><path d="M0 50L4 62 0 67 -4 62Z" fill="#ebbd67"/>
+    </g>
+  </defs>
+  <g opacity=".7" stroke="#ffe6aa" stroke-width=".85">
+    <circle cx="452" cy="165" r="191" stroke-dasharray="1 5" class="kal-orbit"/>
+    <circle cx="452" cy="165" r="200" opacity=".45"/>
+  </g>
+  <g transform="translate(682 81)"><g class="kal-lampu"><use href="#lampion"/></g></g>
+  <g transform="translate(742 35) scale(.7)"><g class="kal-lampu kedua"><use href="#lampion"/></g></g>
+  <path class="kal-jejak" d="M18 205C80 90 189 236 195 150C200 95 123 111 150 160C180 206 269 154 302 98" stroke="#ffdf92" stroke-opacity=".82" stroke-width="1.65" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <g class="kal-pesawat">
+    <path d="M271 70L367 34 317 117 307 87Z" fill="url(#sayap)"/>
+    <path d="M307 87L294 108 296 82 367 34Z" fill="#bc792f"/>
+    <path d="M294 108L307 87 312 99Z" fill="#825127"/>
+    <path d="M274 70L367 34 296 82Z" fill="#fffbea"/>
+  </g>
+</svg>

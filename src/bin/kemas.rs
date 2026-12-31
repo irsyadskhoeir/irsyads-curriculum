@@ -72,7 +72,15 @@ fn main() -> Result<(), Box<dyn Error>> {
         } else {
             kepala
         };
-        fs::write(tempat.join("index.html"), kerangka.replace(&judul, &kepala))?;
+        let mut halaman = kerangka.replace(&judul, &kepala);
+        if *h == Halaman::Kalender {
+            halaman = halaman.replacen(
+                "</head>",
+                r#"<link rel="icon" type="image/png" href="/kurikulum/seni/icn.png"></head>"#,
+                1,
+            );
+        }
+        fs::write(tempat.join("index.html"), halaman)?;
     }
     let hilang = format!(
         "<title>{}</title><meta name=\"robots\" content=\"noindex\">",
