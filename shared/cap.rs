@@ -61,6 +61,12 @@ pub fn periksa_pdf(bytes: &[u8]) -> Result<u32, &'static str> {
     if !bytes.starts_with(b"%PDF-") {
         return Err("Berkas harus berupa PDF yang diawali %PDF-.");
     }
+    // Menulis ulang berkas akan merusak tanda tangan digital yang sudah ada.
+    if bytes.windows(10).any(|w| w == b"/ByteRange") {
+        return Err(
+            "PDF ini sudah bertanda tangan digital. Unggah versi tanpa tanda tangan digital.",
+        );
+    }
     let doc = Document::load_mem(bytes).map_err(|_| "Berkas PDF rusak atau tidak dapat dibaca.")?;
     if doc.is_encrypted() || doc.trailer.get(b"Encrypt").is_ok() {
         return Err("PDF terenkripsi tidak didukung.");
@@ -137,9 +143,12 @@ fn cari_warisan<'a>(doc: &'a Document, mut id: ObjectId, key: &[u8]) -> Option<&
     None
 }
 
-fn media_box_halaman(doc: &Document, page_id: ObjectId) -> [f64; 4] {
+/// Kotak yang tampak di layar: `CropBox` bila ada, selain itu `MediaBox`.
+fn kotak_halaman(doc: &Document, page_id: ObjectId) -> [f64; 4] {
     let fallback = [0.0, 0.0, A4_W, A4_H];
-    let Some(Object::Array(arr)) = cari_warisan(doc, page_id, b"MediaBox") else {
+    let Some(Object::Array(arr)) =
+        cari_warisan(doc, page_id, b"CropBox").or_else(|| cari_warisan(doc, page_id, b"MediaBox"))
+    else {
         return fallback;
     };
     if arr.len() < 4 {
@@ -372,7 +381,7 @@ fn pasang_cap_halaman(
     font_reg: ObjectId,
     font_italic: ObjectId,
 ) -> Result<(), &'static str> {
-    let [x0, y0, x1, y1] = media_box_halaman(doc, page_id);
+    let [x0, y0, x1, y1] = kotak_halaman(doc, page_id);
     let raw_w = x1 - x0;
     let raw_h = y1 - y0;
     let rotate = rotate_halaman(doc, page_id);
@@ -424,7 +433,11 @@ fn pasang_cap_halaman(
         .and_then(Object::as_dict)
         .ok()
         .and_then(|d| d.get(b"Contents").ok())
-        .cloned();
+        // Rujukan ke larik harus dibuka; larik di dalam larik tidak sah.
+        .map(|o| match doc.dereference(o) {
+            Ok((_, a @ Object::Array(_))) => a.clone(),
+            _ => o.clone(),
+        });
     let new_contents = match existing {
         Some(Object::Reference(orig_id)) => {
             let q_id = doc.add_object(Stream::new(dictionary! {}, b"q\n".to_vec()));
@@ -926,9 +939,42 @@ mod tests {
             let ulang = Document::load_mem(&akhir).unwrap();
             assert_eq!(ulang.get_pages().len(), 3, "rotate={deg}");
             let p2 = ulang.get_pages()[&2];
-            assert_eq!(media_box_halaman(&ulang, p2), [20.0, 20.0, 615.28, 861.89]);
+            assert_eq!(kotak_halaman(&ulang, p2), [20.0, 20.0, 615.28, 861.89]);
             assert_eq!(rotate_halaman(&ulang, p2), deg as i32);
         }
+    }
+
+    #[test]
+    fn cropbox_dan_rujukan_larik_isi() {
+        let mut doc = Document::load_mem(&buat_pdf_uji(1, false, None, false)).unwrap();
+        let hal = doc.get_pages()[&1];
+        let isi = doc.get_dictionary(hal).unwrap().get(b"Contents").unwrap();
+        let larik = Object::Array(vec![isi.clone()]);
+        let larik = doc.add_object(larik);
+        let kotak = [50, 60, 450, 660].map(Object::Integer).to_vec();
+        let hal_isi = doc.get_object_mut(hal).unwrap().as_dict_mut().unwrap();
+        hal_isi.set("Contents", Object::Reference(larik));
+        hal_isi.set("CropBox", kotak);
+        let mut asal = Vec::new();
+        doc.save_to(&mut asal).unwrap();
+        let ulang = Document::load_mem(&bubuhkan(&asal, &data_cap_uji(1)).unwrap()).unwrap();
+        let hal = ulang.get_pages()[&1];
+        assert_eq!(kotak_halaman(&ulang, hal), [50.0, 60.0, 450.0, 660.0]);
+        let isi = ulang.get_dictionary(hal).unwrap().get(b"Contents").unwrap();
+        for o in isi.as_array().unwrap() {
+            assert!(ulang.dereference(o).unwrap().1.as_stream().is_ok());
+        }
+    }
+
+    #[test]
+    fn pdf_bertanda_tangan_digital_ditolak() {
+        let mut asal = buat_pdf_uji(1, false, None, false);
+        asal.extend_from_slice(b"\n% /ByteRange [0 1 2 3]\n");
+        assert!(
+            periksa_pdf(&asal)
+                .unwrap_err()
+                .contains("bertanda tangan digital")
+        );
     }
 
     #[test]

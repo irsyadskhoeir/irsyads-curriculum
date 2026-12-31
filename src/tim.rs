@@ -22,7 +22,7 @@ const JENIS: [(&str, &str); 4] = [
     ("kebutuhan", "Kebutuhan"),
     ("raker", "Hasil raker"),
 ];
-fn peran(k: &str) -> &'static str {
+pub fn peran(k: &str) -> &'static str {
     PERAN.iter().find(|v| v.0 == k).map_or("Tim", |v| v.1)
 }
 fn nama(k: &str) -> &'static str {
@@ -37,10 +37,10 @@ fn taut(k: &str) -> String {
 fn lihat(v: &Value) -> String {
     format!("{}&id={}", taut(&teks(&v["kind"])), v["id"])
 }
-fn user() -> Value {
+pub fn user() -> Value {
     expect_context::<Sinyal>().get_untracked()["user"].clone()
 }
-fn pesan(k: &str) -> AnyView {
+pub fn pesan(k: &str) -> AnyView {
     view! {
         <p class="panel" role="status">
             {k.to_string()}
@@ -49,14 +49,14 @@ fn pesan(k: &str) -> AnyView {
     .into_any()
 }
 #[derive(Clone, Copy)]
-struct Aksi {
-    sibuk: RwSignal<bool>,
+pub struct Aksi {
+    pub sibuk: RwSignal<bool>,
     gagal: RwSignal<String>,
     respons: Sinyal,
     sesi: Sinyal,
 }
 impl Aksi {
-    fn baru() -> Self {
+    pub fn baru() -> Self {
         Self {
             sibuk: RwSignal::new(false),
             gagal: RwSignal::new(String::new()),
@@ -64,7 +64,8 @@ impl Aksi {
             sesi: expect_context::<Sinyal>(),
         }
     }
-    fn kirim(self, url: &str, payload: Value, tujuan: &str) {
+    /// Tujuan kosong memuat ulang halaman. `{id}` diganti nomor hasil simpan.
+    pub fn kirim(self, url: &str, payload: Value, tujuan: &str) {
         if self.sibuk.get_untracked() {
             return;
         }
@@ -83,7 +84,7 @@ impl Aksi {
                 Ok(_) if to.is_empty() => {
                     let _ = window().location().reload();
                 }
-                Ok(_) => alih(&to),
+                Ok(v) => alih(&to.replace("{id}", &v["id"].to_string())),
                 Err(e) => {
                     self.gagal.set(e);
                     self.sibuk.set(false);
@@ -91,7 +92,7 @@ impl Aksi {
             }
         });
     }
-    fn status(self) -> impl IntoView {
+    pub fn status(self) -> impl IntoView {
         view! {
             <div aria-live="polite" class="error">
                 {move || if self.sibuk.get() { "Menyimpan…".into() } else { self.gagal.get() }}
@@ -109,12 +110,20 @@ fn sandi(ganti: bool, wajib: bool) -> AnyView {
         let f = formulir(&e);
         let pw = isi(&f, "password");
         let kembali = param("kembali");
+        let lokasi = window().location();
         let tujuan = if kembali.starts_with(TIM.trim_end_matches("tim/"))
             && !kembali.contains(['\\', '\r', '\n'])
         {
-            &kembali
+            kembali
+        } else if lokasi.pathname().unwrap_or_default() == TIM {
+            TIM.into()
         } else {
-            TIM
+            // Halaman selain ruang tim dibuka lagi setelah sandi diganti.
+            format!(
+                "{}{}",
+                lokasi.pathname().unwrap_or_default(),
+                lokasi.search().unwrap_or_default()
+            )
         };
         if ganti {
             let baru = isi(&f, "new");
@@ -125,7 +134,7 @@ fn sandi(ganti: bool, wajib: bool) -> AnyView {
             a.kirim(
                 "password",
                 json!({"current":pw,"new_password":baru}),
-                tujuan,
+                &tujuan,
             );
         } else {
             a.kirim(
@@ -220,6 +229,15 @@ fn sandi(ganti: bool, wajib: bool) -> AnyView {
     }.into_any()
 }
 pub fn ruang() -> AnyView {
+    gerbang(|| {
+        if param("b") == "sandi" {
+            return sandi(true, false);
+        }
+        dasbor()
+    })
+}
+/// Meminta masuk atau ganti sandi sebelum menampilkan ruang internal.
+pub fn gerbang(tampil: fn() -> AnyView) -> AnyView {
     let sesi = expect_context::<Sinyal>();
     view! {
         {move || {
@@ -236,23 +254,36 @@ pub fn ruang() -> AnyView {
             if s["user"]["must_change"] == true {
                 return sandi(true, true);
             }
-            if param("b") == "sandi" {
-                return sandi(true, false);
-            }
-            dasbor()
+            tampil()
         }}
     }
     .into_any()
 }
-#[expect(
-    clippy::too_many_lines,
-    reason = "Satu templat Leptos dengan setiap elemen dan atribut pada baris terpisah"
-)]
-fn dasbor() -> AnyView {
+pub fn toolbar() -> impl IntoView {
     let me = user();
     let role = teks(&me["role"]);
-    let admin = role == "admin";
     let a = Aksi::baru();
+    view! {
+        <div class="toolbar">
+            <strong>
+                {if me["name"] == peran(&role) {
+                    format!("@{}", teks(&me["username"]))
+                } else {
+                    teks(&me["name"])
+                }}" · "{peran(&role)}
+            </strong>
+            <a href=crate::Halaman::Ajuan.jalur()>"Ajuan"</a>
+            <a href=crate::Halaman::Ttd.jalur()>"Tanda tangan"</a>
+            <a href=TIM>"Pantau bersama"</a>
+            {(role == "admin").then(|| view! { <a href=taut("akun")>"Kelola akun"</a> })}
+            <a href=taut("sandi")>"Ganti sandi"</a>
+            <button on:click=move |_| a.kirim("logout", json!({}), TIM)>"Keluar"</button>
+        </div>
+        {a.status()}
+    }
+}
+fn dasbor() -> AnyView {
+    let admin = user()["role"] == "admin";
     let board = api::ambil("api/board");
     let tab = param("b");
     let utama = tab.is_empty() || tab == "pantau";
@@ -263,20 +294,7 @@ fn dasbor() -> AnyView {
     let filter = Filter::baru();
     provide_context(filter);
     view! {
-        <div class="toolbar">
-            <strong>
-                {if me["name"] == peran(&role) {
-                    format!("@{}", teks(&me["username"]))
-                } else {
-                    teks(&me["name"])
-                }}" · "{peran(&role)}
-            </strong>
-            <a href=TIM>"Pantau bersama"</a>
-            {admin.then(|| view! { <a href=taut("akun")>"Kelola akun"</a> })}
-            <a href=taut("sandi")>"Ganti sandi"</a>
-            <button on:click=move |_| a.kirim("logout", json!({}), TIM)>"Keluar"</button>
-        </div>
-        {a.status()}
+        {toolbar()}
         <div class="error">{move || offline.get()}</div>
         {move || {
             let data = board.get();

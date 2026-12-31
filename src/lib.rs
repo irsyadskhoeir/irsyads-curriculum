@@ -1,4 +1,5 @@
 //! Irsyads Curriculum. Modul ini dipasang di jalur `/kurikulum/`.
+mod ajuan;
 mod api;
 mod cari;
 pub mod data;
@@ -24,6 +25,7 @@ pub enum Halaman {
     Sunting,
     Pustaka,
     Tim,
+    Ajuan,
     Ttd,
     Cek,
     Paparan,
@@ -49,6 +51,7 @@ impl Halaman {
             ["kalender"] => Self::Kalender,
             ["pustaka"] => Self::Pustaka,
             ["tim"] => Self::Tim,
+            ["ajuan"] => Self::Ajuan,
             ["ttd"] => Self::Ttd,
             ["cek"] => Self::Cek,
             ["paparan"] => Self::Paparan,
@@ -67,6 +70,7 @@ impl Halaman {
             Self::Kalender => format!("{DASAR}/kalender/"),
             Self::Pustaka => format!("{DASAR}/pustaka/"),
             Self::Tim => format!("{DASAR}/tim/"),
+            Self::Ajuan => format!("{DASAR}/ajuan/"),
             Self::Ttd => format!("{DASAR}/ttd/"),
             Self::Cek => format!("{DASAR}/cek/"),
             Self::Paparan => format!("{DASAR}/paparan/"),
@@ -84,6 +88,7 @@ impl Halaman {
             Self::Kalender => "Kalender akademik, Irsyads Curriculum".into(),
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
+            Self::Ajuan => "Ajuan · Irsyads Curriculum".into(),
             Self::Ttd => "Tanda tangan · Irsyads Curriculum".into(),
             Self::Cek => "Periksa dokumen · Irsyads Curriculum".into(),
             Self::Paparan => "Raker · Irsyads Curriculum".into(),
@@ -115,6 +120,7 @@ impl Halaman {
             Self::Sop,
             Self::Pustaka,
             Self::Tim,
+            Self::Ajuan,
             Self::Ttd,
             Self::Cek,
             Self::Paparan,
@@ -147,7 +153,7 @@ fn App() -> impl IntoView {
         (Halaman::Kalender, "Kalender"),
         (Halaman::Sop, "Cari SOP"),
         (Halaman::Pustaka, "Pustaka"),
-        (Halaman::Ttd, "Tanda tangan"),
+        (Halaman::Ajuan, "Ajuan"),
         (Halaman::Paparan, "Raker"),
         (Halaman::Wakakur, "Wakakur"),
     ]

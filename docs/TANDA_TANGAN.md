@@ -13,14 +13,14 @@ Ini **tanda tangan elektronik internal madrasah, bukan tanda tangan tersertifika
 `Draf` → `Menunggu` → `Selesai`. Jalan lain: `Ditolak` (oleh penanda tangan, wajib beralasan) dan `Dibatalkan` (oleh pembuat, hanya sebelum `Selesai`).
 
 1. **Buat.** Judul (3–160 huruf), jenis, rujukan ajuan opsional (misalnya `AJ-0007`), dan 1–6 penanda tangan berurutan. Setiap penanda: id akun aktif dan sebutan jabatan (2–80 huruf). Satu akun hanya sekali.
-2. **Unggah PDF**, paling besar 5 MB, diawali `%PDF-`, tidak terenkripsi, paling banyak 60 halaman. Server menghitung SHA-256. Berkas hanya dapat diganti selama `Draf`.
+2. **Unggah PDF**, paling besar 5 MB, diawali `%PDF-`, tidak terenkripsi, belum bertanda tangan digital, paling banyak 60 halaman. Server menghitung SHA-256. Berkas hanya dapat diganti selama `Draf`.
 3. **Kirim.** Isi dan berkas terkunci. Giliran jatuh ke penanda pertama.
 4. **Tanda tangan.** Hanya akun yang mendapat giliran. Kirim: `revision`, `sha256` dokumen yang dibaca, `password` (diperiksa ulang di server lewat `check_password`), `setuju: true`, `goresan`, dan `letak`. Server menolak bila revisi atau hash berbeda.
 5. **Selesai.** Setelah tanda tangan terakhir, server membuat PDF akhir, menghitung SHA-256-nya, dan menyimpannya di R2.
 
 ## Goresan berupa garis, bukan gambar
 
-Tanda tangan disimpan sebagai garis vektor: paling banyak 40 garis dan 1.500 titik, setiap titik `[x, y]` bilangan bulat 0–1000. Total JSON paling besar 24 KB. Garis digambar di PDF sebagai lintasan. Dengan cara ini tidak ada dekoder gambar, hasil tetap tajam, dan ukuran permintaan kecil. Goresan **tidak** disimpan untuk dipakai ulang pada dokumen lain.
+Tanda tangan disimpan sebagai garis vektor: paling banyak 40 garis dan 1.500 titik, setiap titik `[x, y]` bilangan bulat 0–1000. Total JSON paling besar 24 KB. Garis digambar di PDF sebagai lintasan. Dengan cara ini tidak ada dekoder gambar, hasil tetap tajam, dan ukuran permintaan kecil. Goresan **tidak** disimpan untuk dipakai ulang pada dokumen lain, dan dihapus dari basis data saat dokumen selesai, ditolak, atau dibatalkan.
 
 ## Letak
 

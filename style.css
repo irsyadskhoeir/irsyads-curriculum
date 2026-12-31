@@ -355,3 +355,14 @@ output{display:block;padding:12px;background:var(--surface);font-family:monospac
 .gulir{overflow-x:auto}
 .gulir table{width:100%;font-size:15px;border-collapse:collapse}
 .gulir td,.gulir th{min-width:125px;padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+/* Ajuan */
+.toolbar{margin-bottom:18px}
+.aksi+.panel{margin-top:22px}
+.kelompok{font-size:22px;margin:32px 0 14px}
+.pilihan .panel{display:block}
+.pilihan .panel:hover{border-color:var(--primary)}
+.pilihan p,.petunjuk{color:var(--muted);font-size:14px}
+.pilihan p{margin:8px 0 0}
+.kabari,.putusan{margin-top:18px}
+.tersimpan{background:var(--soft)}
+@media print{.kepala,footer,.toolbar,.balik,.aksi,.kabari,.putusan,.tersimpan,.lewati{display:none!important}.detail{display:block}.panel{box-shadow:none;break-inside:avoid}}

@@ -294,6 +294,13 @@ pub fn buat_dokumen(
     })
 }
 
+/// Goresan hanya disimpan selama dokumen masih menunggu tanda tangan berikutnya.
+pub fn hapus_goresan(doc: &mut DokumenTtd) {
+    for p in &mut doc.penanda {
+        p.goresan = None;
+    }
+}
+
 pub fn terapkan_aksi(
     db: &impl TtdLookup,
     u: &User,
@@ -428,6 +435,7 @@ pub fn terapkan_aksi(
                 p.waktu = Some(waktu);
                 p.alasan.clone_from(&alasan);
             }
+            hapus_goresan(doc);
             doc.tahap = "Ditolak".into();
             doc.giliran = None;
             doc.alasan.clone_from(&alasan);
@@ -454,6 +462,7 @@ pub fn terapkan_aksi(
                 500,
                 "Alasan pembatalan maksimal 500 huruf.",
             )?;
+            hapus_goresan(doc);
             doc.tahap = "Dibatalkan".into();
             doc.giliran = None;
             doc.alasan.clone_from(&alasan);
@@ -834,6 +843,31 @@ mod tests {
     }
 
     #[test]
+    fn goresan_dihapus_bila_ditolak_atau_dibatalkan() {
+        let db = db_uji();
+        for (aksi, pelaku) in [("tolak", 2), ("batal", 0)] {
+            let mut doc = buat_dua_penanda(&db);
+            pasang_berkas(&mut doc);
+            doc.tahap = "Menunggu".into();
+            doc.giliran = Some(1);
+            doc.penanda[0].goresan = Some(goresan_sah());
+            doc.penanda[1].user_id = db.users[pelaku].id;
+            let req = AksiTtd {
+                aksi: aksi.into(),
+                revision: doc.revisi,
+                sha256: None,
+                password: None,
+                setuju: None,
+                goresan: None,
+                letak: None,
+                alasan: Some("Perlu diperbaiki".into()),
+            };
+            assert!(terapkan_aksi(&db, &db.users[pelaku], &mut doc, req, 1).is_ok());
+            assert!(doc.penanda.iter().all(|p| p.goresan.is_none()));
+        }
+    }
+
+    #[test]
     fn revisi_lama_dan_hash_berbeda() {
         let db = db_uji();
         let mut doc = buat_dua_penanda(&db);
@@ -1096,7 +1130,6 @@ mod tests {
         let detail = detail_untuk(&doc, &logs, &db.users[0]);
         assert_eq!(detail["jejak_utuh"], true);
         assert_eq!(MAX_PDF_BYTES, 5 * 1024 * 1024);
-        assert_eq!(MAX_PDF_HALAMAN, 60);
 
         // Mengubah isi log harus merusak verifikasi rantai
         logs[0].catatan = "diubah".into();

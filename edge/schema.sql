@@ -28,6 +28,22 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS timeline ON events(entry,id);
 CREATE TABLE IF NOT EXISTS initialized (id INTEGER PRIMARY KEY CHECK(id=1));
+
+-- Ajuan staf beserta jejaknya. Ditambahkan tanpa mengubah tabel di atas.
+CREATE TABLE IF NOT EXISTS ajuan (
+  id INTEGER PRIMARY KEY,
+  data TEXT NOT NULL CHECK(json_valid(data) AND json_extract(data,'$.id')=id)
+);
+CREATE TABLE IF NOT EXISTS ajuan_log (
+  id INTEGER PRIMARY KEY,
+  ajuan INTEGER NOT NULL REFERENCES ajuan(id),
+  data TEXT NOT NULL CHECK(json_valid(data))
+);
+CREATE INDEX IF NOT EXISTS jejak_ajuan ON ajuan_log(ajuan,id);
+CREATE TABLE IF NOT EXISTS setelan (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  data TEXT NOT NULL CHECK(json_valid(data))
+);
 CREATE TABLE IF NOT EXISTS ttd (
   id INTEGER PRIMARY KEY,
   kode TEXT NOT NULL UNIQUE,

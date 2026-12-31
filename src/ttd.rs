@@ -2,7 +2,6 @@
 use crate::{
     api::{self, alih, baris, formulir, isi, param, teks, Sinyal},
     visual::{ikon, kepala},
-    Halaman,
 };
 use gloo_net::http::Request;
 use leptos::{ev, prelude::*, task::spawn_local};
@@ -38,11 +37,21 @@ const POSISI_9: [(&str, f64, f64); 9] = [
     ("Kanan bawah", 0.64, 0.78),
 ];
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// Setiap baris punya sinyal sendiri, supaya mengetik tidak menggambar ulang daftar.
+#[derive(Clone, Copy)]
 struct BarisPenanda {
     kunci: usize,
-    user_id: String,
-    jabatan: String,
+    user_id: RwSignal<String>,
+    jabatan: RwSignal<String>,
+}
+impl BarisPenanda {
+    fn baru(kunci: usize) -> Self {
+        Self {
+            kunci,
+            user_id: RwSignal::new(String::new()),
+            jabatan: RwSignal::new(String::new()),
+        }
+    }
 }
 
 fn label_jenis(k: &str) -> &'static str {
@@ -54,7 +63,7 @@ fn label_jenis(k: &str) -> &'static str {
 
 fn format_ukuran(byte: u64) -> String {
     if byte >= 1_048_576 {
-        let sepuluh = byte / 104_858;
+        let sepuluh = byte.saturating_mul(10) / 1_048_576;
         format!("{}.{} MB", sepuluh / 10, sepuluh % 10)
     } else if byte >= 1024 {
         format!("{} KB", byte / 1024)
@@ -182,19 +191,17 @@ fn titik_dari_pointer(ev: &ev::PointerEvent) -> Option<[u16; 2]> {
     Some([ke_koord(rx), ke_koord(ry)])
 }
 
-/// Pintu utama `/kurikulum/ttd/` (memerlukan sesi staf lewat `api::privat`).
+/// Pintu utama `/kurikulum/ttd/` (memerlukan sesi staf).
 pub fn ruang() -> AnyView {
+    crate::tim::gerbang(isi_ruang)
+}
+
+fn isi_ruang() -> AnyView {
     let id = param("id").parse::<i64>().ok();
     let baru = !param("baru").is_empty();
     let muat_daftar = api::ambil("api/ttd");
     view! {
-        <div class="toolbar">
-            <strong>"Tanda tangan dokumen"</strong>
-            <a href=TTD>"Semua dokumen"</a>
-            <a href=format!("{TTD}?baru=1")>"+ Buat draf"</a>
-            <a href=CEK>"Periksa dokumen"</a>
-            <a href=Halaman::Tim.jalur()>"Ruang tim"</a>
-        </div>
+        {crate::tim::toolbar()}
         {peringatan_internal()}
         {move || {
             if let Some(doc_id) = id {
@@ -326,13 +333,14 @@ fn validasi_penanda_form(rows: &[BarisPenanda]) -> Result<Vec<Value>, String> {
     let mut penanda_json = Vec::with_capacity(rows.len());
     let mut unik = Vec::with_capacity(rows.len());
     for r in rows {
-        let Ok(uid) = r.user_id.parse::<i64>() else {
+        let Ok(uid) = r.user_id.get_untracked().parse::<i64>() else {
             return Err("Pilih akun aktif untuk setiap penanda tangan.".into());
         };
         if unik.contains(&uid) {
             return Err("Satu akun hanya boleh dipilih satu kali.".into());
         }
-        let jab = r.jabatan.trim();
+        let jab = r.jabatan.get_untracked();
+        let jab = jab.trim();
         if !(2..=80).contains(&jab.chars().count()) {
             return Err("Sebutan jabatan penanda harus 2–80 huruf.".into());
         }
@@ -350,15 +358,11 @@ fn bagian_penanda_form(
     view! {
         <fieldset class="ttd-penanda-grup">
             <legend>"Urutan penanda tangan (1–6)"</legend>
-            {move || {
-                let items = daftar.get();
-                let jumlah = items.len();
-                items
-                    .into_iter()
-                    .enumerate()
-                    .map(|(idx, item)| baris_input_penanda(idx, jumlah, item, daftar, pengguna))
-                    .collect_view()
-            }}
+            <For
+                each=move || daftar.get()
+                key=|b| b.kunci
+                children=move |b| baris_input_penanda(b, daftar, pengguna)
+            />
             <button
                 type="button"
                 class="garis"
@@ -368,11 +372,7 @@ fn bagian_penanda_form(
                     seq.set(k + 1);
                     daftar.update(|v| {
                         if v.len() < 6 {
-                            v.push(BarisPenanda {
-                                kunci: k,
-                                user_id: String::new(),
-                                jabatan: String::new(),
-                            });
+                            v.push(BarisPenanda::baru(k));
                         }
                     });
                 }
@@ -386,11 +386,7 @@ fn bagian_penanda_form(
 fn form_buat(data: &Value) -> AnyView {
     let sesi = expect_context::<Sinyal>();
     let pengguna = StoredValue::new(baris(&data["pengguna"]));
-    let daftar = RwSignal::new(vec![BarisPenanda {
-        kunci: 1,
-        user_id: String::new(),
-        jabatan: String::new(),
-    }]);
+    let daftar = RwSignal::new(vec![BarisPenanda::baru(1)]);
     let seq = RwSignal::new(2_usize);
     let sibuk = RwSignal::new(false);
     let galat = RwSignal::new(String::new());
@@ -466,24 +462,30 @@ fn form_buat(data: &Value) -> AnyView {
 }
 
 fn tombol_urutan(
-    idx: usize,
-    jumlah: usize,
     kunci: usize,
+    urutan: Memo<usize>,
     daftar: RwSignal<Vec<BarisPenanda>>,
 ) -> impl IntoView {
+    let tukar = move |a: usize, b: usize| {
+        daftar.update(|v| {
+            if a < v.len() && b < v.len() {
+                v.swap(a, b);
+            }
+        });
+    };
+    // Di luar `view!`: tanda `>` pada atribut dibaca sebagai penutup tag.
+    let di_akhir = move || urutan.get() + 1 >= daftar.with(Vec::len);
+    let tunggal = move || daftar.with(Vec::len) <= 1;
     view! {
         <div class="ttd-urutan-btn">
             <button
                 type="button"
                 class="garis"
-                disabled=idx == 0
+                disabled=move || urutan.get() == 0
                 aria-label="Naikkan urutan"
                 on:click=move |_| {
-                    daftar.update(|v| {
-                        if idx > 0 && idx < v.len() {
-                            v.swap(idx, idx - 1);
-                        }
-                    });
+                    let i = urutan.get_untracked();
+                    tukar(i, i.saturating_sub(1));
                 }
             >
                 "Naik"
@@ -491,14 +493,11 @@ fn tombol_urutan(
             <button
                 type="button"
                 class="garis"
-                disabled=idx + 1 >= jumlah
+                disabled=di_akhir
                 aria-label="Turunkan urutan"
                 on:click=move |_| {
-                    daftar.update(|v| {
-                        if idx + 1 < v.len() {
-                            v.swap(idx, idx + 1);
-                        }
-                    });
+                    let i = urutan.get_untracked();
+                    tukar(i, i + 1);
                 }
             >
                 "Turun"
@@ -506,15 +505,9 @@ fn tombol_urutan(
             <button
                 type="button"
                 class="garis"
-                disabled=jumlah <= 1
+                disabled=tunggal
                 aria-label="Hapus penanda"
-                on:click=move |_| {
-                    daftar.update(|v| {
-                        if v.len() > 1 {
-                            v.retain(|x| x.kunci != kunci);
-                        }
-                    });
-                }
+                on:click=move |_| daftar.update(|v| v.retain(|x| x.kunci != kunci))
             >
                 "Hapus"
             </button>
@@ -523,49 +516,36 @@ fn tombol_urutan(
 }
 
 fn baris_input_penanda(
-    idx: usize,
-    jumlah: usize,
-    item: BarisPenanda,
+    b: BarisPenanda,
     daftar: RwSignal<Vec<BarisPenanda>>,
     pengguna: StoredValue<Vec<Value>>,
 ) -> impl IntoView {
-    let kunci = item.kunci;
-    let uid_val = item.user_id;
-    let jab_val = item.jabatan;
+    let urutan =
+        Memo::new(move |_| daftar.with(|v| v.iter().position(|x| x.kunci == b.kunci).unwrap_or(0)));
+    let akun = pengguna.with_value(|list| {
+        list.iter()
+            .map(|u| {
+                let nama = format!(
+                    "{} ({})",
+                    teks(&u["name"]),
+                    crate::tim::peran(&teks(&u["role"]))
+                );
+                view! { <option value=u["id"].to_string()>{nama}</option> }
+            })
+            .collect_view()
+    });
     view! {
         <div class="ttd-penanda-item">
             <div class="sejajar">
-                <strong>{format!("Penanda #{}", idx + 1)}</strong>
-                {tombol_urutan(idx, jumlah, kunci, daftar)}
+                <strong>{move || format!("Penanda {}", urutan.get() + 1)}</strong>
+                {tombol_urutan(b.kunci, urutan, daftar)}
             </div>
             <div class="duo">
                 <label>
                     "Akun staf"
-                    <select
-                        required
-                        prop:value=uid_val.clone()
-                        on:change=move |ev| {
-                            let val = event_target_value(&ev);
-                            daftar.update(|v| {
-                                if let Some(row) = v.iter_mut().find(|x| x.kunci == kunci) {
-                                    row.user_id = val;
-                                }
-                            });
-                        }
-                    >
+                    <select required on:change=move |ev| b.user_id.set(event_target_value(&ev))>
                         <option value="">"Pilih akun aktif"</option>
-                        {pengguna.with_value(|list| {
-                            list.iter()
-                                .map(|u| {
-                                    let id_str = u["id"].to_string();
-                                    view! {
-                                        <option value=id_str.clone() selected=id_str == uid_val>
-                                            {teks(&u["name"])}" ("{teks(&u["role"])}")"
-                                        </option>
-                                    }
-                                })
-                                .collect_view()
-                        })}
+                        {akun}
                     </select>
                 </label>
                 <label>
@@ -575,15 +555,7 @@ fn baris_input_penanda(
                         minlength=2
                         maxlength=80
                         placeholder="Misalnya, Wakil Kepala Kurikulum"
-                        prop:value=jab_val
-                        on:input=move |ev| {
-                            let val = event_target_value(&ev);
-                            daftar.update(|v| {
-                                if let Some(row) = v.iter_mut().find(|x| x.kunci == kunci) {
-                                    row.jabatan = val;
-                                }
-                            });
-                        }
+                        on:input=move |ev| b.jabatan.set(event_target_value(&ev))
                     />
                 </label>
             </div>
@@ -648,6 +620,14 @@ fn tampilan_detail(doc: &Value, data_sinyal: Sinyal, dokumen_dibuka: RwSignal<bo
                 {(boleh_kirim || boleh_batal).then(|| panel_aksi_pembuat(id, rev, boleh_kirim, boleh_batal, data_sinyal))}
                 {giliran_saya.then(|| panel_tanda_tangan(doc, id, rev, dokumen_dibuka, data_sinyal))}
                 {panel_penanda(doc)}
+                {(tahap != "Draf").then(|| {
+                    crate::ajuan::kabari_lewat(
+                        &Value::Null,
+                        &format!("Tanda tangan {kode}"),
+                        &tahap,
+                        &format!("{TTD}?id={id}"),
+                    )
+                })}
             </div>
             <aside>{panel_jejak(doc)}</aside>
         </div>

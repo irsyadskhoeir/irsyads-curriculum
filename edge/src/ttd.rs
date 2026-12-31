@@ -469,9 +469,7 @@ impl RuangTim {
                         diunggah: waktu,
                     });
                     // Goresan tidak disimpan mentah setelah disematkan pada PDF akhir
-                    for p in &mut doc.penanda {
-                        p.goresan = None;
-                    }
+                    ttd_rules::hapus_goresan(&mut doc);
                     db.0.exec(
                         "UPDATE ttd SET data=? WHERE id=?",
                         vec![serde_json::to_string(&doc)?.into(), id.into()],
