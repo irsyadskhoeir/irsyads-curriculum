@@ -3,6 +3,7 @@ mod api;
 mod cari;
 pub mod data;
 mod halaman;
+mod kalender;
 mod muat;
 mod presentasi;
 mod profil;

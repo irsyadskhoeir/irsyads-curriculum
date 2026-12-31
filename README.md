@@ -21,6 +21,7 @@ Mulai dari [AGENTS.md](AGENTS.md) untuk aturan kerja dan [docs/PETA_SITUS_TAYANG
 | `src/data.rs` | Bentuk data dan tes isinya |
 | `src/muat.rs` | Mengambil isi terbaru dari GitHub |
 | `src/sunting.rs` | Halaman sunting |
+| `src/kalender/`, `kalender.css` | Kalender bulanan, detail tanggal, PDF dan iCalendar |
 | `src/halaman.rs` | Tampilan setiap halaman |
 | `src/lib.rs` | Alamat halaman, kepala, dan kaki situs |
 | `src/tema.rs` | Tema terang dan gelap |
@@ -46,6 +47,14 @@ Cara termudah: buka <https://curriculum.irsyads.com/kurikulum/sunting/>, ubah is
 - `kode` SOP menjadi alamat dan nama berkas, misalnya `sop-kur-06` untuk `/kurikulum/sop/sop-kur-06/`.
 - Untuk SOP baru, simpan `content/sop/<kode>.json` dulu, lalu tambahkan ke `content/sop.json`.
 - SOP baru langsung bisa dibuka. Alamatnya baru punya halaman sendiri untuk mesin pencari setelah rilis berikutnya.
+
+## Kalender interaktif
+
+Di [kalender](https://curriculum.irsyads.com/kurikulum/kalender/), pilih bulan dan jenis agenda. Pilih tanggal untuk melihat seluruh kegiatan hari itu, termasuk kegiatan yang dimulai pada hari sebelumnya. Tombol panah memindahkan fokus antartanggal. Enter membuka detail dan Esc menutupnya. Penanda hari ini mengikuti WIB. Tampilan **Daftar** menyediakan pilihan semua bulan dan kegiatan yang sudah lewat.
+
+**Unduh kalender** membuat PDF A4 mendatar (ringkasan, bulan terpilih, atau paket lengkap) dan berkas iCalendar dari data publik yang sedang tampil. Semua jenis agenda disertakan. Kalender digital berisi acara sepanjang hari dengan rincian waktu pada catatan. Impor berkas merupakan salinan jadwal saat diunduh. Ambil ulang jika ada perubahan. Periksa status pengesahan sebelum menggunakan jadwal.
+
+Unduhan dibuat oleh Rust di peramban. Fitur ini tidak memerlukan akun, API tambahan, atau penyimpanan dokumen di server.
 
 ## Menjalankan
 

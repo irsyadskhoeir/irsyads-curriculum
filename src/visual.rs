@@ -15,6 +15,11 @@ pub fn ikon(nama: &str) -> impl IntoView {
  "right"=>"M4 12h16m-7-7 7 7-7 7",
  "left"=>"M20 12H4m7-7-7 7 7 7",
  "lock"=>"M5 10h14v11H5Zm3 0V7a4 4 0 1 1 8 0v3m-4 4v3",
+ "grid"=>"M3 3h7v7H3ZM14 3h7v7h-7ZM14 14h7v7h-7ZM3 14h7v7H3Z",
+ "list"=>"M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13",
+ "down"=>"m6 9 6 6 6-6",
+ "prev"=>"m15 6-6 6 6 6",
+ "next"=>"m9 6 6 6-6 6",
  "download"=>"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
  _=>"M5 19 19 5M5 5h14v14",
  };

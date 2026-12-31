@@ -23,11 +23,14 @@ path = "src/bin/kemas.rs"
 leptos = { version = "0.7", features = ["csr"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-web-sys = { version = "0.3", features = ["Clipboard","Navigator","Response","Document", "Element", "Storage", "Window", "MediaQueryList", "HtmlFormElement", "FormData", "UrlSearchParams", "Location", "KeyboardEvent", "HtmlInputElement", "History", "HtmlAnchorElement", "HtmlSelectElement", "HtmlTextAreaElement"] }
+web-sys = { version = "0.3", features = ["Clipboard","Navigator","Response","Document", "Element", "Storage", "Window", "MediaQueryList", "HtmlFormElement", "FormData", "UrlSearchParams", "Location", "KeyboardEvent", "HtmlInputElement", "History", "HtmlAnchorElement", "HtmlSelectElement", "HtmlTextAreaElement", "HtmlDialogElement", "Blob", "BlobPropertyBag", "Url"] }
 gloo-net = "0.6"
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
+time = "0.3"
+pdf-writer = "0.14"
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
 
 [lints.rust]
 unsafe_code = "forbid"

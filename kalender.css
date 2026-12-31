@@ -1,0 +1,151 @@
+/* Kalender MA ICN */
+.kal{--paper:color-mix(in srgb,var(--surface) 60%,white);--hair:color-mix(in srgb,var(--line) 72%,transparent);--jade:#0f7666;--iris:#7253af;--berry:#ae433b;--azure:#2868ad;--tint:10%;--pad:clamp(15px,1.9vw,26px)}
+[data-theme=dark] .kal{--paper:var(--surface);--jade:#67dbbe;--iris:#d2b4ff;--berry:#ff9991;--azure:#82c2ff;--tint:15%}
+.kal .belajar{--cat:var(--azure)}
+.kal .nilai{--cat:var(--iris)}
+.kal .libur{--cat:var(--berry)}
+.kal .lain{--cat:var(--jade)}
+.kal-hero,.kal-tools,.kal-nav,.kal-mode,.kal-filter,.kal-pilih,.kal-sub,.kal-actions,.kal-control,.kal-tahun,.kal-sumber{display:flex;align-items:center;gap:10px}
+.kal-hero,.kal-tools,.kal-sub,.kal-sumber,.kal-actions{justify-content:space-between}
+.kal-hero{background:linear-gradient(90deg,#0b213c 0%,#112b4b 35%,#102c4b1c 68%,#081c3766), url(/kurikulum/seni/kampus.svg) right 39% / 64% auto no-repeat,#132e4a;color:#fffbf2;padding:25px 3.6% 28px;border-radius:23px;box-shadow:0 10px 27px -22px #091934a6}
+.kal-hero .label,.kal-modal .label{color:#ffdb94;font-size:10px;letter-spacing:.18em}
+.kal-hero h1{font-size:clamp(38px,3.65vw,52px);margin:5px 0 14px;letter-spacing:-.033em}
+.kal-hero em{font-weight:400;color:#ffdb95}
+.kal-tahun{font-size:14px;color:#f3f6fc;gap:15px;flex-wrap:wrap}
+.kal-tahun span{font-size:11px;font-weight:600;padding:3px 10px;color:#ffdfaa;background:#ffcb7b14;border:1px solid #ffdfaa60;border-radius:25px}
+.kal-hero .btn{background:#fffaf0;color:#0e263d;box-shadow:0 3px 14px #0b1d3540;border-radius:30px;min-height:46px;padding-inline:21px}
+.kal-hero .btn:hover{background:#ffdfa2;transform:translateY(-2px)}
+.kal-tools{margin:20px 0;flex-wrap:wrap}
+.kal-mode{border-radius:14px;background:var(--paper);padding:4px;gap:0;border:1px solid var(--hair)}
+.kal-mode button,.kal-filter button,.kal-nav button,.kal-actions button,.kal-detail button,.kal-close{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;border-radius:10px;font-size:13px;font-weight:600;padding:0 16px}
+.kal-mode button svg,.kal-nav svg,.kal-modal svg{width:17px;height:17px}
+.kal-mode button[aria-pressed=true]{color:var(--bg);background:var(--ink)}
+.kal-filter{gap:4px;flex-wrap:wrap}
+.kal-filter button{border:1px solid transparent;border-radius:25px;font-size:13px;padding:6px 12px;min-height:35px;color:var(--muted)}
+.kal-filter button:hover,.kal-filter button[aria-pressed=true]{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.kal-filter button[aria-pressed=true]{box-shadow:0 3px 6px #0a193507}
+.kal-filter button[aria-pressed=true]:not(.semua){border-color:var(--cat);color:var(--cat)}
+.kal-filter i{width:9px;height:9px;border-radius:50%;background:var(--cat)}
+.kal-layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(308px,1fr);gap:20px}
+.kal-panel{border-radius:21px;background:var(--paper);border:1px solid var(--hair);box-shadow:0 5px 14px -8px #14294314;min-width:0}
+.kal-utama{padding:0 var(--pad) var(--pad)}
+.kal-nav,.kal-sub{height:76px;gap:8px}
+.kal-pilih{position:relative;gap:9px;margin-right:auto}
+.kal-pilih select{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;width:100%}
+.kal-pilih:focus-within{outline:2px solid var(--primary);outline-offset:4px}
+.kal-pilih h2{font-size:clamp(23px,2vw,30px)}
+.kal-nav button,.kal-close{min-width:38px;padding:0;border:1px solid var(--line)}
+.kal-nav .kal-kini{padding:0 14px;margin-right:5px}
+.kal-nav button:enabled:hover,.kal-actions button:enabled:hover,.kal-agenda button:hover,.kal-list button:hover,.kal-unduh:hover{background:var(--soft)}
+.kal-pekan,.kal-kisi{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--hair);gap:1px;border:1px solid var(--hair)}
+.kal-pekan{border-radius:12px 12px 0 0;border-bottom:0;overflow:hidden}
+.kal-pekan span{text-align:center;color:var(--muted);font-size:11px;line-height:36px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--bg)}
+.kal-kisi{border-radius:0 0 12px 12px;overflow:hidden;grid-auto-rows:1fr}
+.kal-day,.kal-blank{min-height:clamp(74px,6.2vw,97px);background:var(--paper)}
+.kal-blank{background:color-mix(in srgb,var(--bg) 75%,var(--paper))}
+.kal-day{display:flex;align-items:flex-start;flex-direction:column;text-align:left;position:relative;gap:4px;padding:6px;transition:.18s}
+.kal-day:nth-child(7n){background:color-mix(in srgb,var(--berry) 3%,var(--paper))}
+.kal-day:nth-child(7n) .kal-num,.kal-pekan span:last-child{color:var(--berry)}
+.kal-day:hover,.kal-day:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--primary);background:var(--soft);z-index:1}
+.kal-num{display:grid;place-items:center;font-size:14px;border-radius:50%;font-weight:600;width:26px;height:26px;font-variant-numeric:tabular-nums}
+.kal-day[aria-current=date]{background:color-mix(in srgb,#e9ac4a 13%,var(--paper));box-shadow:inset 0 0 0 1.5px #cf9741}
+.kal-day[aria-current=date] .kal-num{color:var(--bg);background:var(--ink)}
+.kal-mark{display:flex;flex-direction:column;width:100%;gap:3px;font-size:11px;font-weight:600;line-height:1.45}
+.kal-mark span,.kal-range,.kal-detail b{border-radius:5px;color:var(--cat);background:color-mix(in srgb,var(--cat) var(--tint),var(--paper))}
+.kal-mark span{padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid var(--cat)}
+.kal-mark b{position:absolute;top:8px;right:8px}
+.kal-agenda{display:flex;flex-direction:column;overflow:hidden}
+.kal-sub{padding:0 var(--pad);flex-shrink:0}
+.kal-sub h3{font:600 23px/1.2 var(--font-serif)}
+.kal-sub b{font-size:12px;border-radius:20px;background:var(--soft);color:var(--primary);padding:3px 10px}
+.kal-isi{overflow:auto;flex:1 0 0;height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0 5px 14px;padding:0 12px;color:var(--muted);font-size:14px}
+.kal-isi:focus-visible{outline-offset:-3px}
+.kal-isi button,.kal-list button,.kal-unduh{display:grid;width:100%;text-align:left;grid-template-columns:auto 1fr auto;align-items:center;gap:15px;color:var(--ink);border-top:1px solid var(--hair);padding:14px 7px}
+.kal-isi strong,.kal-list strong,.kal-unduh strong{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.kal-isi small,.kal-list small,.kal-unduh small{display:block;margin-top:3px;font-size:12px}
+.kal-isi svg,.kal-list button svg{width:16px;color:var(--muted)}
+.kal-range{width:64px;padding:8px 0;text-align:center;font-size:13px;font-weight:600}
+.kal-sumber{flex-wrap:wrap;color:var(--muted);font-size:12px;margin:18px 3px}
+.kal-list{padding:var(--pad)}
+.kal-control{flex-wrap:wrap;gap:18px;font-size:14px;margin-bottom:18px}
+.kal-control select{width:auto}
+.kal-control input{accent-color:var(--primary);width:18px;height:18px;vertical-align:middle;margin:0 8px 0 0}
+.kal-list button{grid-template-columns:minmax(130px,21%) 1fr auto;font-size:14px}
+.kal-list b{color:var(--cat)}
+.kal-list small{padding-bottom:4px;color:var(--cat)}
+body:has(.kal-modal[open]){overflow:hidden}
+.kal-modal{width:min(94vw,510px);max-height:90dvh;overflow:auto;border:0;border-radius:23px;background:var(--paper);padding:0;color:var(--ink);box-shadow:0 22px 85px #0511225c}
+.kal-modal[open]{animation:kal-muncul .21s ease-out}
+.kal-modal::backdrop{background:#0615289c;backdrop-filter:blur(4px)}
+.kal-modal header{padding:27px 28px 24px;background:linear-gradient(90deg,#0c233e 26%,#0c233e99),url(/kurikulum/seni/kampus.svg) right 58%/90% auto no-repeat;color:#fffaf0}
+.kal-modal header h2{font-size:31px;margin-top:6px}
+.kal-modal header .label{max-width:86%;letter-spacing:.12em}
+.kal-close{position:absolute;top:17px;right:17px;color:#fff;border-radius:50%;border-color:#fff4;background:#10243faa}
+.kal-close:hover{color:#ffda91}
+.kal-detail,.kal-files{padding:6px 27px}
+.kal-detail article,.kal-detail>p{padding:20px 0}
+.kal-detail article+article{border-top:1px solid var(--hair)}
+.kal-detail article div{display:flex;gap:11px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.kal-detail b{padding:4px 9px}
+.kal-detail h3{font-size:21px;margin:12px 0 2px}
+.kal-detail p{font-size:15px;margin:10px 0;color:var(--ink)}
+.kal-detail button{padding:0;color:var(--primary)}
+.kal-detail button:hover{text-decoration:underline}
+.kal-actions{border-top:1px solid var(--hair);padding:12px}
+.kal-files{padding-block:12px 24px}
+.kal-unduh{padding:16px 6px;gap:13px}
+.kal-unduh:first-child{border:0}
+.kal-unduh>span:first-child{padding:9px 0;font-size:12px;border-radius:8px;width:43px;text-align:center;color:var(--primary);background:var(--soft);font-weight:600}
+.kal-files p,.kal-modal p[role=alert]{font-size:13px;padding:10px 6px 0}
+@keyframes kal-muncul{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:1050px){
+ .kal-layout{grid-template-columns:1fr}
+ .kal-isi{height:auto;flex:auto;max-height:440px}
+ .kal-hero{background-size:auto,72% auto}
+}
+@media(max-width:760px){
+ .kal-hero{padding:22px;display:block;background-position:center,70% center;background-size:auto,cover;background-image:linear-gradient(90deg,#0b213cf5 2%,#102443dc 38%,#0b203984),url(/kurikulum/seni/kampus.svg)}
+ .kal-hero h1{font-size:clamp(26px,7.7vw,40px);margin-bottom:10px}
+ .kal-hero .label{font-size:9px}
+ .kal-hero .btn{min-height:39px;padding:9px 14px;font-size:12px;margin-top:15px}
+ .kal-tahun{gap:7px;font-size:12px}
+ .kal-tahun span{font-size:10px}
+ .kal-tools{gap:9px;margin:14px 0}
+ .kal-filter{gap:2px;justify-content:space-between;width:100%}
+ .kal-filter button{font-size:11px;gap:4px;padding:3px 4px;min-height:35px}
+ .kal-mode{width:100%}
+ .kal-mode button{flex:1}
+ .kal-nav,.kal-sub{height:63px;gap:5px}
+ .kal-nav button,.kal-nav .kal-kini{font-size:11px;min-width:33px;min-height:35px;margin:0}
+ .kal-nav .kal-kini{padding:0 8px}
+ .kal-pilih{gap:3px}
+ .kal-pilih h2{font-size:clamp(17px,5vw,24px)}
+ .kal-pilih svg{width:14px}
+ .kal-utama{padding:0 10px 10px}
+ .kal-pekan span{font-size:10px;letter-spacing:.02em;line-height:32px}
+ .kal-day,.kal-blank{min-height:55px}
+ .kal-day{align-items:center;justify-content:center;padding:3px;gap:3px}
+ .kal-mark{flex-direction:row;height:7px;justify-content:center}
+ .kal-mark span{height:6px;width:6px;font-size:0;background:var(--cat);padding:0;border:0}
+ .kal-mark b{font-size:9px;position:static;line-height:7px}
+ .kal-layout{gap:14px}
+ .kal-list button{grid-template-columns:1fr auto;gap:6px}
+ .kal-list b{grid-column:1/-1}
+ .kal-modal header{padding:23px 20px 19px}
+ .kal-modal header h2{font-size:26px}
+ .kal-detail,.kal-files{padding-inline:17px}
+ .kal-actions button{padding-inline:7px}
+}
+@media(max-width:385px){
+ .kal-filter{display:grid;grid-template-columns:auto 1.1fr 1fr;gap:3px 9px}
+ .kal-filter button{min-height:32px;justify-content:flex-start;padding:3px 6px}
+ .kal-filter .semua{grid-row:span 2;padding-inline:9px}
+ .kal-filter i{flex:none}
+}
+@media(max-width:370px){
+ .kal-pilih h2{font-size:16px}
+ .kal-nav .kal-kini{padding:0 5px}
+ .kal-nav{gap:3px}
+ .kal-hero{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.kal-modal[open]{animation:none}.kal-day{transition:none}}
