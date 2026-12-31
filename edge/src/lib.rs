@@ -8,8 +8,11 @@ use worker::wasm_bindgen;
 use worker::{
     Context, DurableObject, Env, Method, Request, Response, State, durable_object, event,
 };
+#[path = "../../shared/ajuan.rs"]
+mod ajuan;
 #[path = "../../shared/identity.rs"]
 mod identity;
+mod pengajuan;
 #[path = "../../shared/rules.rs"]
 mod rules;
 mod store;
@@ -280,9 +283,14 @@ impl RuangTim {
         let id = path
             .strip_prefix("api/entries/")
             .and_then(|p| p.split('/').next()?.parse::<i64>().ok());
+        let ajuan = path
+            .strip_prefix("api/ajuan/")
+            .and_then(|p| p.parse::<i64>().ok());
         if !write {
             let value = match path {
                 "api/board" => db.board(&user, since)?,
+                "api/ajuan" => db.daftar_ajuan(&user)?,
+                _ if ajuan.is_some() => db.rincian_ajuan(&user, ajuan.unwrap_or_default())?,
                 _ if id.is_some_and(|n| path == format!("api/entries/{n}/history")) => {
                     db.history(id.ok_or(ABSENT)?)?
                 }
@@ -301,6 +309,9 @@ impl RuangTim {
                         .map_err(|_| ABSENT)
                         .and_then(|id| db.manage(&user, Some(id), &body)),
                     "api/entries" => db.create(&user, body),
+                    "api/ajuan" => db.buat_ajuan(&user, body),
+                    "api/kontak" => db.ubah_kontak(&user, body),
+                    _ if ajuan.is_some() => db.ubah_ajuan(&user, ajuan.unwrap_or_default(), body),
                     _ if id.is_some_and(|n| path == format!("api/entries/{n}")) => {
                         db.modify(&user, id.unwrap_or_default(), body)
                     }

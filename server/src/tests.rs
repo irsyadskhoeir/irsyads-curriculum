@@ -90,8 +90,8 @@ impl Browser {
     }
 }
 
-#[tokio::test]
-async fn akses_dan_revisi() {
+/// Aplikasi dengan basis data sementara dan sandi awal admin.
+fn aplikasi() -> (Folder, Router, String) {
     let dir = Folder(env::temp_dir().join(format!("kurikulum-{:032x}", rand::random::<u128>())));
     fs::create_dir(&dir.0).unwrap();
     let path = dir.0.join("uji.sqlite3");
@@ -112,6 +112,12 @@ async fn akses_dan_revisi() {
         dir.0.join("rilis"),
         dir.0.join("private"),
     );
+    (dir, app, pass)
+}
+
+#[tokio::test]
+async fn akses_dan_revisi() {
+    let (_dir, app, pass) = aplikasi();
     let mut admin = Browser::baru(&app);
     for path in [
         "/api/session",
@@ -189,6 +195,46 @@ async fn akses_dan_revisi() {
         )
         .await;
     guru.request("api/board", Value::Null, 401).await;
+}
+
+#[tokio::test]
+async fn ajuan_dari_kirim_sampai_putus() {
+    let (_dir, app, pass) = aplikasi();
+    let mut admin = Browser::baru(&app);
+    admin.request("api/ajuan", Value::Null, 401).await;
+    admin.masuk("admin", pass.lines().nth(7).unwrap()).await;
+    let mut guru = admin.undang("guru").await;
+    let mut waka = admin.undang("wakakur").await;
+    let mut lain = admin.undang("koordinator").await;
+    let isi = json!({"alasan":"Keperluan lain","mulai":"2027-01-11","selesai":"2027-01-11","kelas":"X, jam ke-1","bahan":"Latihan mandiri"});
+    let baru = json!({"jenis":"izin-guru","isi":isi});
+    let a = guru.request("api/ajuan", baru, 200).await;
+    assert_eq!(
+        (&a["kode"], &a["tahap"]),
+        (&json!("AJ-0001"), &json!("Diajukan"))
+    );
+    let jalur = format!("api/ajuan/{}", a["id"]);
+    // Pihak lain tidak melihat ajuan maupun keberadaannya.
+    lain.request(&jalur, Value::Null, 404).await;
+    let daftar = lain.request("api/ajuan", Value::Null, 200).await;
+    assert_eq!(daftar["ajuan"], json!([]));
+    assert!(daftar["orang"][0].get("username").is_none());
+    let setuju = json!({"aksi":"setuju","revisi":1,"catatan":"","tugas":null});
+    guru.request(&jalur, setuju.clone(), 403).await;
+    lain.request(&jalur, setuju.clone(), 404).await;
+    let b = waka.request(&jalur, setuju.clone(), 200).await;
+    assert_eq!(b["tahap"], "Disetujui");
+    waka.request(&jalur, setuju, 409).await;
+    let r = guru.request(&jalur, Value::Null, 200).await;
+    assert_eq!(r["jejak"].as_array().unwrap().len(), 2);
+    assert_eq!(r["jejak"][0]["tindakan"], "Menyetujui");
+    // Kontak hanya diatur admin, lalu tersedia bagi semua staf.
+    let kontak = json!({"wa":"0800 0000 0000","email":"uji@contoh.example"});
+    waka.request("api/kontak", kontak.clone(), 403).await;
+    admin.request("api/kontak", kontak, 200).await;
+    admin.request("api/kontak", json!({"wa":"abc"}), 422).await;
+    let d = guru.request("api/ajuan", Value::Null, 200).await;
+    assert_eq!(d["kontak"]["wa"], "6280000000000");
 }
 
 #[test]

@@ -12,8 +12,11 @@ use serde_json::{Value, json};
 use std::{env, fs, path::PathBuf, sync::Arc, time::Duration};
 use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
+#[path = "../../shared/ajuan.rs"]
+mod ajuan;
 mod auth;
 mod entries;
+mod pengajuan;
 use auth::Session;
 use identity::User;
 #[path = "../../shared/identity.rs"]
@@ -206,6 +209,12 @@ fn router(app: App, dir: PathBuf, private: PathBuf) -> Router {
         .route("/api/entries", post(entries::create))
         .route("/api/entries/{id}", post(entries::modify))
         .route("/api/entries/{id}/history", get(entries::history))
+        .route("/api/ajuan", get(pengajuan::daftar).post(pengajuan::buat))
+        .route(
+            "/api/ajuan/{id}",
+            get(pengajuan::rincian).post(pengajuan::ubah),
+        )
+        .route("/api/kontak", post(pengajuan::kontak))
         .nest_service("/api/media", ServeDir::new(private.join("media")))
         .layer(DefaultBodyLimit::max(48 * 1024))
         .layer(middleware::from_fn_with_state(app.clone(), guard))
