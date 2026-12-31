@@ -993,7 +993,7 @@ fn detail(data: &Value, e: &Value) -> AnyView {
                         .as_i64()
                         .map(|n| {
                             view! {
-                                <a class="garis" href=format!("/kurikulum/sop/sop-{n:02}/")>
+                                <a class="garis" href=format!("/kurikulum/sop/sop-kur-{n:02}/")>
                                     "Lihat SOP"
                                 </a>
                             }

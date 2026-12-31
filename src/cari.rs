@@ -1,4 +1,35 @@
 use crate::data::Sop;
+// Kata bantu R36a. Judul, isi dan status tetap berasal dari berkas yang dimuat.
+#[derive(serde::Deserialize)]
+struct Istilah {
+    kata: String,
+    ringkasan: String,
+    formulir: Vec<String>,
+}
+fn istilah(n: Option<usize>) -> Option<&'static Istilah> {
+    static DAFTAR: std::sync::LazyLock<Vec<Istilah>> = std::sync::LazyLock::new(|| {
+        serde_json::from_str(include_str!("istilah.json")).expect("indeks pencarian")
+    });
+    DAFTAR.get(n?.checked_sub(1)?)
+}
+pub fn ringkasan(d: &Sop) -> String {
+    let nomor = d
+        .kode
+        .strip_prefix("sop-kur-")
+        .or_else(|| d.kode.strip_prefix("r36a-"))
+        .and_then(|s| s.parse().ok());
+    istilah(nomor)
+        .map(|i| i.ringkasan.clone())
+        .unwrap_or_default()
+}
+pub fn lampiran() -> Sop {
+    Sop {
+        kode: "r36a-47".into(),
+        judul: "Penyelenggaraan Semester Pendek".into(),
+        bab: "Lampiran internal R36a".into(),
+        status: crate::data::Status::Usulan,
+    }
+}
 fn normal(s: &str) -> String {
     let teks = s.to_lowercase().replace("peserta didik", "murid");
     teks.split(|c: char| !c.is_alphanumeric())
@@ -178,11 +209,12 @@ pub fn cocok(daftar: &[Sop], q: &str) -> Vec<Sop> {
     for d in daftar {
         let n = d
             .kode
-            .strip_prefix("sop-")
+            .strip_prefix("sop-kur-")
+            .or_else(|| d.kode.strip_prefix("r36a-"))
             .and_then(|v| v.parse::<usize>().ok());
         if let Some(num) = no {
             if if compact.starts_with('f') {
-                d.formulir.contains(&format!("F-{num:02}"))
+                istilah(n).is_some_and(|i| i.formulir.contains(&format!("F-{num:02}")))
             } else {
                 n == no
             } {
@@ -190,8 +222,12 @@ pub fn cocok(daftar: &[Sop], q: &str) -> Vec<Sop> {
             }
             continue;
         }
-        let title = normal(&format!("{} {}", d.ringkasan, d.judul));
-        let body = format!("{title} {}", normal(&d.kata));
+        let title = normal(&format!("{} {} {}", d.kode, ringkasan(d), d.judul));
+        let body = format!(
+            "{title} {} {}",
+            normal(&d.bab),
+            normal(istilah(n).map_or("", |i| i.kata.as_str()))
+        );
         let mut skor = 0;
         if prior.is_some() && n == prior {
             skor = 200;
@@ -213,7 +249,8 @@ mod tests {
     use super::*;
     #[test]
     fn kasus() {
-        let docs = crate::data::sop().dokumen;
+        let mut docs = crate::data::sop().dokumen;
+        docs.push(lampiran());
         for (q, hasil) in [
             ("guru ijin", 8),
             ("kelas kosong", 7),
@@ -223,7 +260,7 @@ mod tests {
             ("F-14", 25),
             ("SOP KUR 07", 7),
         ] {
-            assert_eq!(cocok(&docs, q)[0].kode, format!("sop-{hasil:02}"));
+            assert_eq!(cocok(&docs, q)[0].kode, format!("sop-kur-{hasil:02}"));
         }
         assert!(cocok(&docs, "SOP 99").is_empty());
     }
@@ -232,13 +269,14 @@ mod tests {
         if let Ok(path) = std::env::var("KASUS_SOP") {
             let cases: std::collections::BTreeMap<String, usize> =
                 serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
-            let docs = crate::data::sop().dokumen;
+            let mut docs = crate::data::sop().dokumen;
+            docs.push(lampiran());
             let mut salah = 0;
             for (q, id) in cases {
                 let v = cocok(&docs, &q);
                 let got = v
                     .first()
-                    .and_then(|d| d.kode[4..].parse().ok())
+                    .and_then(|d| d.kode.rsplit('-').next()?.parse().ok())
                     .unwrap_or(0);
                 if got != id {
                     println!("{q} => {got}, harapan {id}");

@@ -1,0 +1,139 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan penghargaan beban kerja atas tugas tambahan agar pembagian tugas di bawah Bidang Kurikulum terasa adil dan tidak menumpuk pada orang yang sama."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-46 Serah Terima Jabatan dan Transisi Penugasan",
+        "SOP-KUR-45 MGMP Internal dan PKB",
+        "SOP-KUR-43 Pengawasan Kegiatan Pembelajaran",
+        "SOP-KUR-44 Induksi Guru Baru dan Microteaching"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Beban Mengajar Pokok",
+      "isi": [
+        "Beban mengajar tatap muka guru adalah 24 jam pelajaran per pekan.",
+        "Beban kerja keseluruhan, yaitu tatap muka ditambah ekuivalensi tugas tambahan, paling banyak 40 jam pelajaran per pekan.",
+        "Guru yang memegang tugas tambahan memperoleh pengurangan jam tatap muka sesuai tabel pada Pasal 2, dengan tetap memenuhi batas minimal jam mengajar yang dipersyaratkan peraturan yang berlaku."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Tabel Ekuivalensi",
+      "isi": [],
+      "tabel": [
+        [
+          "Tugas Tambahan",
+          "Ekuivalensi (JP/pekan)",
+          "Catatan"
+        ],
+        [
+          "Wakil Kepala Madrasah Bidang Kurikulum",
+          "12",
+          "Sesuai ketentuan jabatan wakil kepala"
+        ],
+        [
+          "Koordinator Proses Pembelajaran",
+          "6",
+          "Beban harian dan bersifat terus-menerus"
+        ],
+        [
+          "Koordinator Inovasi dan Pengembangan",
+          "6",
+          "Perangkat ajar, E-Learning, MGMP, dan induksi guru"
+        ],
+        [
+          "Sekretaris Bidang Kurikulum",
+          "6",
+          "Apabila dijabat guru; berada langsung di bawah Waka Kurikulum"
+        ],
+        [
+          "Koordinator Asesmen dan Pelaporan",
+          "6",
+          "Beban memuncak pada akhir semester"
+        ],
+        [
+          "Kepala Laboratorium",
+          "6",
+          "Mengacu pada ketentuan yang berlaku"
+        ],
+        [
+          "Wali kelas",
+          "2",
+          "Per rombongan belajar"
+        ],
+        [
+          "Admin Aplikasi Penilaian",
+          "4",
+          ""
+        ],
+        [
+          "Admin E-Learning",
+          "4",
+          ""
+        ],
+        [
+          "Koordinator Klinik Pembelajaran",
+          "4",
+          "Termasuk penugasan malam hari"
+        ],
+        [
+          "Koordinator Olimpiade",
+          "4",
+          ""
+        ],
+        [
+          "Koordinator Program Bahasa",
+          "4",
+          ""
+        ],
+        [
+          "Supervisor Pembelajaran",
+          "2",
+          "Berlaku pada semester pelaksanaan supervisi"
+        ],
+        [
+          "Proktor dan Teknisi ANBK/CBT",
+          "4",
+          "Berlaku pada semester pelaksanaan"
+        ],
+        [
+          "Ketua MGMP per rumpun",
+          "2",
+          ""
+        ],
+        [
+          "Guru pembina halaqah Tahfidz",
+          "6",
+          "Setoran harian"
+        ],
+        [
+          "Guru pengampu layanan Senin malam",
+          "1",
+          "Per pertemuan; dihitung pada bulan berjalan"
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Angka pada tabel merupakan ketetapan internal madrasah. Apabila terdapat ketentuan ekuivalensi yang lebih tinggi dari peraturan pemerintah, yang berlaku adalah ketentuan peraturan tersebut."
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Pembatasan",
+      "isi": [
+        "Seorang guru paling banyak memegang 2 tugas tambahan pada waktu yang bersamaan.",
+        "Guru yang sedang menjalani masa induksi tidak diberi tugas tambahan.",
+        "Wakil Kepala Madrasah Bidang Kurikulum meninjau sebaran tugas tambahan setiap semester dan mengusulkan penyesuaian apabila terdapat penumpukan.",
+        "Penambahan tugas tambahan di tengah semester hanya dapat dilakukan atas persetujuan yang bersangkutan."
+      ]
+    }
+  ],
+  "langkah": []
+}

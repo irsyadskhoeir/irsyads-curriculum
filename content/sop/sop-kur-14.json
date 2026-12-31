@@ -1,0 +1,203 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1, diutamakan S2 kependidikan",
+        "Memahami regulasi kurikulum madrasah dan pedoman penyusunan SOP",
+        "Memiliki kemampuan manajerial, perencanaan program, dan penyusunan jadwal",
+        "Memiliki kemampuan mengoperasikan aplikasi perkantoran dan aplikasi kurikulum madrasah",
+        "Memahami visi, misi, nilai Panca Cinta, dan Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memiliki kemampuan berkoordinasi lintas bidang (Kurikulum, Kesiswaan, Pengasuhan, Tata Usaha)"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-02 — SOP Penyusunan Perencanaan Proses Pembelajaran (Buku Kerja 1 & 2)",
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "No. SOP-KUR-24 — SOP Pengelolaan Aplikasi Penilaian",
+        "No. SOP-KUR-26 — SOP Asesmen Sumatif Akhir Semester / Asesmen Sumatif Akhir Tahun",
+        "No. SOP-KUR-43 — SOP Pengawasan Kegiatan Pembelajaran"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Platform E-Learning madrasah",
+        "Server/hosting dan jaringan internet",
+        "Data guru, murid, kelas, dan mata pelajaran",
+        "Panduan penggunaan E-Learning untuk guru dan murid",
+        "Ceklis Kesiapan E-Learning per mata pelajaran",
+        "Komputer dan perangkat pendukung"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Akun yang tidak dikelola dengan baik berakibat kebocoran data dan penyalahgunaan akses",
+        "Konten E-Learning yang tidak dimutakhirkan berakibat ketidaksesuaian dengan Modul Ajar berjalan",
+        "Kegagalan pencadangan data berakibat hilangnya nilai dan bukti pembelajaran",
+        "Pelaksanaan CBT tanpa uji coba berakibat gangguan pada saat asesmen berlangsung"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Daftar akun pengguna dan tingkat aksesnya",
+        "Ceklis Kesiapan E-Learning per mata pelajaran",
+        "Log pencadangan data berkala",
+        "Rekap keaktifan guru dan murid pada platform",
+        "Berita acara gangguan sistem dan penanganannya"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menetapkan Admin E-Learning dan menyusun rencana pengelolaan platform untuk satu tahun pelajaran",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "SK Admin E-Learning, rencana pengelolaan",
+      "waktu": "Awal tahun pelajaran",
+      "hasil": "SK dan rencana pengelolaan platform"
+    },
+    {
+      "kegiatan": "Melakukan pemutakhiran data induk: tahun pelajaran, data guru, murid, rombel, mata pelajaran, dan pemetaan pengampu",
+      "pelaksana": [
+        "Admin E-Learning"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Data dari Tata Usaha, SK Pembagian Tugas Guru",
+      "waktu": "3 hari",
+      "hasil": "Data induk platform mutakhir"
+    },
+    {
+      "kegiatan": "Membuat dan mendistribusikan akun pengguna beserta tingkat aksesnya, serta mewajibkan penggantian kata sandi awal",
+      "pelaksana": [
+        "Admin E-Learning"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar akun, tanda terima akun",
+      "waktu": "2 hari",
+      "hasil": "Akun pengguna aktif dan aman"
+    },
+    {
+      "kegiatan": "Menyelenggarakan bimbingan teknis penggunaan platform bagi guru baru dan penyegaran bagi guru lama",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Admin E-Learning"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Panduan penggunaan, daftar hadir bimtek",
+      "waktu": "1 hari",
+      "hasil": "Guru mampu mengoperasikan platform"
+    },
+    {
+      "kegiatan": "Mengunggah kelengkapan kelas digital: Modul Ajar, bahan ajar, penugasan, bank soal, dan rubrik penilaian sesuai Buku Kerja 1 dan 2",
+      "pelaksana": [
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Kerja 1 & 2, materi digital",
+      "waktu": "7 hari sebelum semester dimulai",
+      "hasil": "Kelas digital siap digunakan"
+    },
+    {
+      "kegiatan": "Memeriksa kelengkapan kelas digital menggunakan Ceklis Kesiapan E-Learning",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Admin E-Learning"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Ceklis Kesiapan E-Learning",
+      "waktu": "2 hari",
+      "hasil": "Kesiapan platform terverifikasi"
+    },
+    {
+      "kegiatan": "Memanfaatkan platform dalam pembelajaran harian: distribusi materi, pengumpulan tugas, umpan balik, dan asesmen formatif",
+      "pelaksana": [
+        "Guru",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Platform E-Learning",
+      "waktu": "Sepanjang semester",
+      "hasil": "Pembelajaran digital berjalan"
+    },
+    {
+      "kegiatan": "Melakukan uji coba sistem dan simulasi CBT sebelum pelaksanaan Asesmen Sumatif",
+      "pelaksana": [
+        "Admin E-Learning"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Bank soal, perangkat CBT, jaringan",
+      "waktu": "Maksimal H-7 asesmen",
+      "hasil": "Sistem CBT siap dan teruji"
+    },
+    {
+      "kegiatan": "Melakukan pencadangan data secara berkala dan menyimpan salinannya pada media terpisah",
+      "pelaksana": [
+        "Admin E-Learning"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Media penyimpanan cadangan, log pencadangan",
+      "waktu": "Mingguan dan setiap akhir asesmen",
+      "hasil": "Data terlindungi dan dapat dipulihkan"
+    },
+    {
+      "kegiatan": "Menangani gangguan sistem, mendokumentasikan kejadian, dan menyusun berita acara apabila berdampak pada pembelajaran atau asesmen",
+      "pelaksana": [
+        "Admin E-Learning"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Berita acara gangguan sistem",
+      "waktu": "Segera saat terjadi",
+      "hasil": "Gangguan tertangani dan terdokumentasi"
+    },
+    {
+      "kegiatan": "Merekap keaktifan guru dan murid pada platform sebagai bahan supervisi pembelajaran",
+      "pelaksana": [
+        "Admin E-Learning",
+        "Wali Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Laporan keaktifan platform",
+      "waktu": "Bulanan",
+      "hasil": "Rekap keaktifan pengguna"
+    },
+    {
+      "kegiatan": "Menyusun laporan pengelolaan E-Learning dan rekomendasi pengembangan platform",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap bulanan, catatan gangguan",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan pengelolaan E-Learning"
+    }
+  ]
+}

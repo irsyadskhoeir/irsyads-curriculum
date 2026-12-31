@@ -1,0 +1,188 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1 sesuai bidang tugas",
+        "Memiliki kemampuan merencanakan dan melaksanakan pembelajaran yang bermakna",
+        "Memiliki kemampuan melakukan asesmen dan refleksi pembelajaran",
+        "Memahami kode etik guru, tata laksana, visi dan misi, nilai Panca Cinta, serta Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memahami dan dapat memanfaatkan aplikasi penunjang pembelajaran (E-Learning dan aplikasi asesmen madrasah)",
+        "Memahami karakteristik penyelenggaraan pendidikan berasrama (boarding school)",
+        "Memiliki kemampuan berkomunikasi secara santun dengan murid, wali murid, dan sesama pendidik"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "No. SOP-KUR-11 — SOP Wali Kelas Bidang Akademik",
+        "No. SOP-KUR-18 — SOP Belajar Malam Terbimbing (Muwajjahah)",
+        "No. SOP-KUR-14 — SOP Pengelolaan E-Learning dan Platform Pembelajaran Digital"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Papan/Panel Kendali Tugas Kelas",
+        "Lembar Kendali Tugas Harian (daring atau luring)",
+        "Modul Ajar dan rubrik penilaian tugas",
+        "Platform E-Learning",
+        "Agenda Harian Guru"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Tugas yang diberikan melebihi batas berakibat kelelahan murid dan menurunnya kualitas pengerjaan",
+        "Tugas tanpa rubrik dan umpan balik berakibat tugas tidak bermakna bagi capaian pembelajaran",
+        "Tugas yang tidak dicatat pada Panel Kendali berakibat penumpukan tugas lintas mata pelajaran pada hari yang sama",
+        "Tenggat tugas yang bertabrakan dengan agenda keasramaan berakibat murid mengerjakan tugas di luar waktu belajar yang sehat"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Panel Kendali Tugas Kelas per pekan",
+        "Rekap pemberian dan pengumpulan tugas per mata pelajaran",
+        "Bukti umpan balik guru atas tugas murid",
+        "Laporan wali kelas tentang beban tugas murid"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menetapkan dan menyosialisasikan ketentuan pemberian tugas: maksimal 3 tugas per kelas per hari, tenggat minimal 2 hari untuk tugas individu dan 5 hari untuk tugas proyek/kelompok, serta estimasi waktu pengerjaan maksimal 30 menit per tugas",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Slide sosialisasi, daftar hadir, dokumen ketentuan",
+      "waktu": "Awal tahun pelajaran",
+      "hasil": "Ketentuan tugas tersosialisasi"
+    },
+    {
+      "kegiatan": "Menyediakan Panel Kendali Tugas Kelas (papan kelas dan/atau lembar daring bersama) untuk setiap rombel",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Wali Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Papan kelas, lembar kendali daring",
+      "waktu": "Awal tahun pelajaran",
+      "hasil": "Tersedianya Panel Kendali Tugas pada setiap kelas"
+    },
+    {
+      "kegiatan": "Merencanakan pemberian tugas dalam Modul Ajar beserta tujuan, bentuk, rubrik penilaian, dan estimasi waktu pengerjaan",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Modul Ajar, rubrik penilaian tugas",
+      "waktu": "Saat penyusunan Buku Kerja 1",
+      "hasil": "Rencana penugasan yang terukur"
+    },
+    {
+      "kegiatan": "Memeriksa Panel Kendali Tugas sebelum memberikan tugas untuk memastikan kuota harian kelas belum terpenuhi",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Panel Kendali Tugas Kelas",
+      "waktu": "Sebelum jam pelajaran berakhir",
+      "hasil": "Kuota tugas harian terverifikasi"
+    },
+    {
+      "kegiatan": "Apabila kuota telah penuh, guru menjadwalkan ulang tugas pada hari berikutnya atau mengubahnya menjadi kegiatan tuntas di kelas",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Panel Kendali Tugas Kelas",
+      "waktu": "Saat itu juga",
+      "hasil": "Beban tugas harian tetap terkendali"
+    },
+    {
+      "kegiatan": "Mencatat tugas pada Panel Kendali Tugas: mata pelajaran, bentuk tugas, tenggat, dan estimasi waktu pengerjaan",
+      "pelaksana": [
+        "Sekretaris Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Panel Kendali Tugas Kelas",
+      "waktu": "Pada hari tugas diberikan",
+      "hasil": "Tugas tercatat dan terlihat oleh semua guru"
+    },
+    {
+      "kegiatan": "Mengerjakan tugas pada waktu belajar terjadwal, terutama sesi Belajar Malam, dengan pendampingan wali kelas atau musyrif/musyrifah",
+      "pelaksana": [
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal belajar malam, sumber belajar",
+      "waktu": "Sesuai tenggat",
+      "hasil": "Tugas dikerjakan pada waktu yang sehat dan terpantau"
+    },
+    {
+      "kegiatan": "Memantau beban tugas mingguan kelas dan melaporkan kepada Waka Kurikulum apabila terjadi penumpukan",
+      "pelaksana": [
+        "Wali Kelas"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Panel Kendali Tugas, laporan murid",
+      "waktu": "Mingguan",
+      "hasil": "Terdeteksinya penumpukan tugas"
+    },
+    {
+      "kegiatan": "Memeriksa tugas, memberikan umpan balik tertulis, dan mengembalikannya kepada murid",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rubrik penilaian, lembar tugas murid",
+      "waktu": "Maksimal 7 hari setelah pengumpulan",
+      "hasil": "Tugas dinilai dan berumpan balik"
+    },
+    {
+      "kegiatan": "Menginput nilai tugas ke aplikasi penilaian sebagai komponen asesmen formatif",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Aplikasi penilaian",
+      "waktu": "Maksimal 7 hari setelah penilaian",
+      "hasil": "Nilai tugas terekam pada aplikasi penilaian"
+    },
+    {
+      "kegiatan": "Mengevaluasi keterlaksanaan ketentuan tugas berdasarkan rekap Panel Kendali dan laporan wali kelas",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap Panel Kendali, laporan wali kelas",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan evaluasi beban tugas murid"
+    }
+  ]
+}

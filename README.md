@@ -1,47 +1,54 @@
 # Irsyads Curriculum
 
-Portal kurikulum MA ICN di jalur `/kurikulum/`. Antarmuka Leptos dikompilasi ke WebAssembly. Server Rust menggunakan Axum dan SQLite. Trunk membuat berkas pemuat WebAssembly secara otomatis. Pengembangan dan pengemasan tidak memerlukan Node.js, React, Remotion, atau kode JavaScript buatan pengembang.
+Sumber baru `curriculum.irsyads.com` dengan Rust, Leptos, dan WebAssembly. Modul ini dipasang di jalur `/kurikulum/`.
 
-Repositori ini publik. Penayangan ke domain utama merupakan keputusan pemilik. Baca [aturan kerja](AGENTS.md), [panduan layanan](docs/RUANG_TIM.md) dan [peta situs](docs/PETA_SITUS_TAYANG.md).
+**Status:** kalender dan buku SOP tayang di <https://curriculum.irsyads.com/kurikulum/> sebagai usulan. Halaman lain di `curriculum.irsyads.com` masih versi lama (HTML dan JavaScript).
 
-## Ruang publik dan internal
+Mulai dari [AGENTS.md](AGENTS.md) untuk aturan kerja dan [docs/PETA_SITUS_TAYANG.md](docs/PETA_SITUS_TAYANG.md) untuk halaman yang perlu dibangun ulang.
 
-| Jalur | Fungsi |
+## Susunan
+
+| Berkas | Isi |
 | --- | --- |
-| `/kurikulum/` | Beranda, akses cepat dan agenda terdekat menurut waktu Jakarta |
-| `/kurikulum/kalender/` | Kalender yang dapat disaring berdasarkan bulan dan jenis kegiatan |
-| `/kurikulum/sop/` | Pencarian kode, kejadian, bidang atau formulir |
-| `/kurikulum/sop/sop-07/` | Contoh halaman prosedur. Langkah lengkap diambil setelah login |
-| `/kurikulum/pustaka/` | Katalog buku dengan unduhan untuk tim |
-| `/kurikulum/tim/` | Login, akun, pemantauan, pengajuan, tinjauan dan pelaporan |
-| `/kurikulum/paparan/` | Presentasi raker untuk tim dengan navigasi papan ketik |
+| `content/kalender.json` | Kalender akademik |
+| `content/sop.json` | Daftar isi buku SOP |
+| `content/sop/<kode>.json` | Isi satu SOP atau ketentuan |
+| `src/data.rs` | Bentuk data dan tes isinya |
+| `src/muat.rs` | Mengambil isi terbaru dari GitHub |
+| `src/sunting.rs` | Halaman sunting |
+| `src/halaman.rs` | Tampilan setiap halaman |
+| `src/lib.rs` | Alamat halaman, kepala, dan kaki situs |
+| `src/tema.rs` | Tema terang dan gelap |
+| `src/bin/kemas.rs` | Pengemas hasil build |
+| `style.css` | Gaya; warna dan huruf dasarnya dari `assets/tokens.css` |
 
-Kalender memuat 146 entri dari **Kalender Akademik MA ICN 2026/2027, Master v4.3, 30 Desember 2026**. Katalog memuat 47 prosedur berdasarkan **Buku III, R36a**. Keduanya ditandai sebagai usulan. Sebutan arsip, rencana, konfirmasi dan tetap di setiap kegiatan mengikuti bahan sumber. Rincian SOP, formulir, bahan rapat, data kerja serta akun disimpan terpisah dari kode publik.
+## Mengubah isi
+
+Cara termudah: buka <https://curriculum.irsyads.com/kurikulum/sunting/>, ubah isinya, pilih **Salin isi berkas**, lalu tempel ke berkas yang sama di GitHub dan simpan. Draf hanya ada di browser penyunting. Yang bisa menyimpan hanya akun dengan akses tulis ke repo ini.
+
+**Perubahan `content/` di cabang `main` langsung tayang** dalam sekitar lima menit tanpa memasang ulang situs. Berkas yang tidak lolos pemeriksaan diabaikan, dan situs menampilkan salinan dari rilis terakhir.
+
+- `status`: `belum-ada`, `usulan`, atau `disahkan`.
+- `jenis` kegiatan: `belajar`, `penilaian`, `libur`, atau `kegiatan`.
+- `kepastian` kegiatan: `tetap`, `rencana`, `konfirmasi`, `portal`, atau `lewat`.
+- Kegiatan diurutkan menurut tanggal mulai.
+- `kode` SOP menjadi alamat dan nama berkas, misalnya `sop-kur-06` untuk `/kurikulum/sop/sop-kur-06/`.
+- Untuk SOP baru, simpan `content/sop/<kode>.json` dulu, lalu tambahkan ke `content/sop.json`.
+- SOP baru langsung bisa dibuka. Alamatnya baru punya halaman sendiri untuk mesin pencari setelah rilis berikutnya.
 
 ## Menjalankan
 
-Pasang Rust stabil, target WebAssembly, kompiler C untuk SQLite dan Trunk. Versi yang diuji adalah Trunk 0.22.3. Jalankan perintah di akar repositori.
+Perlu Rust dengan target `wasm32-unknown-unknown` dan [Trunk](https://trunkrs.dev).
 
 ```sh
-rustup show
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
+trunk serve                      # http://127.0.0.1:4590/kurikulum/
 trunk build --release
-cargo run --locked --bin kemas -- dist rilis
-cargo build --release --locked -p ruang-kurikulum
-./target/release/ruang-kurikulum init data/akses-awal.txt
-./target/release/ruang-kurikulum serve --local-http
+cargo run --bin kemas -- dist rilis
 ```
 
-Buka http://127.0.0.1:3100/kurikulum/ dan pilih **Masuk tim**. Baca berkas akses secara pribadi. Ganti sandi lalu hapus berkas sementara. Jalankan `init` hanya sekali per basis data dan gunakan folder keluaran baru untuk setiap eksekusi `kemas`. Tanpa paket internal, layanan membuat ruang kerja kosong dan akun dapat mengisi data melalui menu masing-masing.
+`rilis` harus folder baru. Hasilnya berkas statis dengan satu berkas HTML untuk setiap alamat.
 
-Untuk pengembangan tampilan publik saja, `trunk serve` melayani http://127.0.0.1:4590/kurikulum/. Penggunaan fitur bersama memerlukan server Axum. Jangan menggunakan `dist` sebagai direktori produksi karena alamat halaman dibuat pada langkah `kemas`.
+## Lisensi
 
-## Perawatan
-
-- Tetapkan jalur di `src/lib.rs` dan `Trunk.toml` secara konsisten. Jalur di server dan tautan aplikasi menggunakan awalan yang sama.
-- Perbarui data publik di `content/kalender.json` dan `content/sop.json` dari sumber yang ditunjuk pemilik. Status yang tersedia adalah `belum-ada`, `usulan`, dan `disahkan`. Urutkan tanggal kalender menurut waktu mulai. Kode SOP menjadi bagian dari URL.
-- Struktur dan uji data ada di `src/data.rs`, penelusuran di `src/cari.rs`. Untuk menguji variasi pencarian tambahan, arahkan `KASUS_SOP` ke berkas JSON lokal berisi pasangan frasa dan nomor SOP. Angka 0 berarti tidak ada kecocokan.
-- Komponen tampilan ada di `src/halaman.rs`, `src/tim.rs` dan `src/presentasi.rs`. Aturan otorisasi berada di `server/src`. Periksa kembali akses semua peran setelah perubahan.
-- Plus Jakarta Sans dan Playfair Display memakai SIL Open Font License di `assets/fonts`. Kode serta isi lainnya belum diberi lisensi.
+Huruf Plus Jakarta Sans dan Playfair Display memakai SIL Open Font License; teksnya ada di `assets/fonts`. Kode dan isi lain belum diberi lisensi.

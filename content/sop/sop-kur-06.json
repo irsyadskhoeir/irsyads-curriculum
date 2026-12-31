@@ -1,0 +1,214 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1",
+        "Memiliki kemampuan merencanakan proses pembelajaran termasuk memilih metode yang tepat untuk mencapai tujuan pembelajaran",
+        "Memiliki kemampuan melaksanakan proses pembelajaran yang bermakna dengan langkah-langkah yang tepat",
+        "Memiliki kemampuan melakukan asesmen pembelajaran",
+        "Memiliki kemampuan melakukan refleksi proses pembelajaran",
+        "Memahami kode etik guru, tata laksana, visi dan misi, nilai Panca Cinta, serta Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memahami dan dapat memanfaatkan aplikasi penunjang kegiatan pembelajaran seperti platform E-Learning dan aplikasi asesmen madrasah"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "SOP-KUR-02 — SOP Penyusunan Perencanaan Proses Pembelajaran (Buku Kerja 1 & 2)",
+        "SOP-KUR-03 — SOP Penyusunan dan Perubahan Jadwal Pelajaran",
+        "SOP-KUR-07 — SOP Guru Piket Harian (Senin s.d. Jumat)",
+        "SOP-KUR-08 — SOP Ketidakhadiran Guru dan Penugasan Guru Pengganti",
+        "SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "SOP-KUR-43 — SOP Pengawasan Kegiatan Pembelajaran",
+        "Ketentuan A-03 — Ketentuan Beban Belajar Harian Murid"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Modul Ajar",
+        "Instrumen untuk melakukan asesmen proses (formatif)",
+        "Media dan sumber pembelajaran",
+        "Komputer, internet, LCD",
+        "E-Learning",
+        "Agenda Harian Guru"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Pelaksanaan pembelajaran yang tidak mengacu pada perencanaan berakibat tidak dapat terukur dalam mencapai tujuan pendidikan",
+        "Pelaksanaan pembelajaran yang tidak dilakukan oleh guru berakibat tidak tercapainya tujuan pembelajaran dan standar kelulusan di kemudian hari",
+        "Pelaksanaan pembelajaran yang tidak dilakukan oleh guru berakibat terganggunya kelas lain yang sedang melaksanakan KBM"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Agenda Harian Guru",
+        "Jurnal Kelas",
+        "Laporan Harian Guru Piket",
+        "Dokumentasi di E-Learning"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menetapkan jadwal pelajaran, jadwal piket, dan tata tertib kegiatan belajar mengajar pada awal semester",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "SK Pembagian Tugas Guru, Kalender Akademik",
+      "waktu": "1 hari",
+      "hasil": "Jadwal pelajaran dan tata tertib KBM yang berlaku"
+    },
+    {
+      "kegiatan": "Menyiapkan Modul Ajar, bahan ajar, media, lembar kerja, dan daftar hadir sebelum jam mengajar dimulai",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Kerja 1 dan 2, E-Learning",
+      "waktu": "Sebelum jam pelajaran",
+      "hasil": "Perangkat pembelajaran siap digunakan"
+    },
+    {
+      "kegiatan": "Memastikan seluruh kelas terisi pada setiap jam pelajaran dan mencatat guru yang belum hadir",
+      "pelaksana": [
+        "Guru Piket"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Piket Harian, jadwal pelajaran",
+      "waktu": "Setiap pergantian jam",
+      "hasil": "Catatan kehadiran mengajar harian"
+    },
+    {
+      "kegiatan": "Menugaskan guru pengganti atau memberikan tugas terstruktur apabila guru berhalangan hadir",
+      "pelaksana": [
+        "Guru Piket"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Daftar guru pengganti, tugas terstruktur",
+      "waktu": "15 menit",
+      "hasil": "Kelas tetap terisi tanpa jam kosong"
+    },
+    {
+      "kegiatan": "Kegiatan pendahuluan: menyiapkan murid secara psikis dan fisik, membuka dengan doa dan tadarus, melakukan apersepsi, serta menyampaikan tujuan dan cakupan materi",
+      "pelaksana": [
+        "Guru Mapel",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Modul Ajar, daftar hadir kelas",
+      "waktu": "10 menit pertama",
+      "hasil": "Murid siap belajar dan mengetahui tujuan pembelajaran"
+    },
+    {
+      "kegiatan": "Kegiatan inti dengan pendekatan pembelajaran mendalam: memahami, mengaplikasi, dan merefleksi, disertai penguatan nilai Panca Cinta",
+      "pelaksana": [
+        "Guru Mapel",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Bahan ajar, media, lembar kerja murid",
+      "waktu": "Sesuai alokasi jam pelajaran",
+      "hasil": "Pengalaman belajar bermakna dan bukti kerja murid"
+    },
+    {
+      "kegiatan": "Mencatat kehadiran murid dan meneruskan ketidakhadiran tanpa keterangan kepada wali kelas pada hari yang sama",
+      "pelaksana": [
+        "Guru Mapel",
+        "Wali Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar hadir kelas",
+      "waktu": "Setiap pertemuan",
+      "hasil": "Data kehadiran murid per mata pelajaran"
+    },
+    {
+      "kegiatan": "Kegiatan penutup: menyimpulkan pembelajaran, memberi umpan balik, melaksanakan asesmen formatif singkat, dan menyampaikan rencana pertemuan berikutnya",
+      "pelaksana": [
+        "Guru Mapel",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Instrumen asesmen formatif",
+      "waktu": "10 menit terakhir",
+      "hasil": "Simpulan, umpan balik, dan hasil asesmen formatif"
+    },
+    {
+      "kegiatan": "Mengisi Agenda Harian Guru dan jurnal kelas pada hari yang sama",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Agenda Harian Guru, jurnal kelas",
+      "waktu": "Hari yang sama",
+      "hasil": "Agenda harian dan jurnal kelas terisi lengkap"
+    },
+    {
+      "kegiatan": "Melakukan refleksi pembelajaran dan mencatat rencana perbaikan untuk pertemuan berikutnya",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Lembar refleksi guru",
+      "waktu": "Setelah pembelajaran",
+      "hasil": "Catatan refleksi dan rencana perbaikan"
+    },
+    {
+      "kegiatan": "Merekap keterlaksanaan KBM, jam kosong, dan ketercapaian materi setiap bulan",
+      "pelaksana": [
+        "Koord. Proses Pembelajaran"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Piket Harian, Agenda Harian Guru",
+      "waktu": "Setiap akhir bulan",
+      "hasil": "Rekap keterlaksanaan KBM bulanan"
+    },
+    {
+      "kegiatan": "Menindaklanjuti temuan berupa jam kosong berulang atau materi tertinggal melalui pembinaan dan penjadwalan ulang",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Rekap keterlaksanaan KBM bulanan",
+      "waktu": "3 hari kerja",
+      "hasil": "Tindak lanjut tertulis atas temuan"
+    },
+    {
+      "kegiatan": "Melaporkan keterlaksanaan pembelajaran satu semester kepada Kepala Madrasah",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap semester",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan keterlaksanaan pembelajaran"
+    }
+  ]
+}

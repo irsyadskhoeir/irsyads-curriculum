@@ -1,0 +1,163 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan bagaimana prestasi murid pada kompetisi dihargai dalam penilaian, dan sampai batas mana penghargaan itu diberikan agar tidak menggerus keadilan penilaian bagi murid lain."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-29 Rekognisi dan Konversi Nilai bagi Murid Berprestasi",
+        "SOP-KUR-37 Pembinaan Olimpiade dan Kompetisi Akademik",
+        "SOP-KUR-38 Kelas Khusus Persiapan Olimpiade",
+        "SOP-KUR-09 Dispensasi Guru dan Murid",
+        "SOP-KUR-24 Pengelolaan Aplikasi Penilaian"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Delapan Ketentuan Pokok",
+      "isi": [
+        "Konversi menetapkan nilai MINIMUM yang dijamin pada mata pelajaran relevan, bukan nilai akhir. Apabila nilai asli murid lebih tinggi, yang dipakai adalah nilai asli.",
+        "Konversi hanya berlaku pada mata pelajaran yang relevan dengan bidang lomba, paling banyak 1 mata pelajaran, atau 2 mata pelajaran untuk lomba yang benar-benar lintas bidang.",
+        "Konversi tidak menggugurkan kewajiban murid mengikuti Asesmen Sumatif Akhir Semester atau Akhir Tahun.",
+        "Konversi hanya berlaku pada semester berjalan. Satu prestasi tidak dapat dipakai lebih dari satu kali.",
+        "Konversi hanya diberikan atas prestasi pada lomba yang tercantum dalam Daftar Lomba Terkurasi (Ketentuan A-02).",
+        "Untuk prestasi kelompok, konversi diberikan penuh apabila anggota kelompok paling banyak 3 orang; apabila lebih, konversi turun satu tingkat.",
+        "Konversi tidak berlaku pada komponen kehadiran dan penilaian sikap.",
+        "Setiap konversi ditetapkan melalui Berita Acara yang ditandatangani Kepala Madrasah dan dicatat pada leger agar terlacak."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Tabel Konversi",
+      "isi": [],
+      "tabel": [
+        [
+          "Tingkat Kompetisi",
+          "Capaian",
+          "Nilai Minimum yang Dijamin",
+          "Keterangan"
+        ],
+        [
+          "Kabupaten / Kota",
+          "Juara 1, 2, atau 3",
+          "Sama dengan KKTP",
+          "Menjamin ketuntasan pada mata pelajaran relevan"
+        ],
+        [
+          "Kabupaten / Kota",
+          "Peserta",
+          "Tidak ada konversi",
+          "Dicatat sebagai prestasi pada rapor"
+        ],
+        [
+          "Provinsi",
+          "Juara 1, 2, atau 3",
+          "85",
+          ""
+        ],
+        [
+          "Provinsi",
+          "Finalis atau peserta terpilih",
+          "Sama dengan KKTP",
+          ""
+        ],
+        [
+          "Nasional",
+          "Juara 1, 2, atau 3",
+          "92",
+          ""
+        ],
+        [
+          "Nasional",
+          "Finalis atau peserta",
+          "85",
+          "Termasuk peserta yang lolos seleksi berjenjang"
+        ],
+        [
+          "Internasional",
+          "Juara (peringkat mana pun)",
+          "95",
+          ""
+        ],
+        [
+          "Internasional",
+          "Peserta mewakili Indonesia",
+          "90",
+          ""
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Penetapan Mata Pelajaran Relevan",
+      "isi": [],
+      "tabel": [
+        [
+          "Bidang Lomba",
+          "Mata Pelajaran yang Dapat Dikonversi"
+        ],
+        [
+          "Olimpiade Matematika",
+          "Matematika"
+        ],
+        [
+          "Olimpiade Fisika, Kimia, Biologi",
+          "Mata pelajaran yang bersangkutan"
+        ],
+        [
+          "Olimpiade Astronomi, Kebumian, Komputer",
+          "Fisika atau Informatika, sesuai keputusan Tim Kurasi"
+        ],
+        [
+          "Olimpiade Ekonomi, Geografi, Sosiologi",
+          "Mata pelajaran yang bersangkutan"
+        ],
+        [
+          "Kompetisi Sains Madrasah bidang keagamaan",
+          "Al-Qur'an Hadis, Fikih, Akidah Akhlak, atau Sejarah Kebudayaan Islam"
+        ],
+        [
+          "Musabaqah Tilawatil Qur'an, tahfidz, kaligrafi",
+          "Al-Qur'an Hadis dan/atau capaian program Tahfidz"
+        ],
+        [
+          "Pidato, debat, karya tulis bahasa Arab",
+          "Bahasa Arab"
+        ],
+        [
+          "Pidato, debat, karya tulis bahasa Inggris",
+          "Bahasa Inggris"
+        ],
+        [
+          "Karya tulis ilmiah dan riset",
+          "Mata pelajaran sesuai tema karya, ditetapkan Tim Kurasi"
+        ],
+        [
+          "Seni, olahraga, dan kepramukaan",
+          "Seni Budaya atau PJOK; tidak dapat dikonversi ke mata pelajaran akademik lain"
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Yang Tidak Dapat Dikonversi",
+      "isi": [
+        "Prestasi pada lomba yang tidak terkurasi.",
+        "Prestasi yang diperoleh sebelum murid terdaftar di MA Insan Cendekia Nusantara.",
+        "Prestasi yang sertifikatnya tidak dapat diverifikasi keasliannya.",
+        "Prestasi yang tidak memiliki kaitan dengan mata pelajaran mana pun.",
+        "Keikutsertaan tanpa capaian pada kompetisi tingkat kabupaten atau di bawahnya."
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Jaminan Keadilan",
+      "isi": [
+        "Murid yang tidak mengikuti kompetisi tidak boleh dirugikan; tidak ada pengurangan nilai bagi mereka.",
+        "Guru mata pelajaran diberitahu setiap kali terjadi konversi pada mata pelajarannya dan berhak menyatakan keberatan disertai alasan.",
+        "Rekap konversi dilaporkan pada rapat pleno agar seluruh guru mengetahui dan dapat mengoreksi.",
+        "Apabila dalam satu semester konversi diberikan kepada lebih dari 10% murid pada satu mata pelajaran, tabel konversi dan Daftar Lomba Terkurasi wajib ditinjau ulang."
+      ]
+    }
+  ],
+  "langkah": []
+}

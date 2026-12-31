@@ -325,3 +325,33 @@ output{display:block;padding:12px;background:var(--surface);font-family:monospac
 .prioritas button{font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px}
 .prioritas b{border-radius:8px;background:var(--soft);padding:4px 9px;color:var(--primary)}
 @media(max-width:680px){.prioritas{display:grid;grid-template-columns:1fr 1.3fr;gap:9px}.prioritas button{font-size:12px;text-align:left}}
+
+/* Editor dari main dan langkah publik SOP. Nama kelas lama dibatasi pada editor. */
+.penyunting{max-width:1020px;margin:25px auto}
+.penyunting>h1,.penyunting h2,.bagian h2{margin-bottom:15px}
+.penyunting p,.kabar,.pengantar{margin-block:12px;max-width:76ch}
+.penyunting .catatan{position:static;display:block;max-inline-size:74ch;width:auto;padding:12px 18px;background:var(--soft);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:14px}
+.penyunting .sumber{color:var(--muted);font-size:14px}
+.penyunting .baris{display:block;margin:0;padding:12px 2px;border-top:1px solid var(--line)}
+.penyunting summary,.bagian summary,details.panel summary{cursor:pointer;font-weight:600;padding:10px 2px}
+.penyunting .isian{display:grid;gap:4px;min-width:0;font-size:14px;font-weight:600}
+.penyunting .lebar{grid-column:1/-1}
+.penyunting .kolom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:16px;margin:12px 0 20px}
+.penyunting .alat{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0 20px}
+.penyunting .alat .isian{flex:1 1 230px}
+.penyunting button,.penyunting .tombol{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:10px 15px;font-size:14px;font-weight:600}
+.penyunting input:not([type=checkbox]),.penyunting select,.penyunting textarea{min-width:0;width:100%}
+.penyunting button:hover{border-color:var(--primary)}
+.penyunting button:disabled{opacity:.55;cursor:default}
+.penyunting .simpan,.bagian{margin:20px 0;padding:clamp(16px,3vw,28px);border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.penyunting .utama,.penyunting button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.bagian li+li{margin-top:8px}
+.alurbaru{margin:0;padding:0;list-style:none}
+.alurbaru li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:18px 0;border-top:1px solid var(--line)}
+.alurbaru .nomor{font-weight:600;background:var(--soft);border-radius:50%;text-align:center;line-height:31px;width:31px;height:31px;color:var(--primary)}
+.alurbaru .pelaksana{font-weight:600;color:var(--primary);margin-bottom:5px}
+.alurbaru dl{display:block;margin:8px 0 0}
+.alurbaru dl div{display:grid;grid-template-columns:min(110px,35%) 1fr;gap:12px}
+.gulir{overflow-x:auto}
+.gulir table{width:100%;font-size:15px;border-collapse:collapse}
+.gulir td,.gulir th{min-width:125px;padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}

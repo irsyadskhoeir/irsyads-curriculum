@@ -1,0 +1,194 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1, diutamakan S2 kependidikan",
+        "Memahami regulasi kurikulum madrasah dan pedoman penyusunan SOP",
+        "Memiliki kemampuan manajerial, perencanaan program, dan penyusunan jadwal",
+        "Memiliki kemampuan mengoperasikan aplikasi perkantoran dan aplikasi kurikulum madrasah",
+        "Memahami visi, misi, nilai Panca Cinta, dan Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memiliki kemampuan berkoordinasi lintas bidang (Kurikulum, Kesiswaan, Pengasuhan, Tata Usaha)"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-43 — SOP Pengawasan Kegiatan Pembelajaran",
+        "No. SOP-KUR-07 — SOP Guru Piket Harian (Senin s.d. Jumat)",
+        "No. SOP-KUR-14 — SOP Pengelolaan E-Learning dan Platform Pembelajaran Digital"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Formulir Permohonan Kunjungan/Observasi",
+        "Buku Tamu Kunjungan Akademik",
+        "Kartu Identitas Tamu",
+        "Panduan Etika Observasi Kelas",
+        "Instrumen umpan balik tamu",
+        "Ruang penerimaan tamu dan perlengkapan presentasi"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Kunjungan tanpa penjadwalan berakibat terganggunya proses pembelajaran",
+        "Observasi tanpa panduan etika berakibat murid dan guru merasa tidak nyaman",
+        "Pengambilan gambar tanpa izin berakibat pelanggaran perlindungan data dan privasi murid",
+        "Kunjungan yang tidak didokumentasikan berakibat hilangnya peluang kemitraan dan bahan promosi mutu"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Buku Tamu Kunjungan Akademik",
+        "Arsip surat permohonan dan surat balasan",
+        "Berita acara observasi kelas",
+        "Instrumen umpan balik tamu yang terisi",
+        "Rekap kunjungan per semester"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menerima surat permohonan kunjungan atau observasi kelas dari pihak luar paling lambat H-7",
+      "pelaksana": [
+        "Humas/TU"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Surat permohonan, Formulir Permohonan Kunjungan",
+      "waktu": "Maksimal H-7",
+      "hasil": "Permohonan kunjungan tercatat"
+    },
+    {
+      "kegiatan": "Menelaah maksud kunjungan, jumlah tamu, kelas yang akan diobservasi, serta dampaknya terhadap pembelajaran",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Jadwal pelajaran, kalender akademik",
+      "waktu": "1 hari",
+      "hasil": "Hasil telaah permohonan"
+    },
+    {
+      "kegiatan": "Memberikan persetujuan dan menetapkan jadwal kunjungan; kunjungan tidak diizinkan pada pekan Asesmen Sumatif",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Draf surat balasan",
+      "waktu": "1 hari",
+      "hasil": "Surat balasan persetujuan atau penolakan"
+    },
+    {
+      "kegiatan": "Menginformasikan rencana kunjungan kepada guru kelas yang akan diobservasi dan meminta kesediaannya",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Guru Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Pemberitahuan tertulis",
+      "waktu": "Maksimal H-3",
+      "hasil": "Kesiapan guru dan kelas"
+    },
+    {
+      "kegiatan": "Menyampaikan Panduan Etika Observasi Kelas kepada tamu: tidak mengganggu jalannya pembelajaran, tidak mengambil gambar wajah murid tanpa izin, dan menempati posisi yang telah ditentukan",
+      "pelaksana": [
+        "Humas/TU"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Panduan Etika Observasi Kelas",
+      "waktu": "Sebelum memasuki kelas",
+      "hasil": "Tamu memahami ketentuan observasi"
+    },
+    {
+      "kegiatan": "Mencatat kedatangan tamu pada Buku Tamu dan memberikan Kartu Identitas Tamu",
+      "pelaksana": [
+        "Humas/TU",
+        "Tamu"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Tamu, Kartu Identitas Tamu",
+      "waktu": "Saat kedatangan",
+      "hasil": "Kehadiran tamu tercatat"
+    },
+    {
+      "kegiatan": "Melaksanakan observasi kelas dengan durasi maksimal 1 jam pelajaran per kelas dan didampingi Waka Kurikulum atau petugas yang ditunjuk",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Tamu"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal observasi, pendamping",
+      "waktu": "Maksimal 1 JP per kelas",
+      "hasil": "Observasi terlaksana tanpa mengganggu pembelajaran"
+    },
+    {
+      "kegiatan": "Melaksanakan sesi diskusi dan pertukaran informasi setelah observasi, di luar jam pembelajaran",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Waka Kurikulum",
+        "Tamu"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Ruang diskusi, bahan presentasi",
+      "waktu": "Maksimal 60 menit",
+      "hasil": "Terjadinya pertukaran gagasan dan peluang kemitraan"
+    },
+    {
+      "kegiatan": "Meminta tamu mengisi instrumen umpan balik atas penyelenggaraan pembelajaran yang diamati",
+      "pelaksana": [
+        "Humas/TU",
+        "Tamu"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Instrumen umpan balik tamu",
+      "waktu": "Sebelum kepulangan",
+      "hasil": "Umpan balik pihak eksternal"
+    },
+    {
+      "kegiatan": "Menyusun berita acara kunjungan dan menyampaikan umpan balik kepada guru yang diobservasi sebagai bahan perbaikan pembelajaran",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Berita acara, hasil umpan balik",
+      "waktu": "Maksimal 3 hari",
+      "hasil": "Umpan balik tersampaikan dan terarsip"
+    },
+    {
+      "kegiatan": "Merekap kunjungan akademik per semester sebagai bahan laporan mutu dan pengembangan kemitraan",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Humas/TU"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Tamu, berita acara",
+      "waktu": "Akhir semester",
+      "hasil": "Rekap dan laporan kunjungan akademik"
+    }
+  ]
+}

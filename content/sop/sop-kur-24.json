@@ -1,0 +1,192 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1, diutamakan S2 kependidikan",
+        "Memahami regulasi kurikulum madrasah dan pedoman penyusunan SOP",
+        "Memiliki kemampuan manajerial, perencanaan program, dan penyusunan jadwal",
+        "Memiliki kemampuan mengoperasikan aplikasi perkantoran dan aplikasi kurikulum madrasah",
+        "Memahami visi, misi, nilai Panca Cinta, dan Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memiliki kemampuan berkoordinasi lintas bidang (Kurikulum, Kesiswaan, Pengasuhan, Tata Usaha)"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "No. SOP-KUR-14 — SOP Pengelolaan E-Learning dan Platform Pembelajaran Digital",
+        "No. SOP-KUR-26 — SOP Asesmen Sumatif Akhir Semester / Asesmen Sumatif Akhir Tahun",
+        "No. SOP-KUR-30 — SOP Pengolahan dan Pembagian Laporan Hasil Belajar (Rapor)",
+        "No. SOP-KUR-31 — SOP Rapat Pleno Kenaikan Kelas dan Kelulusan",
+        "No. SOP-KUR-34 — SOP Mutasi Murid Masuk dan Keluar"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Aplikasi penilaian hasil belajar madrasah",
+        "Data induk murid, kelas, dan mata pelajaran",
+        "Format bobot dan komponen penilaian",
+        "Panduan penggunaan aplikasi penilaian",
+        "Komputer, jaringan internet, dan media pencadangan"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Bobot penilaian yang tidak diseragamkan berakibat ketidakadilan antarkelas dan antarmata pelajaran",
+        "Keterlambatan input nilai berakibat tertundanya pencetakan rapor dan rapat pleno",
+        "Data yang tidak dicadangkan berakibat hilangnya nilai murid",
+        "Hak akses yang tidak dibatasi berakibat perubahan nilai tanpa kewenangan"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Daftar akun dan hak akses aplikasi penilaian",
+        "Dokumen ketetapan bobot dan komponen penilaian",
+        "Rekap progres input nilai per guru dan per mata pelajaran",
+        "Log perubahan nilai dan berita acara perbaikan",
+        "Arsip pencadangan data nilai per periode"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menetapkan Admin Aplikasi Penilaian serta menetapkan komponen dan bobot penilaian yang berlaku seragam untuk seluruh mata pelajaran",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "SK Admin Penilaian, dokumen ketetapan bobot",
+      "waktu": "Awal semester",
+      "hasil": "SK Admin dan ketetapan bobot penilaian"
+    },
+    {
+      "kegiatan": "Memutakhirkan data induk pada aplikasi: tahun pelajaran, rombel, murid, mata pelajaran, KKTP, dan pemetaan guru pengampu",
+      "pelaksana": [
+        "Admin Penilaian"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Data Tata Usaha, SK Pembagian Tugas Guru",
+      "waktu": "3 hari",
+      "hasil": "Data induk aplikasi mutakhir"
+    },
+    {
+      "kegiatan": "Membuat akun dan mengatur hak akses berjenjang: guru (input nilai mata pelajaran sendiri), wali kelas (verifikasi kelas sendiri), admin (pengaturan sistem)",
+      "pelaksana": [
+        "Admin Penilaian"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar akun dan hak akses",
+      "waktu": "2 hari",
+      "hasil": "Akun aktif dengan hak akses sesuai kewenangan"
+    },
+    {
+      "kegiatan": "Menyelenggarakan bimbingan teknis penggunaan aplikasi penilaian bagi guru dan wali kelas",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Admin Penilaian"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Panduan aplikasi, daftar hadir bimtek",
+      "waktu": "1 hari",
+      "hasil": "Guru dan wali kelas mampu mengoperasikan aplikasi"
+    },
+    {
+      "kegiatan": "Menginput nilai asesmen formatif dan sumatif sesuai jadwal yang ditetapkan, disertai deskripsi capaian murid",
+      "pelaksana": [
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Aplikasi penilaian, daftar nilai",
+      "waktu": "Maksimal 2 pekan setelah asesmen",
+      "hasil": "Nilai terinput lengkap"
+    },
+    {
+      "kegiatan": "Memantau progres input nilai dan mengingatkan guru yang belum melengkapi",
+      "pelaksana": [
+        "Admin Penilaian"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Laporan progres input nilai",
+      "waktu": "Mingguan pada masa input",
+      "hasil": "Progres input nilai terpantau"
+    },
+    {
+      "kegiatan": "Memverifikasi kelengkapan dan kewajaran nilai kelas masing-masing serta melaporkan kejanggalan kepada Waka Kurikulum",
+      "pelaksana": [
+        "Wali Kelas"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Rekap nilai kelas",
+      "waktu": "Maksimal 3 hari setelah masa input berakhir",
+      "hasil": "Nilai kelas terverifikasi"
+    },
+    {
+      "kegiatan": "Melaksanakan perbaikan nilai apabila terdapat kekeliruan, hanya melalui pengajuan tertulis dan disertai berita acara perbaikan",
+      "pelaksana": [
+        "Admin Penilaian",
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Formulir pengajuan perbaikan, berita acara",
+      "waktu": "Maksimal 3 hari",
+      "hasil": "Nilai terkoreksi dengan bukti sah"
+    },
+    {
+      "kegiatan": "Melakukan penguncian data nilai setelah masa verifikasi berakhir",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Admin Penilaian"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Aplikasi penilaian",
+      "waktu": "Sebelum rapat pleno",
+      "hasil": "Data nilai terkunci dan sah"
+    },
+    {
+      "kegiatan": "Melakukan pencadangan data nilai dan menyimpan salinan cetak rekap nilai per kelas",
+      "pelaksana": [
+        "Admin Penilaian"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Media pencadangan, printer",
+      "waktu": "Setiap akhir periode penilaian",
+      "hasil": "Data nilai tercadangkan"
+    },
+    {
+      "kegiatan": "Menyusun laporan pengelolaan aplikasi penilaian, termasuk analisis ketepatan waktu input nilai per guru",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap progres, log aplikasi",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan pengelolaan aplikasi penilaian"
+    }
+  ]
+}

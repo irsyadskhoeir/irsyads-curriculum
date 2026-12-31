@@ -1,0 +1,205 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1, diutamakan S2 kependidikan",
+        "Memahami regulasi kurikulum madrasah dan pedoman penyusunan SOP",
+        "Memiliki kemampuan manajerial, perencanaan program, dan penyusunan jadwal",
+        "Memiliki kemampuan mengoperasikan aplikasi perkantoran dan aplikasi kurikulum madrasah",
+        "Memahami visi, misi, nilai Panca Cinta, dan Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memiliki kemampuan berkoordinasi lintas bidang (Kurikulum, Kesiswaan, Pengasuhan, Tata Usaha)"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "No. SOP-KUR-24 — SOP Pengelolaan Aplikasi Penilaian",
+        "No. SOP-KUR-05 — SOP Matrikulasi",
+        "No. SOP-KUR-11 — SOP Wali Kelas Bidang Akademik",
+        "No. SOP-KUR-30 — SOP Pengolahan dan Pembagian Laporan Hasil Belajar (Rapor)"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Formulir Permohonan Mutasi",
+        "Surat Pindah dan Surat Keterangan Pindah dari madrasah/sekolah asal",
+        "Rapor asli dan leger nilai murid",
+        "Instrumen tes penempatan dan penyetaraan nilai",
+        "Buku Induk Murid",
+        "Aplikasi EMIS/Dapodik"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Mutasi masuk tanpa tes penempatan berakibat murid tidak mampu mengikuti pembelajaran di kelasnya",
+        "Nilai dari sekolah asal yang tidak disetarakan berakibat ketidakadilan dalam penilaian rapor",
+        "Mutasi keluar tanpa penyelesaian administrasi berakibat data murid ganda pada pangkalan data",
+        "Dokumen mutasi yang tidak lengkap berakibat masalah pada penerbitan ijazah di kemudian hari"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Arsip berkas mutasi masuk dan keluar per murid",
+        "Berita Acara Tes Penempatan dan Penyetaraan Nilai",
+        "Pemutakhiran Buku Induk Murid",
+        "Rekap mutasi per semester",
+        "Bukti pemutakhiran data pada EMIS/Dapodik"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menerima permohonan mutasi dari wali murid beserta kelengkapan berkas awal",
+      "pelaksana": [
+        "Tata Usaha",
+        "Wali Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Formulir Permohonan Mutasi, berkas pendukung",
+      "waktu": "1 hari",
+      "hasil": "Permohonan mutasi tercatat"
+    },
+    {
+      "kegiatan": "Memverifikasi kelengkapan berkas: surat pindah, rapor asli, leger nilai, dan keterangan tidak dalam sanksi dari satuan pendidikan asal",
+      "pelaksana": [
+        "Tata Usaha"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Ceklis kelengkapan berkas",
+      "waktu": "2 hari",
+      "hasil": "Berkas terverifikasi"
+    },
+    {
+      "kegiatan": "Memeriksa daya tampung rombel, kesesuaian jenjang, dan kesiapan asrama sebelum menerima mutasi masuk",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Data rombel, data kapasitas asrama",
+      "waktu": "1 hari",
+      "hasil": "Kepastian ketersediaan tempat"
+    },
+    {
+      "kegiatan": "Melaksanakan tes penempatan untuk mata pelajaran inti dan kemampuan bahasa serta membaca Al-Qur'an",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Instrumen tes penempatan",
+      "waktu": "1 hari",
+      "hasil": "Hasil tes penempatan calon murid mutasi"
+    },
+    {
+      "kegiatan": "Menetapkan keputusan penerimaan mutasi masuk berdasarkan hasil verifikasi dan tes penempatan",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Hasil verifikasi dan tes",
+      "waktu": "1 hari",
+      "hasil": "Keputusan penerimaan mutasi"
+    },
+    {
+      "kegiatan": "Melakukan penyetaraan nilai dari satuan pendidikan asal ke dalam struktur kurikulum madrasah dan menuangkannya dalam berita acara",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rapor asal, struktur kurikulum madrasah",
+      "waktu": "3 hari",
+      "hasil": "Berita Acara Penyetaraan Nilai"
+    },
+    {
+      "kegiatan": "Menetapkan program pendampingan penyesuaian bagi murid mutasi masuk, meliputi materi yang belum ditempuh dan program bahasa serta Tahfidz",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Wali Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Hasil tes penempatan, jadwal klinik",
+      "waktu": "Maksimal 1 pekan setelah masuk",
+      "hasil": "Rencana pendampingan penyesuaian"
+    },
+    {
+      "kegiatan": "Mencatat murid pada Buku Induk, aplikasi penilaian, E-Learning, dan pangkalan data EMIS/Dapodik",
+      "pelaksana": [
+        "Tata Usaha"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Induk, aplikasi madrasah",
+      "waktu": "Maksimal 7 hari",
+      "hasil": "Data murid terekam pada seluruh sistem"
+    },
+    {
+      "kegiatan": "Untuk mutasi keluar: memastikan tidak ada tanggungan administrasi, buku perpustakaan, dan kewajiban akademik yang belum diselesaikan",
+      "pelaksana": [
+        "Tata Usaha",
+        "Wali Kelas"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Ceklis penyelesaian tanggungan",
+      "waktu": "3 hari",
+      "hasil": "Tanggungan murid tuntas"
+    },
+    {
+      "kegiatan": "Menerbitkan Surat Pindah, salinan rapor terlegalisir, dan surat keterangan kepindahan yang ditandatangani Kepala Madrasah",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Tata Usaha"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Format Surat Pindah, rapor",
+      "waktu": "Maksimal 3 hari",
+      "hasil": "Dokumen mutasi keluar diterbitkan"
+    },
+    {
+      "kegiatan": "Memutakhirkan status murid pada pangkalan data dan mengarsipkan seluruh berkas mutasi",
+      "pelaksana": [
+        "Tata Usaha"
+      ],
+      "keputusan": false,
+      "kelengkapan": "EMIS/Dapodik, arsip berkas",
+      "waktu": "Maksimal 7 hari",
+      "hasil": "Data mutakhir dan berkas terarsip"
+    },
+    {
+      "kegiatan": "Merekap mutasi per semester dan menganalisis penyebabnya sebagai bahan evaluasi layanan madrasah",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Tata Usaha"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap mutasi",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan analisis mutasi murid"
+    }
+  ]
+}

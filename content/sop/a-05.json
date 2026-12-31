@@ -1,0 +1,112 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menyeragamkan penetapan Kriteria Ketercapaian Tujuan Pembelajaran dan bobot komponen nilai agar penilaian antarguru dan antarkelas dapat dibandingkan secara adil."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-23 Penilaian Proses dan Hasil Pembelajaran",
+        "SOP-KUR-24 Pengelolaan Aplikasi Penilaian",
+        "SOP-KUR-27 Asesmen Susulan, Remedial, dan Pengayaan",
+        "SOP-KUR-30 Pengolahan dan Pembagian Rapor"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Penetapan KKTP",
+      "isi": [
+        "KKTP ditetapkan oleh guru bersama MGMP internal untuk setiap tujuan pembelajaran, bukan satu angka tunggal untuk satu mata pelajaran sepanjang semester.",
+        "Rentang KKTP yang berlaku di MA Insan Cendekia Nusantara adalah 70 sampai dengan 78.",
+        "KKTP standar madrasah yang dipakai sebagai acuan pelaporan adalah 75.",
+        "Penetapan KKTP mempertimbangkan kerumitan materi, daya dukung sarana, dan kemampuan awal murid, serta disahkan bersama Buku Kerja 1.",
+        "KKTP diumumkan kepada murid pada awal setiap lingkup materi."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Bobot Komponen Nilai Akhir Semester",
+      "isi": [],
+      "tabel": [
+        [
+          "Komponen",
+          "Bobot",
+          "Cakupan"
+        ],
+        [
+          "Penilaian Harian (PH)",
+          "65%",
+          "Asesmen formatif dan tugas, asesmen sumatif lingkup materi, serta Asesmen Sumatif Tengah Semester (ASTS) sebagaimana diatur dalam SOP-KUR-25"
+        ],
+        [
+          "Asesmen Sumatif Akhir Semester (ASAS) / Akhir Tahun (ASAT)",
+          "35%",
+          "Asesmen menyeluruh pada akhir semester atau akhir tahun pelajaran sebagaimana diatur dalam SOP-KUR-26"
+        ],
+        [
+          "Nilai akhir semester",
+          "100%",
+          "Dibulatkan ke bilangan bulat terdekat"
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Untuk mata pelajaran yang bersifat praktik dominan, bobot Penilaian Harian dapat dinaikkan menjadi 70% dan Asesmen Sumatif Akhir Semester diturunkan menjadi 30%, atas persetujuan Wakil Kepala Madrasah Bidang Kurikulum.",
+        "Skor Asesmen Sumatif Tengah Semester (ASTS) diperhitungkan secara proporsional di dalam komponen Penilaian Harian bersama asesmen formatif, tugas, dan asesmen sumatif lingkup materi. ASTS tidak menggantikan dan tidak mengurangi kewajiban murid mengikuti ASAS/ASAT; keduanya merupakan dua sumber data yang berbeda.",
+        "Skor ASTS sekaligus menjadi dasar penyusunan Laporan Perkembangan Triwulan yang disampaikan kepada wali murid, terpisah dari dan tidak menggantikan rapor semester.",
+        "Catatan pemutakhiran: Pasal 2 ini menggantikan rumusan bobot sebelumnya (asesmen formatif dan tugas 30%, asesmen sumatif lingkup materi 30%, Asesmen Sumatif Akhir Semester 40%) menyusul ditetapkannya SOP-KUR-24. Pemutakhiran berlaku setelah ditetapkan melalui rapat pimpinan."
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Nilai Hasil Remedial",
+      "isi": [
+        "Nilai akhir hasil remedial setinggi-tingginya sama dengan KKTP.",
+        "Ketentuan ini berlaku agar murid yang tuntas pada kesempatan pertama tidak dirugikan.",
+        "Remedial wajib didahului pembelajaran ulang, bukan sekadar mengulang tes."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Predikat",
+      "isi": [],
+      "tabel": [
+        [
+          "Predikat",
+          "Rentang Nilai",
+          "Makna"
+        ],
+        [
+          "A",
+          "90 – 100",
+          "Melampaui capaian yang diharapkan secara konsisten"
+        ],
+        [
+          "B",
+          "80 – 89",
+          "Mencapai capaian yang diharapkan dengan baik"
+        ],
+        [
+          "C",
+          "KKTP – 79",
+          "Mencapai capaian minimal yang diharapkan"
+        ],
+        [
+          "D",
+          "Di bawah KKTP",
+          "Belum mencapai capaian minimal; memerlukan pendampingan"
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Larangan",
+      "isi": [
+        "Guru tidak diperkenankan menaikkan nilai tanpa dasar asesmen yang tercatat.",
+        "Perubahan nilai yang telah diinput hanya dapat dilakukan melalui prosedur perbaikan nilai disertai berita acara.",
+        "Kehadiran dan sikap tidak diperhitungkan sebagai komponen nilai pengetahuan, tetapi dilaporkan tersendiri."
+      ]
+    }
+  ],
+  "langkah": []
+}

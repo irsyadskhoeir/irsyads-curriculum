@@ -1,7 +1,8 @@
 use crate::{
     api::{self, baris, param, teks},
     cari,
-    data::{self, Jenis, Kegiatan, Sop, Status},
+    data::{self, Bagian, BukuSop, Dokumen, Isi, Jenis, Kalender, Kegiatan, Langkah, Sop, Status},
+    muat::{muat, Muatan},
     visual::{ikon, kepala},
     Halaman,
 };
@@ -10,6 +11,9 @@ use leptos::{ev, html};
 pub(crate) fn tampil(h: &Halaman) -> AnyView {
     match h {
         Halaman::Beranda => beranda().into_any(),
+        Halaman::Sunting => {
+            view! {<section class="penyunting"><crate::sunting::Sunting/></section>}.into_any()
+        }
         Halaman::Kalender => kalender().into_any(),
         Halaman::Sop => daftar_sop().into_any(),
         Halaman::Dokumen(k) => dokumen(k).into_any(),
@@ -27,6 +31,23 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         .into_any(),
     }
 }
+fn belum<T>(muatan: &Muatan<T>) -> AnyView {
+    match muatan {
+        Muatan::Gagal => view! { <p class="kabar" role="alert">"Isi belum bisa dimuat. Periksa sambungan internet, lalu muat ulang halaman."</p> }.into_any(),
+        _ => view! { <p class="kabar" role="status">"Memuat…"</p> }.into_any(),
+    }
+}
+
+pub(crate) fn hari_ini() -> String {
+    let kini = js_sys::Date::new_0();
+    format!(
+        "{:04}-{:02}-{:02}",
+        kini.get_full_year(),
+        kini.get_month() + 1,
+        kini.get_date()
+    )
+}
+
 fn tanda(s: Status) -> impl IntoView {
     view! { <span class=s.kelas()>{s.label()}</span> }
 }
@@ -35,29 +56,7 @@ fn tanda(s: Status) -> impl IntoView {
     reason = "Satu templat Leptos dengan setiap elemen dan atribut pada baris terpisah"
 )]
 fn beranda() -> impl IntoView {
-    let k = data::kalender();
-    let mut waktu = js_sys::Date::now() + 25_200_000.;
-    if !waktu.is_finite() {
-        waktu = 0.;
-    }
-    let kini = js_sys::Date::new(&waktu.into())
-        .to_iso_string()
-        .as_string()
-        .unwrap_or_default();
-    let hari = kini.get(..10).unwrap_or_default();
-    let baru = k
-        .kegiatan
-        .iter()
-        .filter(|e| e.selesai.as_str() >= hari)
-        .take(3)
-        .cloned()
-        .collect::<Vec<_>>();
-    let lewat = baru.is_empty();
-    let tampil = if lewat {
-        k.kegiatan.into_iter().rev().take(3).collect()
-    } else {
-        baru
-    };
+    let agenda = agenda_terbaru();
     let pintu = [
         (
             "calendar",
@@ -125,7 +124,7 @@ fn beranda() -> impl IntoView {
                         })}
                 </div>
             </div>
-            <span class="tahun">"TAHUN PELAJARAN " <b>{k.tahun}</b></span>
+            <span class="tahun">"TAHUN PELAJARAN " <b>{move||agenda.with(|k|k.tahun.clone())}</b></span>
         </section>
         <div class="baris">
             <h2>"Akses cepat"</h2>
@@ -146,7 +145,42 @@ fn beranda() -> impl IntoView {
                     }
                 })}
         </div>
-        <div class="baris">
+        {move||agenda_depan(agenda)}
+    }
+}
+fn agenda_terbaru() -> Memo<Kalender> {
+    let sumber = muat::<Kalender>("kalender.json".into());
+    Memo::new(move |_| match sumber.get() {
+        Muatan::Ada(k) => k,
+        _ => Kalender::baca(include_str!("../content/kalender.json")).expect("salinan kalender"),
+    })
+}
+fn agenda_depan(agenda: Memo<Kalender>) -> impl IntoView {
+    let k = agenda.get();
+    let mut waktu = js_sys::Date::now() + 25_200_000.;
+    if !waktu.is_finite() {
+        waktu = 0.;
+    }
+    let kini = js_sys::Date::new(&waktu.into())
+        .to_iso_string()
+        .as_string()
+        .unwrap_or_default();
+    let hari = kini.get(..10).unwrap_or_default();
+    let baru = k
+        .kegiatan
+        .iter()
+        .filter(|e| e.selesai.as_str() >= hari)
+        .take(3)
+        .cloned()
+        .collect::<Vec<_>>();
+    let lewat = baru.is_empty();
+    let tampil = if lewat {
+        k.kegiatan.into_iter().rev().take(3).collect()
+    } else {
+        baru
+    };
+
+    view! {        <div class="baris">
             <h2>{if lewat { "Agenda terakhir" } else { "Agenda terdekat" }}</h2>
             <a href=Halaman::Kalender.jalur()>"Lihat kalender"{ikon("right")}</a>
         </div>
@@ -161,181 +195,256 @@ fn kegiatan(e: Kegiatan) -> impl IntoView {
             <strong>{data::rentang(&e.mulai, &e.selesai)}</strong>
             <div>
                 <b>{e.judul}</b>
-                <small>{e.jenis.label()}" · "{e.catatan}</small>
+                <small>{e.jenis.label()}" · "{e.kepastian.label()}{(!e.catatan.is_empty()).then(||format!(" · {}",e.catatan))}</small>
             </div>
         </article>
     }
 }
 fn kalender() -> impl IntoView {
-    let k = data::kalender();
+    let terbaru = agenda_terbaru();
+    let lama = RwSignal::new(false);
     let jenis = RwSignal::new(None::<Jenis>);
     let bulan = RwSignal::new(String::new());
-    let semua = StoredValue::new(k.kegiatan);
-    let mut labels = semua
-        .get_value()
-        .iter()
-        .map(|e| data::bulan(&e.mulai))
-        .collect::<Vec<_>>();
-    labels.dedup();
-    let pilih = move |v: Option<Jenis>, n: &'static str| {
+    let render = move |k: Kalender| {
+        let semua = StoredValue::new(k.kegiatan);
+        let mut labels = semua
+            .get_value()
+            .iter()
+            .map(|e| data::bulan(&e.mulai))
+            .collect::<Vec<_>>();
+        labels.dedup();
+        let pilih = move |v: Option<Jenis>, n: &'static str| {
+            view! {
+                <button aria-pressed=move || (jenis.get() == v).to_string() on:click=move |_| jenis.set(v)>
+                    {n}
+                </button>
+            }
+        };
         view! {
-            <button aria-pressed=move || (jenis.get() == v).to_string() on:click=move |_| jenis.set(v)>
-                {n}
-            </button>
+            {kepala(
+                "Agenda madrasah",
+                "Kalender akademik",
+                &format!("Tahun pelajaran {} · {} · {}", k.tahun, k.versi, k.sumber),
+            )}
+            {tanda(k.status)}
+            {(k.status==Status::Usulan).then(||view!{<p class="kabar">"Jadwal masih berupa usulan. Tunggu surat resmi madrasah sebelum mengatur perjalanan."</p>})}
+            <div class="filter">
+            <button aria-pressed=move||lama.get().to_string() on:click=move|_|lama.update(|v|*v= !*v)>"Tampilkan yang sudah lewat"</button>
+                <select aria-label="Bulan" on:change=move |e| bulan.set(event_target_value(&e))>
+                    <option value="">"Semua bulan"</option>
+                    {labels.into_iter().map(|t| view! { <option>{t}</option> }).collect_view()}
+                </select>
+                {pilih(None, "Semua")}
+                {Jenis::SEMUA.map(|j| pilih(Some(j), j.label()))}
+            </div>
+            {move || {
+                let mut grup: Vec<(String, Vec<Kegiatan>)> = vec![];
+                let (b, j) = (bulan.get(), jenis.get());let kini=hari_ini();
+                for e in semua.get_value().into_iter().filter(|e| j.is_none_or(|t| t == e.jenis)) {
+                    if !lama.get() && e.selesai<kini{continue}let judul = data::bulan(&e.mulai);
+                    if !b.is_empty() && b != judul {
+                        continue;
+                    }
+                    if grup.last().is_none_or(|x| x.0 != judul) {
+                        grup.push((judul, vec![]));
+                    }
+                    if let Some(x) = grup.last_mut() {
+                        x.1.push(e);
+                    }
+                }
+                if grup.is_empty() {
+                    return view! { <p class="panel">"Tidak ada agenda untuk pilihan ini."</p> }.into_any();
+                }
+                grup.into_iter()
+                    .map(|(nama, list)| {
+                        view! {
+                            <section class="panel agenda">
+                                <h2>{nama}</h2>
+                                {list.into_iter().map(kegiatan).collect_view()}
+                            </section>
+                        }
+                    })
+                    .collect_view()
+                    .into_any()
+            }}
         }
     };
-    view! {
-        {kepala(
-            "Agenda madrasah",
-            "Kalender akademik",
-            &format!("Tahun pelajaran {} · {} · {}", k.tahun, k.versi, k.sumber),
-        )}
-        {tanda(k.status)}
-        <div class="filter">
-            <select aria-label="Bulan" on:change=move |e| bulan.set(event_target_value(&e))>
-                <option value="">"Semua bulan"</option>
-                {labels.into_iter().map(|t| view! { <option>{t}</option> }).collect_view()}
-            </select>
-            {pilih(None, "Semua")}
-            {Jenis::SEMUA.map(|j| pilih(Some(j), j.label()))}
-        </div>
-        {move || {
-            let mut grup: Vec<(String, Vec<Kegiatan>)> = vec![];
-            let (b, j) = (bulan.get(), jenis.get());
-            for e in semua.get_value().into_iter().filter(|e| j.is_none_or(|t| t == e.jenis)) {
-                let judul = data::bulan(&e.mulai);
-                if !b.is_empty() && b != judul {
-                    continue;
-                }
-                if grup.last().is_none_or(|x| x.0 != judul) {
-                    grup.push((judul, vec![]));
-                }
-                if let Some(x) = grup.last_mut() {
-                    x.1.push(e);
-                }
-            }
-            if grup.is_empty() {
-                return view! { <p class="panel">"Tidak ada agenda untuk pilihan ini."</p> }.into_any();
-            }
-            grup.into_iter()
-                .map(|(nama, list)| {
-                    view! {
-                        <section class="panel agenda">
-                            <h2>{nama}</h2>
-                            {list.into_iter().map(kegiatan).collect_view()}
-                        </section>
-                    }
-                })
-                .collect_view()
-                .into_any()
-        }}
-    }
+    move || render(terbaru.get())
 }
 fn daftar_sop() -> impl IntoView {
-    let buku = data::sop();
+    let muatan = muat::<BukuSop>("sop.json".into());
+    let sesi = expect_context::<api::Sinyal>();
     let q = RwSignal::new(param("q").chars().take(120).collect::<String>());
     let kategori = RwSignal::new(String::new());
-    let mut kategori_list = buku.dokumen.iter().map(bidang).collect::<Vec<_>>();
-    kategori_list.sort();
-    kategori_list.dedup();
-    let docs = StoredValue::new(buku.dokumen);
-    view! {
-        {kepala(
-            "Buku III · R36a",
-            "Cari SOP",
-            "Ketik kejadian, kode SOP, atau nomor formulir. Masuk untuk melihat langkah kerja dan bukti yang diperlukan.",
-        )}
-        {tanda(buku.status)}
-        <div class="filter">
-            <div class="pencarian">
-                {ikon("search")}
-                <input
-                    type="search"
-                    prop:value=move || q.get()
-                    on:input=move |e| q.set(event_target_value(&e))
-                    aria-label="Cari kejadian"
-                    placeholder="Misalnya, kelas kosong"
-                    maxlength="120"
-                />
-            </div>
-            <select
-                aria-label="Bidang SOP"
-                prop:value=move || kategori.get()
-                on:change=move |e| kategori.set(event_target_value(&e))
-            >
-                <option value="">"Semua bidang"</option>
-                {kategori_list.into_iter().map(|k| view! { <option>{k}</option> }).collect_view()}
-            </select>
-            <button on:click=move |_| {
-                q.set(String::new());
-                kategori.set(String::new());
-            }>"Atur ulang"</button>
-        </div>
-        {move || {
-            let (c, k) = (q.get(), kategori.get());
-            let res = docs
-                .with_value(|d| cari::cocok(d, &c))
-                .into_iter()
-                .filter(|s| k.is_empty() || bidang(s) == k)
-                .collect::<Vec<_>>();
-            let count = res.len();
-            let enc = js_sys::encode_uri_component(&c).as_string().unwrap_or_default();
-            view! {
-                <p role="status" class="hasil">
-                    {if count == 0 {
-                        "Belum ada SOP yang cocok. Coba kata lain atau hapus filter.".into()
-                    } else {
-                        format!("{count} prosedur ditemukan")
-                    }}
-                </p>
-                <div class="duo">
-                    {res
-                        .into_iter()
-                        .map(|d| {
-                            let link = format!("{}?q={enc}", Halaman::Dokumen(d.kode.clone()).jalur());
-                            view! {
-                                <a class="panel hasilitem" href=link>
-                                    <small>{d.kode.to_uppercase()}"  ·  "{bidang(&d)}{ikon("up")}</small>
-                                    <h3>{d.judul}</h3>
-                                    <p>{d.ringkasan}</p>
-                                </a>
-                            }
-                        })
-                        .collect_view()}
+    let render = move |mut buku: BukuSop| {
+        if sesi.with(|s| s["user"]["must_change"] == false) {
+            buku.dokumen.push(cari::lampiran());
+        }
+        let mut kategori_list = buku.dokumen.iter().map(bidang).collect::<Vec<_>>();
+        kategori_list.sort();
+        kategori_list.dedup();
+        let docs = StoredValue::new(buku.dokumen);
+        view! {
+            {kepala(
+                &buku.versi,
+                "Cari SOP",
+                "Ketik kejadian, kode SOP, atau nomor formulir. Pilih hasil untuk melihat langkah kerja.",
+            )}
+            {tanda(buku.status)}
+            <div class="filter">
+                <div class="pencarian">
+                    {ikon("search")}
+                    <input
+                        type="search"
+                        prop:value=move || q.get()
+                        on:input=move |e| q.set(event_target_value(&e))
+                        aria-label="Cari kejadian"
+                        placeholder="Misalnya, kelas kosong"
+                        maxlength="120"
+                    />
                 </div>
-            }
-        }}
+                <select
+                    aria-label="Bidang SOP"
+                    prop:value=move || kategori.get()
+                    on:change=move |e| kategori.set(event_target_value(&e))
+                >
+                    <option value="">"Semua bidang"</option>
+                    {kategori_list.into_iter().map(|k| view! { <option>{k}</option> }).collect_view()}
+                </select>
+                <button on:click=move |_| {
+                    q.set(String::new());
+                    kategori.set(String::new());
+                }>"Atur ulang"</button>
+            </div>
+            {move || {
+                let (c, k) = (q.get(), kategori.get());
+                let res = docs
+                    .with_value(|d| cari::cocok(d, &c))
+                    .into_iter()
+                    .filter(|s| k.is_empty() || bidang(s) == k)
+                    .collect::<Vec<_>>();
+                let count = res.len();
+                let enc = js_sys::encode_uri_component(&c).as_string().unwrap_or_default();
+                view! {
+                    <p role="status" class="hasil">
+                        {if count == 0 {
+                            "Belum ada SOP yang cocok. Coba kata lain atau hapus filter.".into()
+                        } else {
+                            format!("{count} prosedur ditemukan")
+                        }}
+                    </p>
+                    <div class="duo">
+                        {res
+                            .into_iter()
+                            .map(|d| {
+                                let link = format!("{}?q={enc}", Halaman::Dokumen(d.kode.clone()).jalur());
+                                view! {
+                                    <a class="panel hasilitem" href=link>
+                                        <small>{d.kode.to_uppercase()}"  ·  "{bidang(&d)}{ikon("up")}</small>
+                                        <h3>{d.judul.clone()}</h3>
+                                        <p>{cari::ringkasan(&d)}</p>
+                                    </a>
+                                }
+                            })
+                            .collect_view()}
+                    </div>
+                }
+            }}
+        }
+    };
+    move || {
+        render(if let Muatan::Ada(b) = muatan.get() {
+            b
+        } else {
+            data::sop()
+        })
     }
 }
 fn bidang(d: &Sop) -> String {
-    d.bagian
-        .first()
-        .and_then(|x| x.isi.first())
-        .cloned()
-        .unwrap_or_default()
+    d.bab.clone()
 }
-fn dokumen(kode: &str) -> impl IntoView {
-    let q = js_sys::encode_uri_component(&param("q"))
-        .as_string()
-        .unwrap_or_default();
-    data::sop().dokumen.into_iter().find(|d|d.kode==kode).map(|d|view! {
-        <a class="balik" href=format!("/kurikulum/sop/?q={q}")>
-            {ikon("left")}
-            "Hasil pencarian"
-        </a>
-        {kepala(&format!("{} · {}", kode.to_uppercase(), bidang(&d)), &d.judul, &d.ringkasan)}
-        {tanda(d.status)}
-        {d.bagian.iter().skip(1).map(|b| view! { <p>{b.isi.join(" · ")}</p> }).collect_view()}
-        {api::privat(langkah)}
-    })
+fn dokumen(kode: &str) -> AnyView {
+    if kode == "r36a-47" {
+        return view!{<div class="judul"><h1>"Semester Pendek"</h1><p>"Lampiran internal R36a · Usulan"</p></div>{api::privat(lampiran_sop)}}.into_any();
+    }
+    let sesi = expect_context::<api::Sinyal>();
+    let terkait = kode.starts_with("sop-kur-");
+    view!{<HalamanDokumen kode=kode.to_owned()/>{move|| (terkait&&sesi.with(|s|s["user"]["must_change"]==false)).then(||view!{<details class="panel"><summary>"Bahan tim dan formulir R36a · Usulan"</summary>{lampiran_sop()}</details>})}}.into_any()
 }
-fn langkah() -> AnyView {
+fn langkah((i, l): (usize, Langkah)) -> impl IntoView {
+    let rinci = [
+        ("Kelengkapan", l.kelengkapan),
+        ("Waktu", l.waktu),
+        ("Hasil", l.hasil),
+    ]
+    .into_iter()
+    .filter(|(_, isi)| !isi.is_empty())
+    .map(|(nama, isi)| view! { <div><dt>{nama}</dt><dd>{isi}</dd></div> })
+    .collect_view();
+    view! {
+        <li><span class="nomor" aria-hidden="true">{i + 1}</span><div>
+            <p class="pelaksana">{l.pelaksana.join(", ")}{l.keputusan.then_some(" · Titik keputusan")}</p>
+            <p>{l.kegiatan}</p><dl>{rinci}</dl></div></li>
+    }
+}
+
+fn bagian(b: Bagian) -> impl IntoView {
+    let mut baris = b.tabel.into_iter();
+    let tabel = baris.next().map(|kepala| view! {
+        <div class="gulir" tabindex="0" role="group" aria-label="Tabel"><table>
+            <thead><tr>{kepala.into_iter().map(|x| view! { <th scope="col">{x}</th> }).collect_view()}</tr></thead>
+            <tbody>{baris.map(|r| view! { <tr>{r.into_iter().map(|x| view! { <td>{x}</td> }).collect_view()}</tr> }).collect_view()}</tbody>
+        </table></div>
+    });
+    let isi = match b.isi.len() {
+        0 => ().into_any(),
+        1 => view! { <p>{b.isi.into_iter().next()}</p> }.into_any(),
+        _ => view! { <ul>{b.isi.into_iter().map(|x| view! { <li>{x}</li> }).collect_view()}</ul> }
+            .into_any(),
+    };
+    view! { <section class="panel bagian">{(!b.judul.is_empty()).then(|| view! { <h2>{b.judul}</h2> })}{isi}{tabel}</section> }
+}
+
+#[component]
+fn HalamanDokumen(kode: String) -> impl IntoView {
+    let buku = muat::<BukuSop>("sop.json".into());
+    let isi = muat::<Dokumen>(format!("sop/{kode}.json"));
+    let kepala = {
+        let kode = kode.clone();
+        move || {
+            match buku.get() {
+            Muatan::Ada(b) => b.dokumen.into_iter().find(|d| d.kode == kode).map(|d| {
+                document().set_title(&format!("{}, Irsyads Curriculum", d.judul));
+                view! { <h1>{d.judul}</h1><p class="pengantar">{d.kode.to_uppercase()}" · "{d.bab}" "{tanda(d.status)}</p> }
+            }),
+            _ => None,
+        }
+        }
+    };
+    view! {
+        <a class="balik" href=format!("/kurikulum/sop/?q={}",js_sys::encode_uri_component(&param("q")).as_string().unwrap_or_default())>{ikon("left")}"Hasil pencarian"</a>
+        <div class="judul">{kepala}</div>
+        {move || match isi.get() {
+            Muatan::Ada(d) => {
+                let alur = (!d.langkah.is_empty()).then(|| view! {
+                    <section class="panel bagian"><h2>"Alur prosedur"</h2><ol class="alurbaru">{d.langkah.into_iter().enumerate().map(langkah).collect_view()}</ol></section>
+                });
+                view! { {alur}{d.bagian.into_iter().map(bagian).collect_view()} }.into_any()
+            }
+            Muatan::Gagal => view! { <p class="kabar" role="alert">"Dokumen "{kode.to_uppercase()}" tidak ditemukan atau belum bisa dimuat."</p> }.into_any(),
+            lain @ Muatan::Menunggu => belum(&lain),
+        }}
+    }
+}
+
+fn lampiran_sop() -> AnyView {
     let Halaman::Dokumen(k) = Halaman::dari(&window().location().pathname().unwrap_or_default())
     else {
         return ().into_any();
     };
     let id = k
-        .trim_start_matches("sop-")
+        .trim_start_matches("sop-kur-")
+        .trim_start_matches("r36a-")
         .parse::<usize>()
         .unwrap_or_default();
     let val = api::ambil("media/sop.json");

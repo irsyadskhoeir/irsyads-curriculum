@@ -3,7 +3,9 @@ mod api;
 mod cari;
 pub mod data;
 mod halaman;
+mod muat;
 mod presentasi;
+mod sunting;
 mod tema;
 mod tim;
 mod visual;
@@ -17,6 +19,7 @@ pub const DASAR: &str = "/kurikulum";
 pub enum Halaman {
     Beranda,
     Kalender,
+    Sunting,
     Pustaka,
     Tim,
     Paparan,
@@ -37,14 +40,13 @@ impl Halaman {
         let bagian: Vec<&str> = sisa.trim_matches('/').split('/').collect();
         match bagian[..] {
             [""] => Self::Beranda,
+            ["sunting"] => Self::Sunting,
             ["kalender"] => Self::Kalender,
             ["pustaka"] => Self::Pustaka,
             ["tim"] => Self::Tim,
             ["paparan"] => Self::Paparan,
             ["sop"] => Self::Sop,
-            ["sop", kode] if data::sop().dokumen.iter().any(|d| d.kode == kode) => {
-                Self::Dokumen(kode.into())
-            }
+            ["sop", kode] if data::kode_sah(kode) => Self::Dokumen(kode.into()),
             _ => Self::TidakAda,
         }
     }
@@ -53,6 +55,7 @@ impl Halaman {
     pub fn jalur(&self) -> String {
         match self {
             Self::Beranda | Self::TidakAda => format!("{DASAR}/"),
+            Self::Sunting => format!("{DASAR}/sunting/"),
             Self::Kalender => format!("{DASAR}/kalender/"),
             Self::Pustaka => format!("{DASAR}/pustaka/"),
             Self::Tim => format!("{DASAR}/tim/"),
@@ -66,6 +69,7 @@ impl Halaman {
     pub fn judul(&self) -> String {
         match self {
             Self::Beranda => "Irsyads Curriculum".into(),
+            Self::Sunting => "Sunting isi · Irsyads Curriculum".into(),
             Self::Kalender => "Kalender akademik, Irsyads Curriculum".into(),
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
@@ -77,7 +81,10 @@ impl Halaman {
                     .into_iter()
                     .find(|d| d.kode == *kode)
                     .map(|d| d.judul);
-                format!("{}, Irsyads Curriculum", nama.unwrap_or_default())
+                format!(
+                    "{}, Irsyads Curriculum",
+                    nama.unwrap_or_else(|| "SOP".into())
+                )
             }
             Self::TidakAda => "Halaman tidak ada, Irsyads Curriculum".into(),
         }
@@ -89,6 +96,8 @@ impl Halaman {
         let mut daftar = vec![
             Self::Beranda,
             Self::Kalender,
+            Self::Sunting,
+            Self::Dokumen("r36a-47".into()),
             Self::Sop,
             Self::Pustaka,
             Self::Tim,
@@ -172,6 +181,7 @@ fn App() -> impl IntoView {
             <span>"Purwakarta"</span>
             <a href="https://irsyads.com/id">"irsyads.com"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
+            <a href=Halaman::Sunting.jalur()>"Sunting isi"</a>
             <a href="https://irsyads.com/id/privacy">"Privasi"</a>
         </footer>
     }
@@ -199,7 +209,7 @@ mod tests {
             "/",
             "/kurikulumx",
             "/kurikulum/lain",
-            "/kurikulum/sop/tidak-ada",
+            "/kurikulum/sop/Salah_Kode",
             "/kurikulum/kalender/x",
         ] {
             assert_eq!(Halaman::dari(jalur), Halaman::TidakAda, "{jalur}");

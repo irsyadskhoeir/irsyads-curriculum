@@ -1,0 +1,188 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1, diutamakan S2 kependidikan",
+        "Memahami regulasi kurikulum madrasah dan pedoman penyusunan SOP",
+        "Memiliki kemampuan manajerial, perencanaan program, dan penyusunan jadwal",
+        "Memiliki kemampuan mengoperasikan aplikasi perkantoran dan aplikasi kurikulum madrasah",
+        "Memahami visi, misi, nilai Panca Cinta, dan Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memiliki kemampuan berkoordinasi lintas bidang (Kurikulum, Kesiswaan, Pengasuhan, Tata Usaha)"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-02 — SOP Penyusunan Perencanaan Proses Pembelajaran (Buku Kerja 1 & 2)",
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-08 — SOP Ketidakhadiran Guru dan Penugasan Guru Pengganti",
+        "No. SOP-KUR-04 — SOP Integrasi Kurikulum Formal, Diniyah, dan Tahfidz",
+        "No. SOP-KUR-18 — SOP Belajar Malam Terbimbing (Muwajjahah)"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "SK Pembagian Tugas Guru",
+        "Struktur kurikulum dan alokasi jam per mata pelajaran",
+        "Aplikasi penyusun jadwal",
+        "Data ketersediaan ruang kelas dan laboratorium",
+        "Papan/panel jadwal kelas dan jadwal guru",
+        "Komputer, printer, dan kertas"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Jadwal yang disusun tanpa memperhatikan struktur kurikulum berakibat tidak terpenuhinya alokasi jam mata pelajaran",
+        "Jadwal yang tidak disinkronkan dengan agenda Diniyah, Tahfidz, dan Pengasuhan berakibat benturan kegiatan dan kelelahan murid",
+        "Perubahan jadwal yang tidak melalui prosedur berakibat kekosongan kelas dan ketidakhadiran guru yang tidak terdeteksi",
+        "Jadwal yang tidak disosialisasikan tepat waktu berakibat kekacauan pada pekan pertama pembelajaran"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Dokumen jadwal pelajaran per kelas dan per guru",
+        "Berita acara rapat penyusunan jadwal",
+        "Formulir Usulan Perubahan Jadwal",
+        "Arsip riwayat revisi jadwal per semester"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Memberikan arahan teknis dan menugaskan Waka Kurikulum menyusun jadwal pelajaran tahun pelajaran berjalan",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": false,
+      "kelengkapan": "SK Pembagian Tugas Guru, Kalender Akademik",
+      "waktu": "1 hari",
+      "hasil": "Arahan teknis penyusunan jadwal"
+    },
+    {
+      "kegiatan": "Menghimpun data: struktur kurikulum, alokasi JP per mata pelajaran, jumlah rombel, ketersediaan ruang, serta agenda Diniyah, Tahfidz, dan Pengasuhan",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Struktur kurikulum, data rombel, data ruang",
+      "waktu": "2 hari",
+      "hasil": "Data dasar penyusunan jadwal lengkap"
+    },
+    {
+      "kegiatan": "Melakukan koordinasi sinkronisasi dengan Waka Kesiswaan, Waka Bidang Keasramaan/Pengasuhan, dan koordinator Tahfidz agar tidak terjadi benturan kegiatan",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Waka Bidang Lain"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar hadir rapat koordinasi, draf agenda tiap bidang",
+      "waktu": "1 hari",
+      "hasil": "Kesepakatan pembagian slot waktu harian dan mingguan"
+    },
+    {
+      "kegiatan": "Menyusun draf jadwal pelajaran per kelas dan per guru dengan ketentuan: (a) mata pelajaran berbobot analitis ditempatkan pada jam pagi; (b) tidak ada guru mengajar pada dua kelas di jam yang sama; (c) beban mengajar harian guru maksimal sesuai SK",
+      "pelaksana": [
+        "Staf Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Aplikasi penyusun jadwal",
+      "waktu": "3 hari",
+      "hasil": "Draf jadwal pelajaran per kelas dan per guru"
+    },
+    {
+      "kegiatan": "Memeriksa draf jadwal dan memastikan tidak terjadi bentrok guru, bentrok ruang, dan kekurangan alokasi JP",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Draf jadwal, ceklis validasi jadwal",
+      "waktu": "1 hari",
+      "hasil": "Draf jadwal tervalidasi"
+    },
+    {
+      "kegiatan": "Mengesahkan jadwal pelajaran",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Draf jadwal final",
+      "waktu": "1 hari",
+      "hasil": "Jadwal pelajaran yang disahkan"
+    },
+    {
+      "kegiatan": "Mendistribusikan jadwal kepada guru, wali kelas, murid, serta memasangnya pada papan jadwal kelas dan kantor guru",
+      "pelaksana": [
+        "Staf Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal tercetak, tanda terima distribusi",
+      "waktu": "1 hari",
+      "hasil": "Terdistribusikannya jadwal kepada seluruh pihak"
+    },
+    {
+      "kegiatan": "Mengajukan usulan perubahan jadwal melalui Formulir Usulan Perubahan Jadwal disertai alasan dan usulan slot pengganti",
+      "pelaksana": [
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Formulir Usulan Perubahan Jadwal",
+      "waktu": "Maksimal 3 hari sebelum berlaku",
+      "hasil": "Usulan perubahan jadwal terdokumentasi"
+    },
+    {
+      "kegiatan": "Menelaah usulan perubahan; perubahan hanya disetujui apabila tidak menimbulkan bentrok dan tidak mengurangi alokasi JP",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Formulir usulan, jadwal berjalan",
+      "waktu": "1 hari",
+      "hasil": "Keputusan atas usulan perubahan"
+    },
+    {
+      "kegiatan": "Menerbitkan jadwal revisi bernomor versi, mengumumkan kepada seluruh pihak, dan mengarsipkan jadwal versi sebelumnya",
+      "pelaksana": [
+        "Staf Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal revisi, arsip versi lama",
+      "waktu": "1 hari",
+      "hasil": "Jadwal revisi berlaku dan terarsip"
+    },
+    {
+      "kegiatan": "Mengevaluasi keterlaksanaan jadwal pada akhir semester sebagai dasar penyusunan jadwal semester berikutnya",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap perubahan jadwal, agenda harian guru",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan evaluasi jadwal pelajaran"
+    }
+  ]
+}

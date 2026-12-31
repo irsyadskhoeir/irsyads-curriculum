@@ -1,0 +1,151 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan syarat, ambang, dan batas waktu bagi penyelenggaraan layanan akademik Senin malam pukul 20.00–21.30 WIB agar seluruh murid memperoleh kegiatan yang terarah, bukan hanya murid yang dirujuk."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-17 Klinik Pembelajaran dan Belajar Pilihan Terbimbing",
+        "SOP-KUR-18 Belajar Malam Terbimbing (Muwajjahah)",
+        "SOP-KUR-19 Pendampingan Murid Bermasalah Akademik",
+        "SOP-KUR-27 Asesmen Susulan, Remedial, dan Pengayaan",
+        "SOP-KUR-10 Pemberian Tugas dan Pekerjaan Rumah"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Dua Jalur Layanan",
+      "isi": [],
+      "tabel": [
+        [
+          "Jalur",
+          "Sasaran",
+          "Cara Masuk",
+          "Isi Kegiatan"
+        ],
+        [
+          "Jalur 1 — Klinik Pembelajaran",
+          "Murid yang memiliki mata pelajaran di bawah KKTP, tertinggal materi karena sakit, lomba, atau dispensasi, atau direkomendasikan guru.",
+          "Rujukan wali kelas atau guru mata pelajaran melalui Formulir Rujukan Klinik.",
+          "Penguatan materi yang belum tuntas, pembahasan soal, dan konsultasi kesulitan belajar, diampu guru mata pelajaran yang merujuk."
+        ],
+        [
+          "Jalur 2 — Belajar Pilihan Terbimbing",
+          "Murid yang seluruh mata pelajarannya telah mencapai KKTP.",
+          "Usulan mandiri murid melalui Formulir Usulan Belajar Pilihan, memuat mata pelajaran atau topik yang ingin didalami beserta alasannya.",
+          "Pendalaman mata pelajaran pilihan murid, diampu guru mata pelajaran yang diundang apabila jumlah pengusul memenuhi ambang; selebihnya belajar mandiri terbimbing."
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Syarat Memilih Jalur 2",
+      "isi": [
+        "Tidak memiliki mata pelajaran di bawah KKTP pada rekap nilai terakhir.",
+        "Tidak sedang menjalani program pendampingan murid bermasalah akademik.",
+        "Kehadiran mengikuti pembelajaran pada bulan berjalan sekurang-kurangnya 85%.",
+        "Murid yang tidak memenuhi salah satu syarat di atas ditempatkan pada Jalur 1 untuk mata pelajaran yang bersangkutan, dan dapat kembali memilih Jalur 2 setelah capaiannya pulih."
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Ambang Pembukaan Kelompok Mata Pelajaran Pilihan",
+      "isi": [
+        "Kelompok mata pelajaran pilihan dibuka apabila diusulkan oleh sekurang-kurangnya 5 murid.",
+        "Jumlah kelompok mata pelajaran pilihan paling banyak 4 per malam, menyesuaikan ketersediaan guru.",
+        "Apabila mata pelajaran yang diusulkan melebihi 4, penentuan didasarkan pada jumlah peminat terbanyak, kemudian pada kedekatan jadwal asesmen mata pelajaran tersebut.",
+        "Usulan yang tidak memenuhi ambang atau gurunya berhalangan tidak ditolak; murid digabung ke kelompok belajar mandiri terbimbing dan pertanyaannya dicatat pada Buku Titipan Pertanyaan untuk dijawab guru paling lama 2 hari kerja."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Batas Waktu",
+      "isi": [],
+      "tabel": [
+        [
+          "Kegiatan",
+          "Batas Waktu"
+        ],
+        [
+          "Pengajuan rujukan Jalur 1 dan usulan Jalur 2",
+          "Sabtu, pukul 20.00 WIB"
+        ],
+        [
+          "Verifikasi kelayakan dan rekapitulasi usulan",
+          "Ahad"
+        ],
+        [
+          "Konfirmasi kesediaan guru pengampu",
+          "Senin, pukul 15.00 WIB"
+        ],
+        [
+          "Pengumuman Peta Penempatan Murid",
+          "Senin, pukul 17.00 WIB"
+        ],
+        [
+          "Pelaksanaan layanan",
+          "Senin, pukul 20.00–21.30 WIB"
+        ],
+        [
+          "Pengembalian murid ke asrama",
+          "Senin, pukul 21.30–21.45 WIB"
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Klinik Pembelajaran dan kegiatan remedial, baik pembelajaran ulang maupun tes remedial, dilarang dilaksanakan selama tujuh hari kalender sebelum hari pertama Asesmen Sumatif Akhir Semester (ASAS) atau Asesmen Sumatif Akhir Tahun (ASAT).",
+        "Apabila asesmen sumatif harian belum terpenuhi, guru mata pelajaran yang bersangkutan diberi peringatan dan diberikan kelonggaran untuk melaksanakan asesmen sumatif harian paling lambat pukul 16.00 WIB dan/atau memberikan tugas dengan kriteria yang telah disetujui oleh Koordinator Proses Pembelajaran. Kelonggaran ini hanya berlaku untuk pemenuhan asesmen sumatif harian."
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Pendamping dan Rasio",
+      "isi": [],
+      "tabel": [
+        [
+          "Pihak",
+          "Peran",
+          "Ketentuan"
+        ],
+        [
+          "Guru mata pelajaran",
+          "Pengampu materi",
+          "Paling banyak 1 guru untuk 12 murid. Guru yang merujuk murid pada Jalur 1 wajib hadir sebagai pengampu."
+        ],
+        [
+          "Wali kelas",
+          "Pendamping murid kelasnya",
+          "Hadir mendampingi dan menerima salinan Jurnal Layanan."
+        ],
+        [
+          "Pembina asrama",
+          "Ketertiban dan presensi",
+          "Sekurang-kurangnya 1 orang pada setiap lokasi kegiatan; bertanggung jawab atas keberangkatan dan kepulangan murid."
+        ],
+        [
+          "Koordinator layanan",
+          "Penjadwalan dan pendataan",
+          "Menyusun Peta Penempatan dan merekap layanan."
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Ekuivalensi beban kerja bagi guru pengampu dan koordinator mengikuti Ketentuan A-08."
+      ]
+    },
+    {
+      "judul": "Pasal 6 — Asas Tidak Ada Murid Tanpa Jalur",
+      "isi": [
+        "Setiap murid wajib tercantum pada Peta Penempatan Murid Senin Malam.",
+        "Murid yang tidak dirujuk dan tidak mengajukan usulan ditempatkan pada kelompok belajar mandiri terbimbing di kelasnya, mengerjakan tugas sesuai Panel Kendali Tugas Kelas.",
+        "Tidak diperkenankan ada murid yang berada di asrama tanpa kegiatan terarah pada rentang waktu tersebut.",
+        "Batas beban belajar harian sebagaimana diatur dalam Ketentuan A-03 tetap berlaku; layanan ini tidak menambah waktu belajar, melainkan membedakan isinya.",
+        "B"
+      ]
+    }
+  ],
+  "langkah": []
+}

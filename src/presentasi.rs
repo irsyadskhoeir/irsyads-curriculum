@@ -9,7 +9,7 @@ use std::time::Duration;
 fn link(to: &str) -> String {
     match to.split_once('/') {
         Some(("sop", angka)) if angka.parse::<u8>().is_ok() => format!(
-            "/kurikulum/sop/sop-{:02}/",
+            "/kurikulum/sop/sop-kur-{:02}/",
             angka.parse::<u8>().unwrap_or_default()
         ),
         Some(("sop", q)) => format!("/kurikulum/sop/?q={q}"),

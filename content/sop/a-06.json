@@ -1,0 +1,84 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Mengatur penggunaan perangkat elektronik untuk keperluan pembelajaran di lingkungan madrasah berasrama, tempat gawai murid pada dasarnya dititipkan."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-06 Pelaksanaan Kegiatan Pembelajaran",
+        "SOP-KUR-14 Pengelolaan E-Learning",
+        "SOP-KUR-28 Penanganan Kecurangan Akademik",
+        "SOP-KUR-42 Kelangsungan Pembelajaran pada Masa Darurat"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Prinsip",
+      "isi": [
+        "Gawai pribadi murid dititipkan sesuai tata tertib keasramaan. Penggunaan perangkat elektronik untuk pembelajaran bersifat pengecualian yang terjadwal dan diawasi, bukan kelonggaran umum. Perangkat milik madrasah selalu menjadi pilihan pertama."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Urutan Pilihan Perangkat",
+      "isi": [],
+      "tabel": [
+        [
+          "Urutan",
+          "Perangkat",
+          "Keadaan Penggunaan"
+        ],
+        [
+          "1",
+          "Laboratorium komputer madrasah",
+          "Pembelajaran berbasis komputer, CBT, dan praktik teknologi informasi"
+        ],
+        [
+          "2",
+          "Perangkat pinjam pakai madrasah (laptop atau tablet)",
+          "Kegiatan pembelajaran di kelas yang memerlukan perangkat, jumlah terbatas"
+        ],
+        [
+          "3",
+          "Gawai pribadi murid yang dikeluarkan sementara dari penitipan",
+          "Hanya apabila dua pilihan di atas tidak mencukupi dan telah memperoleh izin"
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Syarat Penggunaan Gawai Pribadi",
+      "isi": [
+        "Kegiatan tercantum dalam Modul Ajar dan bukan kegiatan dadakan.",
+        "Guru mengajukan permohonan kepada Koordinator Proses Pembelajaran paling lambat H-2.",
+        "Bidang Pengasuhan mengeluarkan gawai dari penitipan dan mencatat serah terimanya.",
+        "Penggunaan berlangsung di dalam kelas dan didampingi guru sepanjang waktu.",
+        "Gawai dikumpulkan kembali sebelum jam pelajaran berakhir dan dikembalikan ke penitipan pada hari yang sama.",
+        "Tidak diperkenankan digunakan untuk media sosial, permainan, atau komunikasi pribadi."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Penggunaan pada Asesmen Berbasis Komputer",
+      "isi": [
+        "Asesmen berbasis komputer hanya menggunakan perangkat milik madrasah.",
+        "Perangkat dijalankan pada mode terkunci atau peramban ujian yang membatasi akses ke aplikasi lain.",
+        "Pemeriksaan perangkat dilakukan sebelum sesi dimulai oleh proktor.",
+        "Murid tidak diperkenankan membawa gawai pribadi ke ruang asesmen dalam keadaan apa pun."
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Penggunaan pada Masa Darurat",
+      "isi": [
+        "Pada masa darurat yang menuntut pembelajaran jarak jauh, ketentuan penitipan gawai dapat dilonggarkan melalui keputusan Kepala Madrasah, dengan pengaturan waktu penggunaan yang tetap diawasi Pengasuhan dan dilaporkan kepada wali murid."
+      ]
+    },
+    {
+      "judul": "Pasal 6 — Pelanggaran",
+      "isi": [
+        "Penyalahgunaan perangkat pada kegiatan pembelajaran ditangani sebagai pelanggaran tata tertib oleh bidang Kesiswaan, dan apabila terkait asesmen ditangani pula sebagai kecurangan akademik sesuai Ketentuan A-04."
+      ]
+    }
+  ],
+  "langkah": []
+}
