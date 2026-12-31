@@ -38,6 +38,12 @@ pub fn session_key(req: &Request) -> Result<String> {
         _ => Ok(String::new()),
     }
 }
+/// Asal permintaan dari Cloudflare. Hanya hash-nya yang disimpan untuk membatasi percobaan.
+pub fn source(req: &Request) -> Result<String> {
+    Ok(digest(
+        &req.headers().get("CF-Connecting-IP")?.unwrap_or_default(),
+    ))
+}
 fn response(v: &Value, raw: &str, seconds: u32) -> Result<Response> {
     let mut r = Response::from_json(v)?;
     r.headers_mut().set(
@@ -81,20 +87,28 @@ impl Board {
             .map(|r| Ok((serde_json::from_str(&r.data)?, r.csrf)))
             .transpose()
     }
-    fn check_password(&self, username: &str, password: &str) -> Result<User> {
-        let bucket = digest(username);
+    /// Batas dihitung per akun dari satu asal, per asal, lalu per akun dari semua asal.
+    /// Orang luar tidak dapat mengunci seluruh tim dari satu alamat.
+    fn check_password(&self, username: &str, password: &str, source: &str) -> Result<User> {
+        let account_key = digest(username);
+        let buckets = [
+            (format!("{account_key}:{source}"), 10),
+            (format!("asal:{source}"), 60),
+            (account_key.clone(), 100),
+        ];
         self.0
             .exec("DELETE FROM failures WHERE stamp<=unixepoch()-600", None)?;
-        if self.number(
-            "SELECT count(*) AS n FROM failures WHERE bucket=?",
-            vec![bucket.clone().into()],
-        )? >= 10
-            || self.number("SELECT count(*) AS n FROM failures", vec![])? >= 150
-        {
-            return Err(ErrMsg(
-                StatusCode::TOO_MANY_REQUESTS,
-                "Terlalu banyak percobaan. Tunggu 10 menit.",
-            ));
+        for (bucket, limit) in &buckets {
+            if self.number(
+                "SELECT count(*) AS n FROM failures WHERE bucket=?",
+                vec![bucket.clone().into()],
+            )? >= *limit
+            {
+                return Err(ErrMsg(
+                    StatusCode::TOO_MANY_REQUESTS,
+                    "Terlalu banyak percobaan. Tunggu 10 menit.",
+                ));
+            }
         }
         let account = self
             .0
@@ -123,15 +137,23 @@ impl Board {
             || (user.must_change
                 && row.temporary_until <= self.number("SELECT unixepoch() AS n", vec![])?)
         {
-            self.0.exec(
-                "INSERT INTO failures(bucket) VALUES(?)",
-                vec![bucket.into()],
-            )?;
+            for (bucket, _) in buckets {
+                self.0.exec(
+                    "INSERT INTO failures(bucket) VALUES(?)",
+                    vec![bucket.into()],
+                )?;
+            }
             return Err(INVALID);
         }
-        self.0
-            .exec("DELETE FROM failures WHERE bucket=?", vec![bucket.into()])?;
+        self.forgive(username)?;
         Ok(user)
+    }
+    fn forgive(&self, username: &str) -> Result<()> {
+        self.0.exec(
+            "DELETE FROM failures WHERE substr(bucket,1,64)=?",
+            vec![digest(username).into()],
+        )?;
+        Ok(())
     }
     fn issue(&self, u: &User, old: &str) -> Result<Response> {
         let raw = random()?;
@@ -151,7 +173,7 @@ impl Board {
         )?;
         response(&json!({"must_change":u.must_change}), &raw, life)
     }
-    pub fn login(&self, key: &str, b: &Value, env: &Env) -> Result<Response> {
+    pub fn login(&self, key: &str, b: &Value, env: &Env, source: &str) -> Result<Response> {
         let username = field(b, "username")?.trim().to_ascii_lowercase();
         let password = field(b, "password")?;
         if username.len() > 40 {
@@ -164,7 +186,7 @@ impl Board {
             }
             self.add("admin", "Administrator", "admin", &initial)?;
         }
-        let u = self.check_password(&username, password)?;
+        let u = self.check_password(&username, password, source)?;
         self.issue(&u, key)
     }
     pub fn logout(&self, key: &str) -> Result<Response> {
@@ -172,7 +194,7 @@ impl Board {
             .exec("DELETE FROM sessions WHERE token_hash=?", vec![key.into()])?;
         response(&json!({"ok":true}), "", 0)
     }
-    pub fn password(&self, u: &User, b: &Value) -> Result<Response> {
+    pub fn password(&self, u: &User, b: &Value, source: &str) -> Result<Response> {
         let current = field(b, "current")?;
         let new = field(b, "new_password")?;
         if new.trim().chars().count() < 12 || new.len() > 256 || new == current {
@@ -180,13 +202,14 @@ impl Board {
                 "Gunakan sandi baru 12 karakter atau lebih, maksimal 256 byte.",
             ));
         }
-        self.check_password(&u.username, current).map_err(|e| {
-            if e.0 == StatusCode::UNAUTHORIZED {
-                bad("Kata sandi saat ini salah.")
-            } else {
-                e
-            }
-        })?;
+        self.check_password(&u.username, current, source)
+            .map_err(|e| {
+                if e.0 == StatusCode::UNAUTHORIZED {
+                    bad("Kata sandi saat ini salah.")
+                } else {
+                    e
+                }
+            })?;
         let mut u = u.clone();
         u.must_change = false;
         u.revision += 1;
@@ -281,10 +304,7 @@ impl Board {
                 "reset" if u.active => {
                     u.must_change = true;
                     self.0.exec("UPDATE people SET passhash=?,temporary_until=unixepoch()+604800 WHERE id=?",vec![hash(&temp)?.into(),id.into()])?;
-                    self.0.exec(
-                        "DELETE FROM failures WHERE bucket=?",
-                        vec![digest(&u.username).into()],
-                    )?;
+                    self.forgive(&u.username)?;
                     "Mengatur ulang sandi"
                 }
                 _ => return Err(FORBID),

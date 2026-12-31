@@ -23,6 +23,10 @@ const UNAVAILABLE: ErrMsg = ErrMsg(
     StatusCode::SERVICE_UNAVAILABLE,
     "Layanan kurikulum belum tersedia. Coba lagi.",
 );
+const NO_SEED: ErrMsg = ErrMsg(
+    StatusCode::SERVICE_UNAVAILABLE,
+    "Data awal belum tersedia di penyimpanan. Hubungi administrator.",
+);
 const ABSENT: ErrMsg = ErrMsg(StatusCode::NOT_FOUND, "Data tidak ditemukan.");
 const CONFLICT: ErrMsg = ErrMsg(
     StatusCode::CONFLICT,
@@ -121,17 +125,32 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> worker::Result<Resp
     }
     let assets = env.assets("ASSETS")?;
     let mut response = assets.fetch(url.as_str(), None).await?;
-    if response.status_code() == 404
-        && s.strip_prefix("sop/").is_some_and(|slug| {
+    if response.status_code() == 404 {
+        // SOP baru dari GitHub belum punya berkas HTML sendiri.
+        let sop = s.strip_prefix("sop/").is_some_and(|slug| {
             let slug = slug.trim_end_matches('/');
             !slug.is_empty()
                 && slug
                     .bytes()
                     .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
-        })
-    {
-        url.set_path("/kurikulum/sop/index.html");
-        response = assets.fetch(url.as_str(), None).await?;
+        });
+        if !s.ends_with('/') && !s.contains('.') {
+            url.set_path(&format!("{path}/index.html"));
+            if sop || assets.fetch(url.as_str(), None).await?.status_code() == 200 {
+                url.set_path(&format!("{path}/"));
+                return Response::redirect_with_status(url, 308);
+            }
+        } else if sop {
+            url.set_path("/kurikulum/sop/index.html");
+            response = assets.fetch(url.as_str(), None).await?;
+        }
+    }
+    if response.status_code() == 404 {
+        url.set_path("/kurikulum/404.html");
+        response = assets
+            .fetch(url.as_str(), None)
+            .await?
+            .with_status(StatusCode::NOT_FOUND.as_u16());
     }
     // Headers dari ASSETS hanya-baca. Salin sebelum menambahkan CSP dan aturan cache.
     let mutable_headers = response.headers().clone();
@@ -215,7 +234,7 @@ impl RuangTim {
         db.init()?;
         let key = auth::session_key(&req)?;
         if write && path == "api/login" {
-            return db.login(&key, &body, &self.env);
+            return db.login(&key, &body, &self.env, &auth::source(&req)?);
         }
         let Some((user, csrf)) = db.active(&key)? else {
             if !write && path == "api/session" {
@@ -230,7 +249,7 @@ impl RuangTim {
             (false, "api/session") => {
                 return Ok(Response::from_json(&json!({"user":user,"csrf":csrf}))?);
             }
-            (true, "api/password") => return db.password(&user, &body),
+            (true, "api/password") => return db.password(&user, &body, &auth::source(&req)?),
             (true, "api/logout") => return db.logout(&key),
             _ if user.must_change => return Err(FORBID),
             (false, _) if path.starts_with("api/media/") => {
@@ -239,12 +258,10 @@ impl RuangTim {
             _ => (),
         }
         if db.needs_seed()? {
+            // Tanpa bahan awal, penanda impor tidak boleh tersimpan.
             let obj = self.env.bucket("BAHAN")?.get("seed.json").execute().await?;
-            let text = if let Some(obj) = obj {
-                obj.body().ok_or(UNAVAILABLE)?.text().await?
-            } else {
-                String::new()
-            };
+            let obj = obj.ok_or(NO_SEED)?;
+            let text = obj.body().ok_or(NO_SEED)?.text().await?;
             storage.transaction_sync(|| {
                 db.seed(&text)
                     .map_err(|_| worker::Error::RustError("Data awal tidak valid".into()))

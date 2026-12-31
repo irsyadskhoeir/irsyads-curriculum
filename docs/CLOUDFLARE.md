@@ -44,7 +44,7 @@ Buat nilai acak kuat sepanjang 32–256 byte yang dapat diketik, di pengelola sa
 | `seed.json` | Bahan program, kebutuhan dan agenda awal dari paket internal. Hanya dibaca server |
 | `media/` | Materi raker, SOP internal, formulir dan buku untuk staf setelah masuk dan mengganti sandi |
 
-Siapkan bahan awal sebelum membuka ruang tim untuk pertama kali. Saat catatan tim diakses pertama kali, impor dilakukan satu kali. Tanpa `seed.json`, tim mulai dengan data kosong. Unggahan berikutnya tidak menimpa catatan. Jika profil tidak tersedia, antarmuka menggunakan jabatan dan lambang ICN. Jangan memasukkan paket internal, foto, nama orang, materi siswa, sandi atau direktori privat ke Git atau `ASSETS`.
+Siapkan bahan awal sebelum membuka ruang tim untuk pertama kali. Saat catatan tim diakses pertama kali, impor dilakukan satu kali. Tanpa `seed.json`, ruang tim menjawab 503 dan penanda impor tidak disimpan, jadi bahan dapat diunggah lalu halaman dibuka lagi. Untuk mulai tanpa data awal, unggah berkas dengan daftar `program`, `agenda`, dan `need` yang kosong. Unggahan berikutnya tidak menimpa catatan. Jika profil tidak tersedia, antarmuka menggunakan jabatan dan lambang ICN. Jangan memasukkan paket internal, foto, nama orang, materi siswa, sandi atau direktori privat ke Git atau `ASSETS`.
 
 ## Pemeriksaan lokal
 

@@ -63,15 +63,13 @@ impl Board {
         if !self.needs_seed()? {
             return Ok(());
         }
-        self.0.exec("INSERT INTO initialized(id) VALUES(1)", None)?;
-        if text.is_empty() || self.number("SELECT count(*) AS n FROM items", vec![])? != 0 {
-            return Ok(());
+        if self.number("SELECT count(*) AS n FROM items", vec![])? == 0 {
+            rules::seeds(text, |kind, code, data, source| {
+                self.insert(kind, code, data, Some(source.clone()), None)?;
+                Ok(())
+            })?;
         }
-        rules::seeds(text, |kind, code, data, source| {
-            self.insert(kind, code, data, Some(source.clone()), None)?;
-            Ok(())
-        })?;
-
+        self.0.exec("INSERT INTO initialized(id) VALUES(1)", None)?;
         Ok(())
     }
     fn insert(
