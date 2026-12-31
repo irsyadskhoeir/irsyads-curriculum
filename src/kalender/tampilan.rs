@@ -1,7 +1,7 @@
 use super::animasi::{self, Adegan};
 use super::{
-    akhir, awal, bulan, dalam, ekspor, hari, kelas, pada, pdf::Pilihan, pekan, rentang_bulan,
-    singkat, HARI,
+    akhir, awal, bulan, dalam, ekspor, hari, hijriah, kelas, pada, pdf::Pilihan, pekan,
+    rentang_bulan, singkat, HARI,
 };
 use crate::{
     data::{self, Jenis, Kalender, Kegiatan, Status},
@@ -112,6 +112,7 @@ fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
                         "MA INSAN CENDEKIA NUSANTARA"
                     </span>
                     <h1>"Kalender "<em>"akademik"</em></h1>
+                    <div class="kal-khat" lang="ar" dir="rtl">"التقويم الدراسي"</div>
                     <div class="kal-tahun">
                         "Tahun pelajaran "{tahun}<span>{status.label()}</span>
                     </div>
@@ -134,7 +135,9 @@ fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
                     view! {
                         <div class="kal-layout">
                             <div class="kal-panel kal-utama">
-                                {navigasi(t, opsi)} <div class="kal-pekan" aria-hidden="true">
+                                {navigasi(t, opsi)}
+                                {move || periode_hijriah(t.fokus.get())}
+                                <div class="kal-pekan" aria-hidden="true">
                                     {HARI.map(|n| view! { <span>{&n[..3]}</span> })}
                                 </div> <div class="kal-kisi">{move || kisi(t, t.fokus.get())}</div>
                             </div>
@@ -180,6 +183,20 @@ fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
     }
 }
 
+fn periode_hijriah(b: Date) -> impl IntoView {
+    hijriah::periode(b).map(|(latin, arab)| view! {
+        <div class="kal-hilal">
+            <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M14 2A10 10 0 1 0 22 15 9 9 0 0 1 14 2M18 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+                </svg>
+                {latin}
+            </span>
+            <span lang="ar" dir="rtl">{arab}</span>
+        </div>
+    })
+}
+
 fn panduan() -> impl IntoView {
     view! {
         <section class="kal-panel kal-pandu" aria-label="Panduan kalender">
@@ -203,6 +220,9 @@ fn panduan() -> impl IntoView {
                 <h3>"Menyimpan jadwal"</h3>
                 <p>"Pilih PDF A3 untuk poster atau A4 untuk dicetak di rumah. Gunakan berkas .ics untuk kalender ponsel. Unduh ulang jika jadwal berubah. Semua waktu dalam WIB."</p>
             </div>
+            <p class="kal-acuan"><strong>"Kalender Hijriah. "</strong>
+                "Angka kecil menunjukkan tanggal Hijriah menurut Ummulqura. Awal bulan dan hari raya di Indonesia mengikuti penetapan pemerintah. Agenda madrasah tetap mengikuti tanggal Masehi yang tercantum."
+            </p>
         </section>
     }
 }
@@ -370,12 +390,17 @@ fn kisi(t: Tampilan, b: Date) -> impl IntoView {
                     .map(|e| e.judul.as_str())
                     .collect::<Vec<_>>()
                     .join(", ");
-                let label = format!(
+                let hijri = hijriah::tanggal(d);
+                let mut label = format!(
                     "{}, {}. {} agenda. {nama}",
                     hari(d),
                     data::rentang(&iso, &iso),
                     acara.len()
                 );
+                if let Some(h) = hijri {
+                    label.push_str(". ");
+                    label.push_str(&hijriah::latin(h));
+                }
                 let ekstra = acara.len().saturating_sub(2);
                 view! {
             <button
@@ -388,6 +413,9 @@ fn kisi(t: Tampilan, b: Date) -> impl IntoView {
                 on:click=move |_| t.buka(Some(d))
             >
                 <span class="kal-num">{d.day()}</span>
+                {hijri.map(|h| view! {
+                    <small class="kal-hari-h" title=hijriah::latin(h) aria-hidden="true">{h.day()}</small>
+                })}
                 <span class="kal-mark">
                     {acara
                         .into_iter()
@@ -546,6 +574,12 @@ fn detail(t: Tampilan, d: Date) -> impl IntoView {
                     {data::rentang(&iso, &iso)}
                 </h2>
             </header>
+            {hijriah::tanggal(d).map(|h| view! {
+                <div class="kal-hilal kal-hari-lengkap">
+                    <span>{hijriah::latin(h)}</span>
+                    <span lang="ar" dir="rtl">{hijriah::arab(h)}</span>
+                </div>
+            })}
             <div class="kal-detail">
                 {kosong
                     .then(|| view! { <p>"Belum ada agenda yang tercatat pada tanggal ini."</p> })}
@@ -615,7 +649,7 @@ fn pilihan_unduh(t: Tampilan) -> impl IntoView {
         }
     };
     view! {
-        <header>
+        <header class="kal-salin">
             <span class="label">
                 {t.data.with_value(|k| format!("{} · {}", k.tahun, k.status.label()))}
             </span>
@@ -624,14 +658,21 @@ fn pilihan_unduh(t: Tampilan) -> impl IntoView {
         <div class="kal-files">
             {pilihan(
                 Some(Pilihan::Poster),
-                "Kalender tahunan · A3".into(),
+                "Poster merah · A3".into(),
                 if a3 == 1 { "1 halaman · Keterangan di bawah setiap bulan" } else { "Poster dengan keterangan tiap bulan" },
+            )}
+            {pilihan(
+                Some(Pilihan::Klasik),
+                "Poster klasik · A3".into(),
+                "Mendatar · Latar putih dengan penanda warna",
             )}
             {pilihan(
                 Some(Pilihan::Tahunan),
                 "Kalender tahunan · A4".into(),
                 if a4 == 2 { "2 halaman · Keterangan di bawah setiap bulan" } else { "Keterangan di bawah setiap bulan" },
-            )} {pilihan(Some(Pilihan::Bulan(b)), bulan(b), "A4 · Kalender dan agenda bulan ini")}
+            )}
+            {pilihan(Some(Pilihan::Bulan(b)), format!("{} · A4",bulan(b)), "Masehi dan Hijriah · Agenda di bawah tanggal")}
+            {pilihan(Some(Pilihan::Seri), "Seri bulanan · A4".into(), "Semua bulan dalam satu PDF bergambar")}
             {pilihan(
                 Some(Pilihan::Lengkap),
                 "Kalender lengkap".into(),

@@ -37,9 +37,9 @@ const TEPI: f32 = 22.;
 const HIJAU: [u8; 3] = [10, 85, 73];
 
 pub(super) struct Petak<'a> {
-    bulan: Date,
-    bagian: usize,
-    acara: Vec<&'a Kegiatan>,
+    pub(super) bulan: Date,
+    pub(super) bagian: usize,
+    pub(super) acara: Vec<&'a Kegiatan>,
 }
 pub(super) fn petak<'a>(k: &'a Kalender, daftar: &[Date]) -> Vec<Petak<'a>> {
     let mut hasil = Vec::new();
@@ -80,7 +80,7 @@ impl Kisi {
         (self.lebar - 2. * TEPI + self.sela) / nilai(self.kolom) - self.sela
     }
 }
-fn keterangan(e: &Kegiatan) -> String {
+pub(super) fn keterangan(e: &Kegiatan) -> String {
     if e.jenis == Jenis::Libur && e.catatan.starts_with("Libur nasional") {
         format!("Libur {}", e.judul)
     } else {
@@ -139,10 +139,18 @@ impl Kertas {
         );
         self.judul(
             format.lebar * 0.5 - if besar { 143. } else { 103. },
-            cy + if besar { 11. } else { 8. },
+            cy + if besar { 1. } else { 0. },
             if besar { 31. } else { 22. },
             TINTA,
             "Kalender Akademik",
+        );
+        self.arab(
+            format.lebar * 0.5 - if besar { 46. } else { 35. },
+            cy + if besar { 22. } else { 16. },
+            100.,
+            if besar { 17. } else { 13. },
+            HIJAU,
+            "التقويم الدراسي",
         );
         let tahun = if besar { 182. } else { 154. };
         let pusat = x - tahun * 0.5;
@@ -256,7 +264,7 @@ impl Kertas {
         self.qr(x - sisi - 3., (y + format.tinggi - 31. - sisi) * 0.5, sisi);
     }
 
-    fn qr(&mut self, x: f32, y: f32, w: f32) {
+    pub(super) fn qr(&mut self, x: f32, y: f32, w: f32) {
         let kode = QrCode::encode_text(SITUS, QrCodeEcc::Medium).expect("URL kalender tetap");
         let n = kode.size();
         let unit = w / nilai(usize::try_from(n + 8).unwrap());

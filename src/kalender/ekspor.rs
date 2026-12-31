@@ -26,8 +26,10 @@ fn unduh(nama: &str, mime: &str, bytes: &[u8]) -> Result<(), JsValue> {
 pub(super) fn cetak(k: &Kalender, mode: pdf::Pilihan) -> Result<(), JsValue> {
     let judul = match mode {
         pdf::Pilihan::Bulan(b) => format!("{:04}-{:02}", b.year(), u8::from(b.month())),
-        pdf::Pilihan::Poster => "tahunan-A3".to_owned(),
+        pdf::Pilihan::Poster => "delima-A3".to_owned(),
+        pdf::Pilihan::Klasik => "klasik-A3".to_owned(),
         pdf::Pilihan::Tahunan => "tahunan-A4".to_owned(),
+        pdf::Pilihan::Seri => "bulanan-A4".to_owned(),
         pdf::Pilihan::Lengkap => "lengkap".to_owned(),
     };
     let tahun = k.tahun.replace('/', "-");

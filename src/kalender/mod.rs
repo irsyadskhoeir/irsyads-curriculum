@@ -1,6 +1,7 @@
 //! Tanggal kalender bersifat lokal madrasah (WIB), tanpa pergeseran zona pengunjung.
 mod animasi;
 mod ekspor;
+mod hijriah;
 mod pdf;
 mod tampilan;
 

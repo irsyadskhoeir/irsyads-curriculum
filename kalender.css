@@ -292,3 +292,37 @@ body:has(.kal-modal[open]){overflow:hidden}
 .kal-jeda .kal-hujan{display:none}
 @media(prefers-reduced-motion:reduce){.kal-gerak,.kal-hujan{display:none}.kal *,.kal *::before,.kal *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.kal-sampul h1 em{color:CanvasText}}
+
+/* Nama bulan dan tanggal Hijriah */
+@font-face{font-family:Amiri;src:url(/kurikulum/fonts/amiri.ttf) format("truetype");font-display:swap;font-weight:400}
+.kal [lang=ar]{font-family:Amiri,"Traditional Arabic",serif;font-weight:400;line-height:1.35;letter-spacing:normal}
+.kal-khat{font-size:25px;text-align:left;color:#ffdf9d;margin:-12px 0 10px}
+.kal-hilal{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;color:var(--jade);margin:-6px 0 16px;font-size:14px;font-weight:600}
+.kal-hilal span:first-child{display:inline-flex;align-items:center;gap:8px}
+.kal-hilal svg{flex-shrink:0}
+.kal-hilal [lang=ar]{font-size:21px;margin-left:auto}
+.kal-hari-h{font:600 12px/1.25 var(--font-sans);color:var(--jade);position:absolute;right:12px;top:12px}
+.kal-mark b{right:auto;left:35px}
+.kal-mini .kal-hari-h{display:none}
+.kal-hari-lengkap{margin:0;padding:12px var(--pad);background:color-mix(in srgb,var(--jade) 6%,var(--paper));font-size:13px}
+.kal-hari-lengkap [lang=ar]{font-size:19px}
+.kal-pandu .kal-acuan{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:14px;margin-top:-10px}
+.kal-acuan strong{color:var(--jade)}
+@media(max-width:760px){
+ .kal-khat{margin:-4px 0 6px;font-size:21px}
+ .kal-pita{margin-top:12px}
+ .kal-hilal{font-size:12px;margin:-2px 0 10px;gap:3px}
+ .kal-hilal [lang=ar]{font-size:18px}
+ .kal-hari-h{position:static;font-size:10px}
+ .kal-hari-lengkap{margin:0}
+ .kal-day{gap:1px}
+ .kal-mark{margin-top:2px}
+ .kal-terbang{inset:38% -42% 0 42%}
+}
+
+.kal-modal .kal-salin{background:linear-gradient(100deg,#750e19 8%,#9d141ee6 53%,#5c000566),url(/kurikulum/seni/kampus.svg) right 36%/82% auto no-repeat}
+.kal-files .kal-unduh:first-child>span:first-child{background:#981419;color:#fff5dc}
+.kal-files .kal-unduh:nth-child(2)>span:first-child{background:#0b5047;color:white}
+.kal-files .kal-unduh:nth-child(4)>span:first-child,.kal-files .kal-unduh:nth-child(5)>span:first-child{background:#15385f;color:#ffda8c}
+.kal-files .kal-unduh{padding-block:12px}
+.kal-files .kal-unduh small{color:var(--muted)}

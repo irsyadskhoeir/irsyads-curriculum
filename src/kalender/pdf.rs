@@ -1,5 +1,8 @@
 //! PDF A3 dan A4 vektor. Satu salinan font dan lambang untuk semua halaman.
 //! Hanya data publik dari kalender yang sedang dibaca pengunjung.
+mod bulanan;
+mod delima;
+mod seni;
 mod tahunan;
 use super::{
     bulan, dalam, pada, pekan, rentang_bulan, singkat, Date, Jenis, Kalender, Kegiatan, HARI,
@@ -16,8 +19,10 @@ use ttf_parser::{Face, GlyphId};
 #[derive(Clone, Copy)]
 pub(super) enum Pilihan {
     Lengkap,
+    Seri,
     Bulan(Date),
     Poster,
+    Klasik,
     Tahunan,
 }
 
@@ -25,12 +30,10 @@ type Warna = [u8; 3];
 const TINTA: Warna = [13, 34, 60];
 const ABU: Warna = [71, 91, 111];
 const GARIS: Warna = [217, 224, 229];
-const PASIR: Warna = [252, 246, 232];
 const EMAS: Warna = [244, 197, 115];
 const PUTIH: Warna = [255, 255, 255];
 const LEBAR: f32 = 841.89;
 const TINGGI: f32 = 595.28;
-const TEPI: f32 = 28.;
 const SITUS: &str = "https://curriculum.irsyads.com/kurikulum/kalender/";
 const SANS: Name = Name(b"Jakarta");
 const SERIF: Name = Name(b"Playfair");
@@ -41,14 +44,6 @@ fn warna(j: Jenis) -> Warna {
         Jenis::Penilaian => [117, 69, 166],
         Jenis::Kegiatan => [13, 114, 94],
         Jenis::Libur => [175, 51, 49],
-    }
-}
-fn pucat(j: Jenis) -> Warna {
-    match j {
-        Jenis::Belajar => [228, 239, 252],
-        Jenis::Penilaian => [241, 232, 253],
-        Jenis::Kegiatan => [224, 244, 237],
-        Jenis::Libur => [253, 232, 228],
     }
 }
 
@@ -159,6 +154,7 @@ struct Kertas {
     c: Content,
     sans: Huruf,
     serif: Huruf,
+    amiri: Huruf,
 }
 impl Kertas {
     fn tinta(&mut self, rgb: Warna) {
@@ -228,65 +224,6 @@ impl Kertas {
             .end_text();
     }
 
-    // Motif bintang delapan di pita judul. Potong di batas cetak.
-    fn ornamen(&mut self) {
-        let rotasi = std::f32::consts::FRAC_1_SQRT_2;
-        self.c
-            .save_state()
-            .rect(690., TINGGI - 120., 124., 48.)
-            .clip_nonzero()
-            .end_path()
-            .set_stroke_rgb(0.65, 0.56, 0.39)
-            .set_line_width(0.65);
-        for (cx, cy, radius) in [
-            (769., 96., 43.),
-            (709., 96., 16.),
-            (806., 59., 17.),
-            (806., 133., 17.),
-        ] {
-            self.c
-                .save_state()
-                .transform([1., 0., 0., 1., cx, TINGGI - cy]);
-            for _ in 0..8 {
-                self.c
-                    .move_to(0., radius)
-                    .line_to(radius * 0.41, radius * 0.41)
-                    .line_to(0., radius * 0.29)
-                    .line_to(-radius * 0.41, radius * 0.41)
-                    .close_path()
-                    .stroke()
-                    .transform([rotasi, rotasi, -rotasi, rotasi, 0., 0.]);
-            }
-            self.c.restore_state();
-        }
-        self.c.restore_state();
-    }
-    fn kop(&mut self, k: &Kalender, judul: &str, no: usize) {
-        self.c
-            .save_state()
-            .transform([42., 0., 0., 42., 24., TINGGI - 65.])
-            .x_object(Name(b"ICN"))
-            .restore_state();
-        self.teks(72., 37., 11., TINTA, "MA INSAN CENDEKIA NUSANTARA");
-        self.teks(72., 52., 8.5, ABU, "PURWAKARTA    /    BIDANG KURIKULUM");
-        self.judul(640., 48., 18., TINTA, "Kalender Akademik");
-        self.kotak(TEPI, 72., 786., 48., TINTA);
-        self.kotak(TEPI, 72., 5., 48., EMAS);
-        self.ornamen();
-        self.judul(46., 104., 25., PUTIH, judul);
-        self.muat(
-            474.,
-            91.,
-            210.,
-            9.,
-            EMAS,
-            &format!("TAHUN PELAJARAN  {}     /     VERSI  {}", k.tahun, k.versi),
-        );
-        self.teks(474., 106., 10., PUTIH, k.status.label());
-        self.kotak(TEPI, 551., 786., 0.7, GARIS);
-        self.kaki(k, no, LEBAR, TINGGI, TEPI);
-    }
-
     fn kaki(&mut self, k: &Kalender, no: usize, lebar: f32, tinggi: f32, tepi: f32) {
         let x = lebar - tepi;
         let y = tinggi - 18.;
@@ -300,98 +237,6 @@ impl Kertas {
             "curriculum.irsyads.com/kurikulum/kalender/",
         );
         self.teks(x - 12., y, 8., TINTA, &format!("{no:02}"));
-    }
-
-    fn bulanan(&mut self, sumber: &Kalender, bln: Date, acara: &[&Kegiatan], no: usize) {
-        self.kop(sumber, &bulan(bln), no);
-        let mut x = TEPI;
-        for j in Jenis::SEMUA {
-            self.kotak(x, 530., 8., 8., warna(j));
-            self.teks(x + 14., 538., 9.3, TINTA, j.label());
-            x += if j == Jenis::Belajar { 116. } else { 96. };
-        }
-        self.teks(TEPI, 145., 9., ABU, "TANGGAL DAN KEGIATAN");
-        self.teks(548., 145., 9., ABU, "AGENDA BULAN INI");
-        self.teks(713., 145., 9., ABU, "KETERANGAN");
-        let tinggi = 335. / nilai(pekan(bln).count() / 7);
-        self.kotak(TEPI, 160., 505., 357., GARIS);
-        for (i, n) in HARI.iter().enumerate() {
-            let x = TEPI + 72. * nilai(i);
-            self.kotak(
-                x + 0.7,
-                160.7,
-                71.3,
-                21.,
-                if i == 6 {
-                    pucat(Jenis::Libur)
-                } else {
-                    [237, 242, 247]
-                },
-            );
-            self.teks(
-                x + 7.,
-                175.,
-                9.2,
-                if i == 6 { warna(Jenis::Libur) } else { ABU },
-                n,
-            );
-        }
-        for (i, d) in pekan(bln).enumerate() {
-            let x = TEPI + 72. * nilai(i % 7);
-            let y = 181.5 + tinggi * nilai(i / 7);
-            let minggu = i % 7 == 6;
-            let latar = if d.is_none() {
-                [247, 248, 249]
-            } else if minggu {
-                [255, 249, 247]
-            } else {
-                PUTIH
-            };
-            self.kotak(x + 0.7, y + 0.7, 71.3, tinggi - 0.7, latar);
-            if let Some(d) = d {
-                self.teks(
-                    x + 6.,
-                    y + 17.,
-                    12.5,
-                    if minggu { warna(Jenis::Libur) } else { TINTA },
-                    &d.day().to_string(),
-                );
-                let iso = d.to_string();
-                let list = acara.iter().filter(|e| pada(e, &iso)).collect::<Vec<_>>();
-                for (p, e) in list.iter().take(2).enumerate() {
-                    let atas = y + 23. + nilai(p) * 16.;
-                    self.kotak(x + 4., atas, 64., 14., pucat(e.jenis));
-                    self.kotak(x + 4., atas, 1.5, 14., warna(e.jenis));
-                    self.muat(x + 7., atas + 9.6, 59., 7.9, warna(e.jenis), &e.judul);
-                }
-                if list.len() > 2 {
-                    self.teks(x + 48., y + 16., 8., ABU, &format!("+{}", list.len() - 2));
-                }
-            }
-        }
-        for (i, e) in acara.iter().enumerate() {
-            let y = 160. + nilai(i) * 21.;
-            self.kotak(547., y, 266., 0.65, GARIS);
-            self.kotak(548., y + 5., 3., 11., warna(e.jenis));
-            self.teks(556., y + 14., 8.8, warna(e.jenis), &singkat(e, bln));
-            self.muat(595., y + 14., 113., 9.2, TINTA, &e.judul);
-            self.muat(713., y + 14., 100., 8.3, ABU, e.kepastian.label());
-        }
-        self.kotak(547., 504., 267., 37., PASIR);
-        self.teks(
-            557.,
-            519.,
-            8.5,
-            TINTA,
-            "Catatan dan rincian waktu tersedia di situs.",
-        );
-        self.teks(
-            557.,
-            532.,
-            8.5,
-            ABU,
-            "Periksa pembaruan jadwal sebelum bepergian.",
-        );
     }
 }
 fn nilai(i: usize) -> f32 {
@@ -421,6 +266,7 @@ pub(super) fn buat(k: &Kalender, mode: Pilihan) -> Vec<u8> {
             id.bump(),
             include_bytes!("../../assets/fonts/jakarta-semibold.ttf"),
         ),
+        amiri: Huruf::baru(id.bump(), include_bytes!("../../assets/fonts/amiri.ttf")),
         serif: Huruf::baru(id.bump(), include_bytes!("../../assets/fonts/playfair.ttf")),
     };
     let mut lembar = vec![];
@@ -435,13 +281,20 @@ pub(super) fn buat(k: &Kalender, mode: Pilihan) -> Vec<u8> {
             .contents(isi)
             .annotations([tautan]);
         let mut res = p.resources();
-        res.fonts().pair(SANS, r.sans.id).pair(SERIF, r.serif.id);
+        let mut font = res.fonts();
+        font.pair(SANS, r.sans.id).pair(SERIF, r.serif.id);
+        font.pair(Name(b"Amiri"), r.amiri.id);
+        font.finish();
         res.x_objects().pair(Name(b"ICN"), logo);
         res.finish();
         p.finish();
         let mut link = pdf.annotation(tautan);
         link.subtype(AnnotationType::Link)
-            .rect(Rect::new(lebar - 226., 12., lebar - 45., 28.))
+            .rect(if matches!(mode, Pilihan::Poster) {
+                Rect::new(lebar - 224., 15., lebar - 38., 32.)
+            } else {
+                Rect::new(lebar - 226., 12., lebar - 45., 28.)
+            })
             .contents(TextStr("Lihat kalender terbaru"));
         link.border_style().width(0.);
         link.action()
@@ -455,8 +308,14 @@ pub(super) fn buat(k: &Kalender, mode: Pilihan) -> Vec<u8> {
         _ => rentang_bulan(k),
     };
     let mut n = 1;
-    if !matches!(mode, Pilihan::Bulan(_)) {
-        let kisi = if matches!(mode, Pilihan::Poster) {
+    if matches!(mode, Pilihan::Poster) {
+        for batch in tahunan::petak(k, &daftar).chunks(tahunan::A3.kapasitas()) {
+            r.delima(k, batch, n);
+            simpan(&mut r, &mut id, LEBAR, 2. * TINGGI);
+            n += 1;
+        }
+    } else if !matches!(mode, Pilihan::Bulan(_) | Pilihan::Seri) {
+        let kisi = if matches!(mode, Pilihan::Klasik) {
             tahunan::A3
         } else {
             tahunan::A4
@@ -467,7 +326,7 @@ pub(super) fn buat(k: &Kalender, mode: Pilihan) -> Vec<u8> {
             n += 1;
         }
     }
-    if matches!(mode, Pilihan::Bulan(_) | Pilihan::Lengkap) {
+    if matches!(mode, Pilihan::Bulan(_) | Pilihan::Lengkap | Pilihan::Seri) {
         for b in daftar {
             let acara = k
                 .kegiatan
@@ -476,14 +335,15 @@ pub(super) fn buat(k: &Kalender, mode: Pilihan) -> Vec<u8> {
                 .collect::<Vec<_>>();
             for i in 0..acara.len().div_ceil(16).max(1) {
                 let bagian = &acara[i * 16..((i + 1) * 16).min(acara.len())];
-                r.bulanan(k, b, bagian, n);
-                simpan(&mut r, &mut id, LEBAR, TINGGI);
+                r.dinding(k, b, bagian, n);
+                simpan(&mut r, &mut id, TINGGI, LEBAR);
                 n += 1;
             }
         }
     }
     r.sans
         .simpan(&mut pdf, Name(b"PlusJakartaSans-SemiBold"), &mut id);
+    r.amiri.simpan(&mut pdf, Name(b"Amiri-Regular"), &mut id);
     r.serif
         .simpan(&mut pdf, Name(b"PlayfairDisplay-SemiBold"), &mut id);
     pdf.pages(halaman)
@@ -503,9 +363,11 @@ mod tests {
         if let Some(&b) = rentang_bulan(&k).first() {
             for mode in [
                 Pilihan::Poster,
+                Pilihan::Klasik,
                 Pilihan::Tahunan,
                 Pilihan::Bulan(b),
                 Pilihan::Lengkap,
+                Pilihan::Seri,
             ] {
                 let hasil = buat(&k, mode);
                 assert!(hasil.starts_with(b"%PDF-1.7"));
