@@ -20,6 +20,8 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         Halaman::Pustaka => pustaka().into_any(),
         Halaman::Wakakur => crate::profil::halaman(),
         Halaman::Tim => crate::tim::ruang(),
+        Halaman::Ttd => api::privat(crate::ttd::ruang).into_any(),
+        Halaman::Cek => crate::ttd::cek(),
         Halaman::Paparan => {
             view! { <div class="panggung">{api::privat(crate::presentasi::ruang)}</div> }.into_any()
         }

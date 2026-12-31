@@ -23,7 +23,9 @@ path = "src/bin/kemas.rs"
 leptos = { version = "0.7", features = ["csr"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-web-sys = { version = "0.3", features = ["Clipboard","Navigator","Response","Document", "Element", "Storage", "Window", "MediaQueryList", "HtmlFormElement", "FormData", "UrlSearchParams", "Location", "KeyboardEvent", "HtmlInputElement", "History", "HtmlAnchorElement", "HtmlSelectElement", "HtmlTextAreaElement"] }
+sha2 = "0.10"
+hex = "0.4"
+web-sys = { version = "0.3", features = ["Clipboard","Navigator","Response","Document", "Element", "Storage", "Window", "MediaQueryList", "HtmlFormElement", "FormData", "UrlSearchParams", "Location", "KeyboardEvent", "HtmlInputElement", "History", "HtmlAnchorElement", "HtmlSelectElement", "HtmlTextAreaElement", "PointerEvent", "DomRect", "FileList", "File", "Blob"] }
 gloo-net = "0.6"
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"

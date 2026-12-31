@@ -9,6 +9,7 @@ mod profil;
 mod sunting;
 mod tema;
 mod tim;
+mod ttd;
 mod visual;
 
 use leptos::prelude::*;
@@ -23,6 +24,8 @@ pub enum Halaman {
     Sunting,
     Pustaka,
     Tim,
+    Ttd,
+    Cek,
     Paparan,
     Wakakur,
     Sop,
@@ -46,6 +49,8 @@ impl Halaman {
             ["kalender"] => Self::Kalender,
             ["pustaka"] => Self::Pustaka,
             ["tim"] => Self::Tim,
+            ["ttd"] => Self::Ttd,
+            ["cek"] => Self::Cek,
             ["paparan"] => Self::Paparan,
             ["wakakur"] => Self::Wakakur,
             ["sop"] => Self::Sop,
@@ -62,6 +67,8 @@ impl Halaman {
             Self::Kalender => format!("{DASAR}/kalender/"),
             Self::Pustaka => format!("{DASAR}/pustaka/"),
             Self::Tim => format!("{DASAR}/tim/"),
+            Self::Ttd => format!("{DASAR}/ttd/"),
+            Self::Cek => format!("{DASAR}/cek/"),
             Self::Paparan => format!("{DASAR}/paparan/"),
             Self::Wakakur => format!("{DASAR}/wakakur/"),
             Self::Sop => format!("{DASAR}/sop/"),
@@ -77,6 +84,8 @@ impl Halaman {
             Self::Kalender => "Kalender akademik, Irsyads Curriculum".into(),
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
+            Self::Ttd => "Tanda tangan · Irsyads Curriculum".into(),
+            Self::Cek => "Periksa dokumen · Irsyads Curriculum".into(),
             Self::Paparan => "Raker · Irsyads Curriculum".into(),
             Self::Wakakur => "Profil Wakakur · Irsyads Curriculum".into(),
             Self::Sop => "Buku SOP, Irsyads Curriculum".into(),
@@ -106,6 +115,8 @@ impl Halaman {
             Self::Sop,
             Self::Pustaka,
             Self::Tim,
+            Self::Ttd,
+            Self::Cek,
             Self::Paparan,
             Self::Wakakur,
         ];
@@ -136,6 +147,7 @@ fn App() -> impl IntoView {
         (Halaman::Kalender, "Kalender"),
         (Halaman::Sop, "Cari SOP"),
         (Halaman::Pustaka, "Pustaka"),
+        (Halaman::Ttd, "Tanda tangan"),
         (Halaman::Paparan, "Raker"),
         (Halaman::Wakakur, "Wakakur"),
     ]
@@ -194,6 +206,7 @@ fn App() -> impl IntoView {
             </div>
             <a href="https://curriculum.irsyads.com/">"Curriculum"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
+            <a href=Halaman::Cek.jalur()>"Periksa dokumen"</a>
             <a href=Halaman::Sunting.jalur()>"Sunting isi"</a>
             <a href="https://irsyads.com/id/privacy">"Privasi"</a>
         </footer>

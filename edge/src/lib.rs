@@ -8,11 +8,16 @@ use worker::wasm_bindgen;
 use worker::{
     Context, DurableObject, Env, Method, Request, Response, State, durable_object, event,
 };
+#[path = "../../shared/cap.rs"]
+mod cap;
 #[path = "../../shared/identity.rs"]
 mod identity;
 #[path = "../../shared/rules.rs"]
 mod rules;
 mod store;
+mod ttd;
+#[path = "../../shared/ttd.rs"]
+mod ttd_rules;
 use identity::User;
 use store::Board;
 
@@ -212,7 +217,26 @@ impl RuangTim {
         {
             return Err(FORBID);
         }
-        let body = if write {
+        let storage = self.state.storage();
+        let db = Board(storage.sql());
+        db.init()?;
+        if !write && path == "api/ttd/cek" {
+            let k = req
+                .url()?
+                .query_pairs()
+                .find(|(name, _)| name == "k")
+                .map(|(_, val)| val.into_owned())
+                .unwrap_or_default();
+            return Ok(Response::from_json(&db.ttd_cek(&k)?)?);
+        }
+        let ttd_upload_id = if write {
+            path.strip_prefix("api/ttd/")
+                .and_then(|s| s.strip_suffix("/berkas"))
+                .and_then(|s| s.parse::<i64>().ok())
+        } else {
+            None
+        };
+        let body = if write && ttd_upload_id.is_none() {
             if req
                 .headers()
                 .get("content-length")?
@@ -229,9 +253,6 @@ impl RuangTim {
         } else {
             Value::Null
         };
-        let storage = self.state.storage();
-        let db = Board(storage.sql());
-        db.init()?;
         let key = auth::session_key(&req)?;
         if write && path == "api/login" {
             return db.login(&key, &body, &self.env, &auth::source(&req)?);
@@ -256,6 +277,49 @@ impl RuangTim {
                 return file(&self.env, &path[4..]).await;
             }
             _ => (),
+        }
+        if let Some(id) = ttd_upload_id {
+            return self.ttd_berkas(&user, &key, &csrf, id, req).await;
+        }
+        if path == "api/ttd" {
+            if !write {
+                return Ok(Response::from_json(&db.ttd_list(&user)?)?);
+            }
+            let mut reason = None;
+            let value = storage
+                .transaction_sync(|| {
+                    db.ttd_create(&user, body).map_err(|e| {
+                        reason = Some(e);
+                        worker::Error::RustError("Pembuatan TTD dibatalkan".into())
+                    })
+                })
+                .map_err(|_| reason.unwrap_or(UNAVAILABLE))?;
+            return Ok(Response::from_json(&value)?);
+        }
+        if let Some(rest) = path.strip_prefix("api/ttd/") {
+            if let Ok(id) = rest.parse::<i64>() {
+                if !write {
+                    return Ok(Response::from_json(&db.ttd_detail(&user, id)?)?);
+                }
+                return self
+                    .ttd_aksi(&user, &key, &csrf, id, body, &origin, &auth::source(&req)?)
+                    .await;
+            }
+            if !write {
+                if let Some(id) = rest
+                    .strip_suffix("/asal")
+                    .and_then(|s| s.parse::<i64>().ok())
+                {
+                    return self.ttd_pdf(&user, id, false).await;
+                }
+                if let Some(id) = rest
+                    .strip_suffix("/akhir")
+                    .and_then(|s| s.parse::<i64>().ok())
+                {
+                    return self.ttd_pdf(&user, id, true).await;
+                }
+            }
+            return Err(ABSENT);
         }
         if db.needs_seed()? {
             // Tanpa bahan awal, penanda impor tidak boleh tersimpan.

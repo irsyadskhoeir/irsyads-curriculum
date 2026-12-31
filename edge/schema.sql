@@ -28,3 +28,15 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS timeline ON events(entry,id);
 CREATE TABLE IF NOT EXISTS initialized (id INTEGER PRIMARY KEY CHECK(id=1));
+CREATE TABLE IF NOT EXISTS ttd (
+  id INTEGER PRIMARY KEY,
+  kode TEXT NOT NULL UNIQUE,
+  cek TEXT NOT NULL UNIQUE,
+  data TEXT NOT NULL CHECK(json_valid(data) AND json_extract(data,'$.id')=id)
+);
+CREATE TABLE IF NOT EXISTS ttd_log (
+  id INTEGER PRIMARY KEY,
+  ttd INTEGER NOT NULL REFERENCES ttd(id),
+  data TEXT NOT NULL CHECK(json_valid(data))
+);
+CREATE INDEX IF NOT EXISTS ttd_timeline ON ttd_log(ttd,id);
