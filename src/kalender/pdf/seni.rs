@@ -35,12 +35,30 @@ impl Palet {
     };
 }
 
+/// Angka tetap dibaca dari kiri. Rustybuzz tidak menerapkan bidi, sehingga deret angka
+/// dibalik dahulu sebelum seluruh baris disusun dari kanan.
+fn susun(teks: &str) -> String {
+    let mut hasil = String::with_capacity(teks.len());
+    let mut angka = Vec::new();
+    for c in teks.chars() {
+        if c.is_numeric() {
+            angka.push(c);
+        } else {
+            hasil.extend(angka.drain(..).rev());
+            hasil.push(c);
+        }
+    }
+    hasil.extend(angka.drain(..).rev());
+    hasil
+}
+
 impl Kertas {
     /// Amiri menggunakan bentuk huruf kontekstual. Posisi dan urutan glif dari Rustybuzz.
     pub(super) fn arab(&mut self, x: f32, y: f32, max: f32, ukuran: f32, tinta: Warna, teks: &str) {
         let font = Face::from_slice(self.amiri.bytes, 0).expect("Font Amiri");
         let mut masukan = UnicodeBuffer::new();
-        masukan.push_str(teks);
+        let baris = susun(teks);
+        masukan.push_str(&baris);
         masukan.set_direction(Direction::RightToLeft);
         masukan.guess_segment_properties();
         let hasil = rustybuzz::shape(&font, &[], masukan);
@@ -61,7 +79,7 @@ impl Kertas {
         self.c.begin_text().set_font(Name(b"Amiri"), skala * satuan);
         for (glif, pos) in hasil.glyph_infos().iter().zip(hasil.glyph_positions()) {
             let id = u16::try_from(glif.glyph_id).unwrap();
-            let huruf = teks[glif.cluster as usize..].chars().next().unwrap_or(' ');
+            let huruf = baris[glif.cluster as usize..].chars().next().unwrap_or(' ');
             self.amiri.glyph.insert(id, huruf);
             self.c
                 .set_text_matrix([
@@ -368,5 +386,30 @@ impl Kertas {
             self.kotak(kiri - 30., atas, 30., 2., p.cahaya);
         }
         self.c.restore_state();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn tahun_hijriah_tidak_terbalik() {
+        assert_eq!(susun("التقويم الدراسي"), "التقويم الدراسي");
+        let asli = "ذو الحجة ١٤٤٧ هـ – محرم ١٤٤٨ هـ";
+        let baris = susun(asli);
+        assert_eq!(susun(&baris), asli);
+        // Urutan glif di halaman, dari kiri ke kanan.
+        let font = Face::from_slice(include_bytes!("../../../assets/fonts/amiri.ttf"), 0).unwrap();
+        let mut masukan = UnicodeBuffer::new();
+        masukan.push_str(&baris);
+        masukan.set_direction(Direction::RightToLeft);
+        masukan.guess_segment_properties();
+        let angka: String = rustybuzz::shape(&font, &[], masukan)
+            .glyph_infos()
+            .iter()
+            .filter_map(|g| baris[g.cluster as usize..].chars().next())
+            .filter(|c| c.is_numeric())
+            .collect();
+        assert_eq!(angka, "١٤٤٨١٤٤٧");
     }
 }
