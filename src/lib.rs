@@ -1,9 +1,15 @@
 //! Irsyads Curriculum. Modul ini dipasang di jalur `/kurikulum/`.
+mod api;
+mod cari;
 pub mod data;
 mod halaman;
 mod muat;
+mod presentasi;
+mod profil;
 mod sunting;
 mod tema;
+mod tim;
+mod visual;
 
 use leptos::prelude::*;
 
@@ -14,9 +20,13 @@ pub const DASAR: &str = "/kurikulum";
 pub enum Halaman {
     Beranda,
     Kalender,
+    Sunting,
+    Pustaka,
+    Tim,
+    Paparan,
+    Wakakur,
     Sop,
     Dokumen(String),
-    Sunting,
     TidakAda,
 }
 
@@ -32,10 +42,13 @@ impl Halaman {
         let bagian: Vec<&str> = sisa.trim_matches('/').split('/').collect();
         match bagian[..] {
             [""] => Self::Beranda,
-            ["kalender"] => Self::Kalender,
-            ["sop"] => Self::Sop,
             ["sunting"] => Self::Sunting,
-            // SOP baru dari editor belum tentu ada di daftar yang ikut dibangun.
+            ["kalender"] => Self::Kalender,
+            ["pustaka"] => Self::Pustaka,
+            ["tim"] => Self::Tim,
+            ["paparan"] => Self::Paparan,
+            ["wakakur"] => Self::Wakakur,
+            ["sop"] => Self::Sop,
             ["sop", kode] if data::kode_sah(kode) => Self::Dokumen(kode.into()),
             _ => Self::TidakAda,
         }
@@ -45,10 +58,14 @@ impl Halaman {
     pub fn jalur(&self) -> String {
         match self {
             Self::Beranda | Self::TidakAda => format!("{DASAR}/"),
+            Self::Sunting => format!("{DASAR}/sunting/"),
             Self::Kalender => format!("{DASAR}/kalender/"),
+            Self::Pustaka => format!("{DASAR}/pustaka/"),
+            Self::Tim => format!("{DASAR}/tim/"),
+            Self::Paparan => format!("{DASAR}/paparan/"),
+            Self::Wakakur => format!("{DASAR}/wakakur/"),
             Self::Sop => format!("{DASAR}/sop/"),
             Self::Dokumen(kode) => format!("{DASAR}/sop/{kode}/"),
-            Self::Sunting => format!("{DASAR}/sunting/"),
         }
     }
 
@@ -56,7 +73,12 @@ impl Halaman {
     pub fn judul(&self) -> String {
         match self {
             Self::Beranda => "Irsyads Curriculum".into(),
+            Self::Sunting => "Sunting isi · Irsyads Curriculum".into(),
             Self::Kalender => "Kalender akademik, Irsyads Curriculum".into(),
+            Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
+            Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
+            Self::Paparan => "Raker · Irsyads Curriculum".into(),
+            Self::Wakakur => "Profil Wakakur · Irsyads Curriculum".into(),
             Self::Sop => "Buku SOP, Irsyads Curriculum".into(),
             Self::Dokumen(kode) => {
                 let nama = data::sop()
@@ -69,7 +91,6 @@ impl Halaman {
                     nama.unwrap_or_else(|| "SOP".into())
                 )
             }
-            Self::Sunting => "Sunting isi, Irsyads Curriculum".into(),
             Self::TidakAda => "Halaman tidak ada, Irsyads Curriculum".into(),
         }
     }
@@ -77,7 +98,17 @@ impl Halaman {
     /// Semua halaman yang punya alamat sendiri.
     #[must_use]
     pub fn semua() -> Vec<Self> {
-        let mut daftar = vec![Self::Beranda, Self::Kalender, Self::Sop, Self::Sunting];
+        let mut daftar = vec![
+            Self::Beranda,
+            Self::Kalender,
+            Self::Sunting,
+            Self::Dokumen("r36a-47".into()),
+            Self::Sop,
+            Self::Pustaka,
+            Self::Tim,
+            Self::Paparan,
+            Self::Wakakur,
+        ];
         daftar.extend(
             data::sop()
                 .dokumen
@@ -97,24 +128,77 @@ fn App() -> impl IntoView {
         (a, b) if a == b => Some("page"),
         _ => None,
     };
-    let menu = [(Halaman::Kalender, "Kalender"), (Halaman::Sop, "Buku SOP")]
-        .map(|(h, nama)| view! { <a href=h.jalur() aria-current=kini(&h)>{nama}</a> })
-        .collect_view();
+
+    let layar = halaman == Halaman::Paparan;
+    let buka = RwSignal::new(false);
+    let menu = [
+        (Halaman::Beranda, "Beranda"),
+        (Halaman::Kalender, "Kalender"),
+        (Halaman::Sop, "Cari SOP"),
+        (Halaman::Pustaka, "Pustaka"),
+        (Halaman::Paparan, "Raker"),
+        (Halaman::Wakakur, "Wakakur"),
+    ]
+    .map(|(h, nama)| {
+        view! {
+            <a href=h.jalur() aria-current=kini(&h)>
+                {nama}
+            </a>
+        }
+    })
+    .collect_view();
+    let sesi = api::sesi();
+    provide_context(sesi);
+    let profil = profil::data();
+    provide_context(profil);
+    let isi = halaman::tampil(&halaman);
     view! {
-        <a class="lewati" href="#isi">"Lewati ke konten"</a>
-        <header class="kepala"><div>
-            <a class="merek" href=Halaman::Beranda.jalur()>"irsyads "<span>"Curriculum"</span></a>
-            <nav aria-label="Bagian Curriculum">{menu}</nav>
-            <tema::Tombol/>
-        </div></header>
-        <main id="isi" tabindex="-1">{halaman::tampil(&halaman)}</main>
-        <footer><p><a href="https://irsyads.com/id">"irsyads.com"</a>
+        <a class="lewati" href="#isi">
+            "Lewati ke konten"
+        </a>
+        <header class="kepala" hidden=layar>
+            <div class="wrap">
+                <a class="merek" href=Halaman::Beranda.jalur()>
+                    <img class="lambang" src="/kurikulum/seni/icn.png" width="56" height="56" alt="MA ICN"/>
+                    <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
+                    <span>"irsyads"<b>"Curriculum"</b></span>
+                </a>
+                <nav class:buka=move || buka.get() aria-label="Navigasi utama">
+                    {menu}
+                </nav>
+                <tema::Tombol />
+                <a class="btn tim" href=Halaman::Tim.jalur()>
+                    {visual::ikon("user")}
+                    {move || {
+                        if sesi.with(|v| v["user"]["id"].is_number()) { "Ruang tim" } else { "Masuk tim" }
+                    }}
+                </a>
+                <button
+                    class="menu"
+                    aria-label="Menu utama"
+                    aria-expanded=move || buka.get().to_string()
+                    on:click=move |_| buka.update(|x| *x = !*x)
+                >
+                    {move || visual::ikon(if buka.get() { "close" } else { "menu" })}
+                </button>
+            </div>
+        </header>
+        <main id="isi" tabindex="-1" class:wrap=!layar>
+            {isi}
+        </main>
+        <footer class="wrap" hidden=layar>
+            <div class="kredit">
+                <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
+                <div><strong>"Dikembangkan oleh "<a href="https://irsyads.com/id">"Irsyads"</a></strong>
+                <a href=Halaman::Wakakur.jalur()>{move || profil.nama()}</a></div>
+            </div>
+            <a href="https://curriculum.irsyads.com/">"Curriculum"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
             <a href=Halaman::Sunting.jalur()>"Sunting isi"</a>
-            <a href="https://irsyads.com/id/privacy">"Privasi"</a></p></footer>
+            <a href="https://irsyads.com/id/privacy">"Privasi"</a>
+        </footer>
     }
 }
-
 /// Memasang aplikasi ke halaman.
 pub fn mulai() {
     mount_to_body(App);

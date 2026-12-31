@@ -1,0 +1,26 @@
+# Bandingkan dahulu dengan konfigurasi lokal pemilik. Rahasia tidak ditulis di sini.
+name = "irsyadskhoeir-curriculum-rust"
+main = "build/index.js"
+compatibility_date = "2026-11-20"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "curriculum.irsyads.com/kurikulum", zone_name = "irsyads.com" }, { pattern = "curriculum.irsyads.com/kurikulum/*", zone_name = "irsyads.com" }]
+
+[assets]
+directory = "../rilis"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
+run_worker_first = true
+
+[[r2_buckets]]
+binding = "BAHAN"
+bucket_name = "ganti-dengan-bucket-internal"
+
+[[durable_objects.bindings]]
+name = "TIM"
+class_name = "RuangTim"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RuangTim"]
