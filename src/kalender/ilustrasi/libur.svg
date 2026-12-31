@@ -1,0 +1,20 @@
+<svg viewBox="0 0 200 156" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="senja" x2="0" y2="1"><stop stop-color="#fff4bd"/><stop offset=".6" stop-color="#ffb660"/><stop offset="1" stop-color="#ea6551"/></linearGradient>
+    <clipPath id="cakrawala"><rect x="8" y="8" width="180" height="131" rx="53"/></clipPath>
+  </defs>
+  <g clip-path="url(#cakrawala)">
+    <circle cx="100" cy="85" r="56" fill="url(#senja)" class="kal-mentari"/>
+    <path d="M13 101L49 65 81 94 121 70 152 99 180 59 201 117H4Z" fill="#916787"/>
+    <path d="M4 108L51 91 85 108 145 78 201 112V131H4Z" fill="#324c75"/>
+    <path d="M0 108H200V159H0Z" fill="#27778c"/>
+    <path class="kal-ombak" d="M64 111H140M75 116H124M86 122H110M70 129H120M93 135H109" stroke="#ffdc8a" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <g class="kal-layang">
+    <path d="M10 92Q44 111 113 57" stroke="#fff5cc" stroke-dasharray="3 5" stroke-width="1.8"/>
+    <path d="M92 40L171 12 128 77 120 55Z" fill="#fff8e0"/>
+    <path d="M120 55L171 12 126 45 105 57Z" fill="#ccd9ef"/>
+    <path d="M120 55L111 69 112 50 171 12Z" fill="#648ab6"/>
+    <path d="M111 69L120 55 124 63Z" fill="#3c587f"/>
+  </g>
+</svg>

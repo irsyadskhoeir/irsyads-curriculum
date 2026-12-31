@@ -1,0 +1,16 @@
+<svg viewBox="0 0 200 156" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="logam"><stop stop-color="#c2742c"/><stop offset=".27" stop-color="#ffdb7d"/><stop offset=".48" stop-color="#fff0ad"/><stop offset=".8" stop-color="#f2a236"/><stop offset="1" stop-color="#a7511f"/></linearGradient>
+  </defs>
+  <g transform="rotate(7 100 80)">
+    <path stroke="#fcd16c" stroke-width="8" d="M67 39H35Q34 78 80 78M133 39H165Q166 78 120 78"/>
+    <path d="M89 86H111V105L125 116H75L89 105Z" fill="url(#logam)"/>
+    <path fill="#784724" d="M65 113H135L141 134H59Z"/><rect x="54" y="132" width="92" height="8" rx="4" fill="url(#logam)"/>
+    <rect x="80" y="118" width="40" height="10" rx="2" fill="#ffdb7d"/>
+    <path d="M56 27H144Q139 95 100 95Q61 95 56 27" fill="url(#logam)"/>
+    <rect x="51" y="21" width="98" height="10" rx="5" fill="url(#logam)"/>
+    <path d="M100 38L106 52 122 54 110 65 113 80 100 72 87 80 90 65 78 54 94 52Z" fill="#b76522"/>
+    <path d="M68 34Q71 57 80 68" stroke="#fff9c8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path class="kal-bintang" d="M65 3L69 21 84 26 69 30 65 48 61 30 44 26 61 21Z" fill="white"/>
+</svg>

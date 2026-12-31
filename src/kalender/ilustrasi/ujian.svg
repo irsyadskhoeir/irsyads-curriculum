@@ -1,0 +1,27 @@
+<svg viewBox="0 0 200 156" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="kertas" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3defe"/></linearGradient>
+    <linearGradient id="pensil" x2="1" y2="0"><stop stop-color="#c9772c"/><stop offset=".32" stop-color="#ffdc77"/><stop offset=".66" stop-color="#ffb13b"/><stop offset="1" stop-color="#c75b16"/></linearGradient>
+  </defs>
+  <g transform="rotate(9 93 77)">
+    <rect x="51" y="28" width="86" height="109" rx="9" fill="#413275"/>
+    <rect x="50" y="22" width="86" height="109" rx="9" fill="#b3a5f9"/>
+    <path fill="url(#kertas)" d="M60 17H116L136 37V118Q136 126 128 126H60Q52 126 52 118V25Q52 17 60 17"/>
+    <path fill="#b7b4e4" d="M115 17L136 37H120Q115 37 115 32Z"/>
+    <path stroke="#7a72b0" stroke-linecap="round" stroke-width="3.2" d="M64 35H89M64 43H80M65 64H99M65 82H99M65 100H99"/>
+    <path class="kal-mencentang" stroke="#00846a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" d="M110 59l4 4 9-11M110 77l4 4 9-11M110 95l4 4 9-11"/>
+    <path stroke="#a29bca" stroke-width="2" d="M65 115H119"/>
+  </g>
+  <g transform="translate(51 55)">
+    <g class="kal-cap">
+      <circle r="28" cy="3" fill="#a63251"/><circle r="28" fill="#ff6a72"/><circle r="24" stroke="#fff4df" stroke-width="1.7"/>
+      <path d="M-15 9L-6-10L2 9M-11 3H-1M6-2H16M11-7V3" stroke="#fff8e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/>
+    </g>
+  </g>
+  <g class="kal-pensil"><g transform="translate(161 47) rotate(33)">
+    <rect width="16" height="90" rx="5" fill="url(#pensil)"/>
+    <path d="M0 85L8 107 16 85 12 82 8 85 4 82Z" fill="#ffe0b2"/>
+    <path d="M5 99H11L8 107Z" fill="#142844"/><path d="M0 8H16V18H0Z" fill="#efe8fc"/>
+    <path d="M0 8V5Q0 0 5 0H11Q16 0 16 5V8Z" fill="#fd7665"/>
+  </g></g>
+</svg>

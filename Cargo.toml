@@ -31,6 +31,7 @@ js-sys = "0.3"
 time = "0.3"
 pdf-writer = "0.14"
 ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+qrcodegen = "1.8"
 
 [lints.rust]
 unsafe_code = "forbid"

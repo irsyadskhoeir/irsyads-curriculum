@@ -1,3 +1,4 @@
+use super::animasi::{self, Adegan};
 use super::{
     akhir, awal, bulan, dalam, ekspor, hari, kelas, pada, pdf::Pilihan, pekan, rentang_bulan,
     singkat, HARI,
@@ -10,6 +11,13 @@ use leptos::{html, prelude::*};
 use time::Date;
 use wasm_bindgen::JsCast;
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Mode {
+    Bulan,
+    Tahun,
+    Daftar,
+}
+
 #[derive(Clone, Copy)]
 struct Tampilan {
     data: StoredValue<Kalender>,
@@ -18,7 +26,7 @@ struct Tampilan {
     max: Date,
     fokus: RwSignal<Date>,
     jenis: RwSignal<Option<Jenis>>,
-    daftar: RwSignal<bool>,
+    mode: RwSignal<Mode>,
     hari: RwSignal<Option<Date>>,
     dialog: NodeRef<html::Dialog>,
     gagal: RwSignal<bool>,
@@ -26,6 +34,11 @@ struct Tampilan {
 impl Tampilan {
     fn buka(self, d: Option<Date>) {
         self.gagal.set(false);
+        if self.mode.get_untracked() == Mode::Tahun {
+            if let Some(tanggal) = d {
+                self.fokus.set(awal(tanggal));
+            }
+        }
         self.hari.set(d);
         if let Some(dialog) = self.dialog.get_untracked() {
             if !dialog.open() {
@@ -75,7 +88,7 @@ pub(crate) fn halaman(k: Memo<Kalender>) -> impl IntoView {
             max: akhir(akhir_bulan),
             fokus: RwSignal::new(awal(kini).clamp(min, akhir_bulan)),
             jenis: RwSignal::new(None),
-            daftar: RwSignal::new(false),
+            mode: RwSignal::new(Mode::Bulan),
             hari: RwSignal::new(None),
             dialog: NodeRef::new(),
             gagal: RwSignal::new(false),
@@ -85,31 +98,37 @@ pub(crate) fn halaman(k: Memo<Kalender>) -> impl IntoView {
 }
 
 fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
+    let jeda = animasi::jeda();
     let (tahun, status, versi, sumber) = t
         .data
         .with_value(|k| (k.tahun.clone(), k.status, k.versi.clone(), k.sumber.clone()));
     view! {
-        <section class="kal">
+        <section class="kal" class:kal-jeda=move || jeda.get()>
             <header class="kal-hero">
-                <div>
+                {animasi::langit()}
+                <div class="kal-sampul">
                     <span class="label">
                         <span class="pendek"></span>
-                        "MA ICN · PURWAKARTA"
+                        "MA INSAN CENDEKIA NUSANTARA"
                     </span>
                     <h1>"Kalender "<em>"akademik"</em></h1>
                     <div class="kal-tahun">
                         "Tahun pelajaran "{tahun}<span>{status.label()}</span>
                     </div>
+                    <div class="kal-pita">
+                        <button class="btn" on:click=move |_| t.buka(None)>
+                            {ikon("download")}"Unduh kalender"
+                        </button>
+                        {animasi::kontrol(jeda)}
+                    </div>
                 </div>
-                <button class="btn" on:click=move |_| t.buka(None)>
-                    {ikon("download")}
-                    "Unduh kalender"
-                </button>
             </header>
             {alat(t)}
             {move || {
-                if t.daftar.get() {
+                if t.mode.get() == Mode::Daftar {
                     daftar_agenda(t, daftar.clone()).into_any()
+                } else if t.mode.get() == Mode::Tahun {
+                    tahunan(t, &daftar).into_any()
                 } else {
                     let opsi = daftar.clone();
                     view! {
@@ -117,7 +136,7 @@ fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
                             <div class="kal-panel kal-utama">
                                 {navigasi(t, opsi)} <div class="kal-pekan" aria-hidden="true">
                                     {HARI.map(|n| view! { <span>{&n[..3]}</span> })}
-                                </div> <div class="kal-kisi">{move || kisi(t)}</div>
+                                </div> <div class="kal-kisi">{move || kisi(t, t.fokus.get())}</div>
                             </div>
                             {samping(t)}
                         </div>
@@ -125,6 +144,7 @@ fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
                         .into_any()
                 }
             }}
+            {panduan()}
             <div class="kal-sumber">
                 <span>{sumber}" · Versi "{versi}</span>
                 {(status == Status::Usulan)
@@ -158,6 +178,82 @@ fn isi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
             </dialog>
         </section>
     }
+}
+
+fn panduan() -> impl IntoView {
+    view! {
+        <section class="kal-panel kal-pandu" aria-label="Panduan kalender">
+            <div>
+                <h3>"Panduan kalender"</h3>
+                <p>"Pilih tanggal untuk melihat semua agenda hari itu. Warna menandai jenis agenda. Tanggal 02–04 mencakup tanggal 2, 3, dan 4."</p>
+                <div class="kal-kunci">{Jenis::SEMUA.map(|j| view! {
+                    <span class=kelas(j)>{j.label()}</span>
+                })}</div>
+            </div>
+            <div>
+                <h3>"Singkatan"</h3>
+                <dl>
+                    <dt>"ASAS"</dt><dd>"Asesmen Sumatif Akhir Semester"</dd>
+                    <dt>"STS"</dt><dd>"Sumatif Tengah Semester"</dd>
+                    <dt>"SP"</dt><dd>"Semester Pendek"</dd>
+                    <dt>"KTI"</dt><dd>"Karya Tulis Ilmiah"</dd>
+                </dl>
+            </div>
+            <div>
+                <h3>"Menyimpan jadwal"</h3>
+                <p>"Pilih PDF A3 untuk poster atau A4 untuk dicetak di rumah. Gunakan berkas .ics untuk kalender ponsel. Unduh ulang jika jadwal berubah. Semua waktu dalam WIB."</p>
+            </div>
+        </section>
+    }
+}
+
+fn tahunan(t: Tampilan, daftar: &[Date]) -> impl IntoView {
+    let bulan_aktif = daftar.iter().copied().map(|b| {
+        let tampilkan = move |_| {
+            t.fokus.set(b);
+            t.mode.set(Mode::Bulan);
+            request_animation_frame(move || {
+                if let Ok(Some(el)) = document().query_selector(".kal-pilih select") {
+                    if let Some(pilih) = el.dyn_ref::<web_sys::HtmlElement>() {
+                        let _ = pilih.focus();
+                        pilih.scroll_into_view_with_bool(true);
+                    }
+                }
+            });
+        };
+        view! {
+            <article class="kal-panel kal-mini">
+                <h2>
+                    <button on:click=tampilkan aria-label=format!("Buka bulan {}",bulan(b))>
+                        {bulan(b)}{ikon("next")}
+                    </button>
+                </h2>
+                <div class="kal-pekan" aria-hidden="true">
+                    {HARI.map(|n| view! { <span>{&n[..3]}</span> })}
+                </div>
+                <div class="kal-kisi">{move || kisi(t,b)}</div>
+                {move || t.data.with_value(|k| {
+                    let acara = k.kegiatan.iter().filter(|e| t.pilihan(e) && dalam(e,b)).collect::<Vec<_>>();
+                    let n = acara.len();
+                    view! {
+                        <details>
+                            <summary>{format!("{n} agenda")}{ikon("down")}</summary>
+                            {acara.into_iter().map(|e| {
+                                let d = tanggal_awal(e,b);
+                                view! {
+                                    <button class=kelas(e.jenis) on:click=move |_| t.buka(Some(d))>
+                                        <b>{singkat(e,b)}</b>{e.judul.clone()}
+                                    </button>
+                                }
+                            }).collect_view()}
+                            {(n==0).then_some("Tidak ada agenda untuk pilihan ini.")}
+                        </details>
+                    }
+                })}
+            </article>
+        }
+    }).collect_view();
+    view! { <div class="kal-tahunan">{bulan_aktif}</div> }
 }
 
 fn navigasi(t: Tampilan, daftar: Vec<Date>) -> impl IntoView {
@@ -256,8 +352,7 @@ fn navigasi_tanggal(t: Tampilan, d: Date, ev: &web_sys::KeyboardEvent) {
     }
 }
 
-fn kisi(t: Tampilan) -> impl IntoView {
-    let b = t.fokus.get();
+fn kisi(t: Tampilan, b: Date) -> impl IntoView {
     t.data.with_value(|k| {
         pekan(b)
             .map(|d| {
@@ -441,8 +536,11 @@ fn detail(t: Tampilan, d: Date) -> impl IntoView {
             .filter(|e| pada(e, &iso))
             .collect::<Vec<_>>();
         let kosong = agenda.is_empty();
+        let adegan = Adegan::pilih(&agenda);
         view! {
-            <header>
+            {adegan.efek()}
+            <header class="kal-seni" data-adegan=adegan.kelas()>
+                {adegan.gambar()}
                 <span class="label">{hari(d)}" · "{k.status.label()}</span>
                 <h2 id="kal-judul" aria-live="polite">
                     {data::rentang(&iso, &iso)}
@@ -494,6 +592,7 @@ fn detail(t: Tampilan, d: Date) -> impl IntoView {
 
 fn pilihan_unduh(t: Tampilan) -> impl IntoView {
     let b = t.fokus.get();
+    let (a3, a4) = t.data.with_value(super::pdf::jumlah_halaman);
     let pilihan = move |mode: Option<Pilihan>, nama: String, info: &'static str| {
         view! {
             <button
@@ -525,13 +624,18 @@ fn pilihan_unduh(t: Tampilan) -> impl IntoView {
         <div class="kal-files">
             {pilihan(
                 Some(Pilihan::Poster),
-                "Ringkasan tahun pelajaran".into(),
-                "Poster A4 · Satu halaman",
+                "Kalender tahunan · A3".into(),
+                if a3 == 1 { "1 halaman · Keterangan di bawah setiap bulan" } else { "Poster dengan keterangan tiap bulan" },
+            )}
+            {pilihan(
+                Some(Pilihan::Tahunan),
+                "Kalender tahunan · A4".into(),
+                if a4 == 2 { "2 halaman · Keterangan di bawah setiap bulan" } else { "Keterangan di bawah setiap bulan" },
             )} {pilihan(Some(Pilihan::Bulan(b)), bulan(b), "A4 · Kalender dan agenda bulan ini")}
             {pilihan(
                 Some(Pilihan::Lengkap),
                 "Kalender lengkap".into(),
-                "A4 · Ringkasan dan seluruh bulan",
+                "A4 · Kalender tahunan dan rincian tiap bulan",
             )} {pilihan(None, "Kalender digital".into(), "Impor ke Google, Apple, atau Outlook")}
             <p>"Semua jenis agenda disertakan. Unduh kembali jika ada pembaruan jadwal."</p>
         </div>
@@ -539,11 +643,11 @@ fn pilihan_unduh(t: Tampilan) -> impl IntoView {
 }
 
 fn alat(t: Tampilan) -> impl IntoView {
-    let tombol = move |v: bool, i, n| {
+    let tombol = move |v: Mode, i, n| {
         view! {
             <button
-                aria-pressed=move || (t.daftar.get() == v).to_string()
-                on:click=move |_| t.daftar.set(v)
+                aria-pressed=move || (t.mode.get() == v).to_string()
+                on:click=move |_| t.mode.set(v)
             >
                 {ikon(i)}
                 {n}
@@ -565,8 +669,9 @@ fn alat(t: Tampilan) -> impl IntoView {
     view! {
         <div class="kal-tools">
             <div role="group" aria-label="Tampilan kalender" class="kal-mode">
-                {tombol(false, "grid", "Kalender")}
-                {tombol(true, "list", "Daftar")}
+                {tombol(Mode::Bulan, "calendar", "Bulan")}
+                {tombol(Mode::Tahun, "grid", "Tahun")}
+                {tombol(Mode::Daftar, "list", "Daftar")}
             </div>
             <div role="group" aria-label="Jenis agenda" class="kal-filter">
                 {filter(None)}
