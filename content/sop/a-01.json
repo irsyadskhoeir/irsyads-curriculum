@@ -1,0 +1,91 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan syarat yang harus dipenuhi murid untuk naik kelas dan untuk dinyatakan lulus, serta cara menghitung nilai akhir kelulusan."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-31 Rapat Pleno Kenaikan Kelas dan Kelulusan",
+        "SOP-KUR-32 Ujian Madrasah dan Kelulusan Kelas XII",
+        "SOP-KUR-30 Pengolahan dan Pembagian Rapor",
+        "SOP-KUR-27 Asesmen Susulan, Remedial, dan Pengayaan"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Syarat Kenaikan Kelas",
+      "isi": [
+        "Murid dinyatakan naik kelas apabila memenuhi seluruh syarat berikut secara kumulatif.",
+        "Menyelesaikan seluruh program pembelajaran pada dua semester di kelas yang bersangkutan.",
+        "Kehadiran mengikuti pembelajaran sekurang-kurangnya 85% dari hari efektif; ketidakhadiran karena sakit, izin, dan dispensasi yang sah tidak diperhitungkan sebagai pengurang.",
+        "Mencapai Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) pada seluruh mata pelajaran, dengan toleransi paling banyak 2 mata pelajaran yang belum mencapai KKTP dan selisihnya tidak lebih dari 5 poin, serta yang bersangkutan telah menempuh remedial.",
+        "Mencapai KKTP pada mata pelajaran Pendidikan Agama Islam dan Bahasa Arab. Kedua rumpun ini merupakan ciri khas madrasah dan tidak termasuk dalam toleransi pada huruf c.",
+        "Mencapai target minimal program Tahfidz sesuai jenjangnya, atau memiliki rencana pemulihan hafalan yang disetujui Koordinator Tahfidz.",
+        "Memperoleh predikat sikap sekurang-kurangnya Baik.",
+        "Tidak sedang menjalani sanksi berat yang belum dinyatakan selesai oleh Kepala Madrasah."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Ketentuan Tinggal Kelas",
+      "isi": [
+        "Murid yang tidak memenuhi salah satu syarat pada Pasal 1 dibahas secara khusus dalam rapat pleno.",
+        "Keputusan tinggal kelas hanya dapat diambil melalui rapat pleno dan dituangkan dalam berita acara.",
+        "Setiap keputusan tinggal kelas wajib disertai program pendampingan pada tahun pelajaran berikutnya.",
+        "Keputusan disampaikan kepada murid dan wali murid secara langsung dan tertutup, tidak melalui pengumuman terbuka."
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Syarat Kelulusan",
+      "isi": [
+        "Menyelesaikan seluruh program pembelajaran kelas X sampai dengan kelas XII yang dibuktikan dengan rapor enam semester.",
+        "Memperoleh predikat sikap sekurang-kurangnya Baik.",
+        "Mengikuti Ujian Madrasah pada seluruh mata pelajaran yang diujikan.",
+        "Memperoleh nilai akhir sekurang-kurangnya sama dengan KKTP pada seluruh mata pelajaran.",
+        "Memenuhi target Tahfidz kelulusan yang ditetapkan madrasah.",
+        "Menyelesaikan seluruh kewajiban administratif dan mengembalikan seluruh pinjaman barang milik madrasah."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Perhitungan Nilai Akhir Kelulusan",
+      "isi": [],
+      "tabel": [
+        [
+          "Komponen",
+          "Bobot",
+          "Keterangan"
+        ],
+        [
+          "Rata-rata nilai rapor semester 1 sampai 6",
+          "60%",
+          "Menggambarkan proses belajar sepanjang tiga tahun"
+        ],
+        [
+          "Nilai Ujian Madrasah",
+          "40%",
+          "Menggambarkan capaian akhir"
+        ],
+        [
+          "Nilai akhir",
+          "100%",
+          "Dibulatkan ke bilangan bulat terdekat"
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Bobot pada tabel di atas dapat ditinjau setiap tahun pelajaran melalui rapat pimpinan, dan perubahannya wajib diumumkan kepada murid sebelum semester ganjil kelas XII dimulai."
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Waktu Sosialisasi",
+      "isi": [
+        "Kriteria ini wajib disosialisasikan kepada guru, murid, dan wali murid pada awal tahun pelajaran, dan tidak dapat diubah pada tengah tahun pelajaran berjalan kecuali karena perubahan peraturan yang lebih tinggi."
+      ]
+    }
+  ],
+  "langkah": []
+}

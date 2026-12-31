@@ -1,0 +1,246 @@
+{
+  "bagian": [
+    {
+      "judul": "Catatan",
+      "isi": [
+        "Petunjuk teknis terdapat pada Lampiran E. Simulasi mengikuti SOP-KUR-14. Jadwal, kartu peserta, dan tata tertib mengikuti tahapan pengumuman dalam SOP-KUR-26."
+      ]
+    },
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Memiliki kemampuan pengolahan data",
+        "Memahami dan dapat memanfaatkan E-Learning",
+        "Memahami dan dapat memanfaatkan CBT",
+        "Memiliki kemampuan melakukan asesmen dengan menggunakan prinsip-prinsip asesmen yang benar"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "SOP-KUR-24 — SOP Pengelolaan Aplikasi Penilaian",
+        "SOP-KUR-25 — SOP Asesmen Sumatif Tengah Semester (ASTS) dan Laporan Perkembangan Triwulan Murid",
+        "SOP-KUR-27 — SOP Asesmen Susulan, Remedial, dan Pengayaan",
+        "SOP-KUR-28 — SOP Penanganan Kecurangan Akademik dan Penjaminan Integritas Asesmen",
+        "SOP-KUR-30 — SOP Pengolahan dan Pembagian Laporan Hasil Belajar (Rapor)",
+        "Ketentuan A-05 — Penetapan KKTP dan Bobot Komponen Nilai"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Komputer",
+        "Jaringan internet",
+        "Bahan ajar",
+        "Printer dan kertas"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Tanpa adanya Asesmen Sumatif Akhir Semester (ASAS)/Akhir Tahun (ASAT) maka sulit mengetahui ketercapaian pelaksanaan pembelajaran"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Daftar Hadir Panitia",
+        "Daftar Hadir Murid",
+        "Daftar Hadir Pengawas",
+        "Berita Acara Pelaksanaan Asesmen Sumatif Akhir Semester (ASAS)/Akhir Tahun (ASAT)"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Memberikan arahan teknis persiapan Asesmen Sumatif Akhir Semester dan Akhir Tahun",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Kalender Akademik",
+      "waktu": "1 hari",
+      "hasil": "Arahan teknis pelaksanaan ASAS/ASAT"
+    },
+    {
+      "kegiatan": "Menyusun susunan Panitia ASAS/ASAT, pembuat soal, dan pengawas",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Data guru dan beban mengajar",
+      "waktu": "1 hari",
+      "hasil": "Rancangan SK Panitia ASAS/ASAT"
+    },
+    {
+      "kegiatan": "Mengesahkan Panitia ASAS/ASAT",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Rancangan SK Panitia",
+      "waktu": "1 hari",
+      "hasil": "SK Panitia ASAS/ASAT ditandatangani"
+    },
+    {
+      "kegiatan": "Memberikan pengarahan teknis kepada panitia dan pengawas, termasuk tata tertib dan penanganan pelanggaran",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Panitia ASAS"
+      ],
+      "keputusan": false,
+      "kelengkapan": "SK Panitia, tata tertib asesmen",
+      "waktu": "1 jam",
+      "hasil": "Panitia dan pengawas siap bertugas"
+    },
+    {
+      "kegiatan": "Menyusun jadwal asesmen, jadwal pengawas, denah ruang, dan kartu peserta",
+      "pelaksana": [
+        "Panitia ASAS"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Data murid, jadwal pelajaran",
+      "waktu": "2 hari",
+      "hasil": "Jadwal, denah ruang, dan kartu peserta"
+    },
+    {
+      "kegiatan": "Menyusun kisi-kisi dan naskah soal ASAS/ASAT setiap mata pelajaran",
+      "pelaksana": [
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Capaian Pembelajaran, KKTP, ATP",
+      "waktu": "7 hari",
+      "hasil": "Kisi-kisi dan naskah soal ASAS/ASAT"
+    },
+    {
+      "kegiatan": "Memvalidasi kisi-kisi dan naskah soal sebelum diunggah",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Naskah soal ASAS/ASAT",
+      "waktu": "2 hari",
+      "hasil": "Naskah soal tervalidasi"
+    },
+    {
+      "kegiatan": "Mengumumkan jadwal, tata tertib, dan kartu peserta kepada guru, wali kelas, dan murid",
+      "pelaksana": [
+        "Panitia ASAS",
+        "Wali Kelas",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal dan kartu peserta",
+      "waktu": "3 hari",
+      "hasil": "Seluruh pihak mengetahui jadwal dan tata tertib"
+    },
+    {
+      "kegiatan": "Mengunggah naskah soal ke E-Learning/CBT dan menyiapkan token asesmen",
+      "pelaksana": [
+        "Panitia ASAS"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Komputer, jaringan internet",
+      "waktu": "3 hari",
+      "hasil": "Token soal ASAS/ASAT siap digunakan"
+    },
+    {
+      "kegiatan": "Memverifikasi kesiapan perangkat, jaringan, dan ruang asesmen berbasis komputer",
+      "pelaksana": [
+        "Panitia ASAS"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Perangkat dan ruang asesmen",
+      "waktu": "1 hari",
+      "hasil": "Berita acara kesiapan perangkat"
+    },
+    {
+      "kegiatan": "Melaksanakan ASAS/ASAT: murid mengerjakan asesmen, guru mengawas sesuai jadwal",
+      "pelaksana": [
+        "Guru",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal pengawas, daftar hadir, kartu peserta",
+      "waktu": "2 minggu",
+      "hasil": "Hasil asesmen dan daftar hadir"
+    },
+    {
+      "kegiatan": "Merekap ketidakhadiran murid dan menetapkan jadwal asesmen susulan",
+      "pelaksana": [
+        "Panitia ASAS",
+        "Wali Kelas"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar hadir asesmen",
+      "waktu": "2 hari",
+      "hasil": "Daftar murid susulan dan jadwalnya"
+    },
+    {
+      "kegiatan": "Melaksanakan ASAS/ASAT susulan bagi murid yang berhalangan hadir",
+      "pelaksana": [
+        "Panitia ASAS",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar murid susulan",
+      "waktu": "1 hari untuk 2 mata pelajaran",
+      "hasil": "Daftar hadir dan hasil asesmen susulan"
+    },
+    {
+      "kegiatan": "Mengolah nilai ASAS/ASAT dan menyerahkannya kepada guru mata pelajaran",
+      "pelaksana": [
+        "Panitia ASAS",
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Hasil asesmen berbasis komputer",
+      "waktu": "3 hari",
+      "hasil": "Rekap nilai ASAS/ASAT"
+    },
+    {
+      "kegiatan": "Menggabungkan nilai ASAS/ASAT dengan komponen Penilaian Harian sesuai Ketentuan A-05",
+      "pelaksana": [
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap nilai ASAS/ASAT, Ketentuan A-05",
+      "waktu": "3 hari",
+      "hasil": "Nilai akhir semester setiap mata pelajaran"
+    },
+    {
+      "kegiatan": "Melaporkan pelaksanaan ASAS/ASAT kepada Kepala Madrasah dan mengarsipkan berita acara",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Berita acara dan rekap nilai",
+      "waktu": "7 hari",
+      "hasil": "Laporan dan arsip pelaksanaan ASAS/ASAT"
+    }
+  ]
+}

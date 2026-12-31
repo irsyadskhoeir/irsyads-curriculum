@@ -601,9 +601,12 @@ checksum = "71dd52191aae121e8611f1e8dc3e324dd0dd1dee1e6dd91d10ee07a3cfb4d9d8"
 name = "irsyads-curriculum"
 version = "0.1.0"
 dependencies = [
+ "js-sys",
  "leptos",
  "serde",
  "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 

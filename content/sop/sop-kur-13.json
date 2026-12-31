@@ -1,0 +1,182 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1 sesuai bidang tugas",
+        "Memiliki kemampuan merencanakan dan melaksanakan pembelajaran yang bermakna",
+        "Memiliki kemampuan melakukan asesmen dan refleksi pembelajaran",
+        "Memahami kode etik guru, tata laksana, visi dan misi, nilai Panca Cinta, serta Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memahami dan dapat memanfaatkan aplikasi penunjang pembelajaran (E-Learning dan aplikasi asesmen madrasah)",
+        "Memahami karakteristik penyelenggaraan pendidikan berasrama (boarding school)",
+        "Memiliki kemampuan berkomunikasi secara santun dengan murid, wali murid, dan sesama pendidik"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-09 — SOP Dispensasi Guru dan Murid",
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "No. SOP-KUR-03 — SOP Penyusunan dan Perubahan Jadwal Pelajaran"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Proposal Kegiatan Pembelajaran di Luar Kelas",
+        "Modul Ajar dan Lembar Kerja Lapangan",
+        "Surat izin wali murid",
+        "Surat permohonan kunjungan ke lembaga tujuan",
+        "Daftar hadir dan daftar kelompok",
+        "Perlengkapan P3K dan kontak darurat",
+        "Rubrik penilaian kinerja lapangan"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Kegiatan luar kelas tanpa tujuan pembelajaran yang jelas berakibat kegiatan bersifat rekreatif semata",
+        "Kegiatan tanpa izin wali murid dan asesmen risiko berakibat masalah hukum dan keselamatan",
+        "Rasio pendamping yang tidak memadai berakibat murid sulit dikendalikan",
+        "Kegiatan yang tidak dilaporkan berakibat hilangnya bukti capaian pembelajaran"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Proposal dan laporan kegiatan pembelajaran di luar kelas",
+        "Arsip surat izin wali murid",
+        "Daftar hadir murid dan pendamping",
+        "Lembar Kerja Lapangan yang telah dinilai",
+        "Dokumentasi kegiatan dan berita acara"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Mengajukan proposal kegiatan yang memuat tujuan pembelajaran, keterkaitan dengan Capaian Pembelajaran, lokasi, jadwal, anggaran, dan rencana pengelolaan risiko, paling lambat H-14",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Format proposal, Modul Ajar terkait",
+      "waktu": "Maksimal H-14",
+      "hasil": "Proposal kegiatan diterima"
+    },
+    {
+      "kegiatan": "Menelaah kesesuaian kegiatan dengan Capaian Pembelajaran, kalender akademik, dan beban kegiatan murid",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Kalender akademik, ATP",
+      "waktu": "2 hari",
+      "hasil": "Hasil telaah proposal"
+    },
+    {
+      "kegiatan": "Mengesahkan proposal dan menerbitkan SK Panitia serta surat tugas pendamping dengan rasio minimal 1 pendamping untuk 15 murid",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Draf SK Panitia dan surat tugas",
+      "waktu": "2 hari",
+      "hasil": "SK Panitia dan surat tugas"
+    },
+    {
+      "kegiatan": "Mengirim surat permohonan kunjungan kepada lembaga tujuan dan memastikan konfirmasi penerimaan",
+      "pelaksana": [
+        "Panitia"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Surat permohonan, konfirmasi lembaga tujuan",
+      "waktu": "Maksimal H-10",
+      "hasil": "Kepastian penerimaan kunjungan"
+    },
+    {
+      "kegiatan": "Menyampaikan pemberitahuan dan meminta persetujuan tertulis wali murid disertai informasi tujuan, jadwal, biaya, dan pengelolaan risiko",
+      "pelaksana": [
+        "Panitia",
+        "Wali Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Surat izin wali murid",
+      "waktu": "Maksimal H-7",
+      "hasil": "Persetujuan wali murid terhimpun"
+    },
+    {
+      "kegiatan": "Menyiapkan Lembar Kerja Lapangan, pembagian kelompok, rubrik penilaian, dan pengarahan teknis kepada murid dan pendamping",
+      "pelaksana": [
+        "Guru Mapel",
+        "Panitia"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Lembar Kerja Lapangan, rubrik, daftar kelompok",
+      "waktu": "Maksimal H-2",
+      "hasil": "Kesiapan teknis pembelajaran lapangan"
+    },
+    {
+      "kegiatan": "Melaksanakan kegiatan sesuai jadwal dengan presensi keberangkatan, presensi di lokasi, dan presensi kepulangan",
+      "pelaksana": [
+        "Panitia",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar hadir, P3K, kontak darurat",
+      "waktu": "Sesuai jadwal kegiatan",
+      "hasil": "Kegiatan terlaksana dengan aman"
+    },
+    {
+      "kegiatan": "Mengerjakan Lembar Kerja Lapangan dan menyusun produk pembelajaran (laporan, poster, atau presentasi)",
+      "pelaksana": [
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Lembar Kerja Lapangan",
+      "waktu": "Maksimal 7 hari setelah kegiatan",
+      "hasil": "Produk pembelajaran murid"
+    },
+    {
+      "kegiatan": "Menilai produk pembelajaran menggunakan rubrik dan menginput nilainya sebagai asesmen sumatif lingkup materi",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rubrik penilaian, aplikasi penilaian",
+      "waktu": "Maksimal 7 hari setelah pengumpulan",
+      "hasil": "Nilai kinerja lapangan terekam"
+    },
+    {
+      "kegiatan": "Menyusun dan menyerahkan laporan pelaksanaan kegiatan beserta pertanggungjawaban anggaran dan dokumentasi",
+      "pelaksana": [
+        "Panitia"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Format laporan kegiatan",
+      "waktu": "Maksimal 14 hari setelah kegiatan",
+      "hasil": "Laporan kegiatan yang terdokumentasi"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menyeragamkan cara guru menuliskan deskripsi capaian murid agar rapor menjadi keterangan yang berguna bagi murid dan wali murid, bukan kalimat umum yang sama untuk semua orang."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-30 Pengolahan dan Pembagian Rapor",
+        "SOP-KUR-23 Penilaian Proses dan Hasil Pembelajaran",
+        "SOP-KUR-11 Wali Kelas Bidang Akademik"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Asas Penulisan",
+      "isi": [
+        "Deskripsi berpijak pada tujuan pembelajaran yang benar-benar dinilai, bukan pada kesan umum guru terhadap murid.",
+        "Deskripsi memuat dua hal: capaian tertinggi murid, dan capaian yang masih perlu dikuatkan.",
+        "Deskripsi ditujukan kepada perbuatan dan capaian, bukan kepada pribadi murid.",
+        "Deskripsi ditulis dengan bahasa yang dapat dipahami wali murid, tanpa singkatan teknis."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Susunan Kalimat Baku",
+      "isi": [],
+      "tabel": [
+        [
+          "Bagian",
+          "Rumusan",
+          "Contoh"
+        ],
+        [
+          "Kalimat 1 — capaian tertinggi",
+          "[Nama] menunjukkan penguasaan yang baik pada [tujuan pembelajaran yang tercapai].",
+          "Fatimah menunjukkan penguasaan yang baik pada penerapan hukum Newton dalam menyelesaikan persoalan gerak lurus."
+        ],
+        [
+          "Kalimat 2 — area penguatan",
+          "Capaian pada [tujuan pembelajaran yang belum tercapai] masih perlu dikuatkan.",
+          "Capaian pada penyusunan laporan praktikum yang runtut masih perlu dikuatkan."
+        ],
+        [
+          "Kalimat 3 — saran (bila perlu)",
+          "Disarankan [tindakan yang dapat dilakukan murid].",
+          "Disarankan memperbanyak latihan menuliskan langkah percobaan sebelum melakukan praktikum."
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Panjang deskripsi 2 sampai 3 kalimat, paling banyak 250 karakter, agar terbaca utuh pada kolom rapor."
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Yang Tidak Diperkenankan",
+      "isi": [],
+      "tabel": [
+        [
+          "Tidak Diperkenankan",
+          "Alasan",
+          "Gantinya"
+        ],
+        [
+          "Kata malas, bodoh, lamban, tidak mampu",
+          "Menilai pribadi, bukan capaian, dan melukai murid",
+          "Sebutkan tujuan pembelajaran yang belum tercapai"
+        ],
+        [
+          "Kata cukup atau kurang tanpa keterangan",
+          "Tidak memberi informasi apa pun kepada wali murid",
+          "Sebutkan capaian yang dimaksud secara khusus"
+        ],
+        [
+          "Deskripsi yang sama persis untuk banyak murid",
+          "Menunjukkan penilaian tidak dilakukan secara individual",
+          "Tulis berdasarkan data nilai per tujuan pembelajaran"
+        ],
+        [
+          "Menyebut kondisi keluarga, kesehatan, atau ekonomi murid",
+          "Bukan ranah rapor dan melanggar kepatutan",
+          "Sampaikan melalui wali kelas secara pribadi"
+        ],
+        [
+          "Membandingkan dengan murid lain",
+          "Merugikan murid dan tidak mendidik",
+          "Bandingkan dengan capaian murid itu sendiri sebelumnya"
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Pemeriksaan",
+      "isi": [
+        "Wali kelas memeriksa seluruh deskripsi sebelum rapor dicetak dan mengembalikan deskripsi yang tidak memenuhi pedoman ini.",
+        "Koordinator Asesmen dan Pelaporan melakukan uji petik terhadap sekurang-kurangnya 10% deskripsi setiap semester.",
+        "Deskripsi yang disalin tanpa penyesuaian dikembalikan kepada guru yang bersangkutan untuk ditulis ulang."
+      ]
+    }
+  ],
+  "langkah": []
+}

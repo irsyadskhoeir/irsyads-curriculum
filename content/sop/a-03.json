@@ -1,0 +1,97 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan batas waktu belajar terstruktur murid dalam satu hari agar keterpaduan kurikulum formal, Diniyah, Tahfidz, dan kegiatan keasramaan tidak berujung pada kelelahan."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-04 Integrasi Kurikulum Formal, Diniyah, dan Tahfidz",
+        "SOP-KUR-10 Pemberian Tugas dan Pekerjaan Rumah",
+        "SOP-KUR-18 Belajar Malam Terbimbing (Muwajjahah)",
+        "SOP-KUR-38 Kelas Khusus Persiapan Olimpiade",
+        "SOP-KUR-41 Pembelajaran Bulan Ramadan"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Prinsip",
+      "isi": [
+        "Murid madrasah berasrama menjalani kegiatan terstruktur hampir sepanjang hari. Tanpa batas yang tertulis, penambahan program oleh satu bidang akan terus menggerus waktu istirahat murid tanpa ada pihak yang merasa melanggar apa pun. Ketentuan ini menetapkan batas tersebut."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Batas Waktu Harian",
+      "isi": [],
+      "tabel": [
+        [
+          "Jenis Kegiatan",
+          "Batas Maksimal per Hari",
+          "Catatan"
+        ],
+        [
+          "Pembelajaran formal terjadwal",
+          "8 jam pelajaran (± 5 jam 20 menit)",
+          "Termasuk jam praktikum"
+        ],
+        [
+          "Pembelajaran Diniyah dan Tahfidz",
+          "3 jam",
+          "Termasuk setoran hafalan dan halaqah"
+        ],
+        [
+          "Belajar malam terbimbing",
+          "1 jam 30 menit",
+          "Berakhir paling lambat pukul 21.30 WIB"
+        ],
+        [
+          "Pengerjaan tugas dan pekerjaan rumah",
+          "1 jam 30 menit",
+          "Maksimal 3 tugas, estimasi 30 menit per tugas"
+        ],
+        [
+          "TOTAL waktu belajar terstruktur",
+          "10 jam",
+          "Tidak boleh dilampaui oleh gabungan seluruh program"
+        ],
+        [
+          "Waktu tidur",
+          "Minimal 7 jam berturut-turut",
+          "Termasuk waktu antara istirahat malam dan bangun sahur/tahajud"
+        ],
+        [
+          "Waktu bebas, istirahat, dan olahraga",
+          "Minimal 2 jam",
+          "Tidak boleh diisi kegiatan terstruktur"
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Hari Bebas Penugasan",
+      "isi": [
+        "Malam Jumat dan malam Sabtu ditetapkan sebagai waktu bebas penugasan akademik.",
+        "Guru tidak memberikan tugas yang tenggatnya jatuh pada hari setelah libur, kecuali tugas yang telah diberikan sekurang-kurangnya 5 hari sebelumnya.",
+        "Pada pekan pelaksanaan Asesmen Sumatif, pemberian tugas baru dihentikan."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Pengecualian",
+      "isi": [
+        "Pada bulan Ramadan, batas pembelajaran formal turun menjadi paling banyak 6 jam pelajaran dengan durasi 30–35 menit per jam, dan tugas dibatasi paling banyak 2 per hari.",
+        "Pada masa karantina pembinaan olimpiade, pembelajaran terpusat pada satu mata pelajaran, tetapi batas total 10 jam dan waktu tidur minimal 7 jam tetap berlaku dan tidak dapat dikecualikan.",
+        "Pada masa persiapan Ujian Madrasah kelas XII, penambahan jam pendalaman materi paling banyak 1 jam per hari dan hanya berlaku selama 4 pekan terakhir."
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Pengawasan",
+      "isi": [
+        "Wakil Kepala Madrasah Bidang Kurikulum menghitung ulang beban belajar harian setiap awal semester bersama bidang Diniyah dan Pengasuhan.",
+        "Wali kelas melaporkan apabila menemukan murid yang belajar melampaui batas atau tidur kurang dari 7 jam secara berulang.",
+        "Usulan penambahan program dari bidang mana pun wajib disertai perhitungan dampaknya terhadap batas pada Pasal 2."
+      ]
+    }
+  ],
+  "langkah": []
+}

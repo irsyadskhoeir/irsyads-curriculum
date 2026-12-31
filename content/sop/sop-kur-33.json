@@ -1,0 +1,192 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1, diutamakan S2 kependidikan",
+        "Memahami regulasi kurikulum madrasah dan pedoman penyusunan SOP",
+        "Memiliki kemampuan manajerial, perencanaan program, dan penyusunan jadwal",
+        "Memiliki kemampuan mengoperasikan aplikasi perkantoran dan aplikasi kurikulum madrasah",
+        "Memahami visi, misi, nilai Panca Cinta, dan Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memiliki kemampuan berkoordinasi lintas bidang (Kurikulum, Kesiswaan, Pengasuhan, Tata Usaha)"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-14 — SOP Pengelolaan E-Learning dan Platform Pembelajaran Digital",
+        "No. SOP-KUR-43 — SOP Pengawasan Kegiatan Pembelajaran",
+        "No. SOP-KUR-03 — SOP Penyusunan dan Perubahan Jadwal Pelajaran",
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Petunjuk teknis ANBK/AKMI yang berlaku",
+        "Komputer klien, komputer proktor, dan jaringan",
+        "Daya listrik cadangan (genset/UPS)",
+        "Data murid pada EMIS/Dapodik",
+        "Kartu login peserta",
+        "Berita Acara dan Daftar Hadir pelaksanaan"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Data murid yang tidak mutakhir pada pangkalan data berakibat murid tidak terdaftar sebagai peserta",
+        "Infrastruktur yang tidak diuji berakibat kegagalan pelaksanaan pada hari H",
+        "Proktor dan teknisi yang tidak terlatih berakibat gangguan tidak tertangani",
+        "Hasil asesmen yang tidak ditindaklanjuti berakibat tidak adanya perbaikan mutu pembelajaran"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "SK Panitia, Proktor, dan Teknisi",
+        "Daftar peserta ANBK/AKMI beserta kartu login",
+        "Berita Acara pelaksanaan setiap sesi",
+        "Daftar hadir peserta, proktor, dan pengawas",
+        "Rapor Pendidikan dan dokumen rencana tindak lanjut"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Mempelajari petunjuk teknis ANBK/AKMI yang berlaku dan menyusun rencana persiapan pelaksanaan",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Juknis ANBK/AKMI",
+      "waktu": "Maksimal 2 bulan sebelum pelaksanaan",
+      "hasil": "Rencana persiapan pelaksanaan"
+    },
+    {
+      "kegiatan": "Menetapkan Panitia, Proktor, dan Teknisi melalui Surat Keputusan Kepala Madrasah",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Draf SK",
+      "waktu": "2 hari",
+      "hasil": "SK Panitia, Proktor, dan Teknisi"
+    },
+    {
+      "kegiatan": "Memutakhirkan data murid pada pangkalan data dan memverifikasi daftar calon peserta hasil pengambilan sampel",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Data EMIS/Dapodik, daftar sampel peserta",
+      "waktu": "7 hari",
+      "hasil": "Data peserta terverifikasi"
+    },
+    {
+      "kegiatan": "Memeriksa kesiapan infrastruktur: jumlah dan spesifikasi komputer, kestabilan jaringan, daya listrik cadangan, dan tata letak ruang",
+      "pelaksana": [
+        "Proktor/Teknisi"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Ceklis kesiapan infrastruktur",
+      "waktu": "14 hari",
+      "hasil": "Infrastruktur siap"
+    },
+    {
+      "kegiatan": "Mengikuti bimbingan teknis proktor dan teknisi yang diselenggarakan Kementerian Agama atau dinas terkait",
+      "pelaksana": [
+        "Proktor/Teknisi"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Undangan bimtek, sertifikat",
+      "waktu": "Sesuai jadwal penyelenggara",
+      "hasil": "Proktor dan teknisi tersertifikasi"
+    },
+    {
+      "kegiatan": "Melaksanakan simulasi dan gladi bersih sesuai jadwal nasional serta melaporkan kendala yang ditemukan",
+      "pelaksana": [
+        "Proktor/Teknisi",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Perangkat simulasi, berita acara",
+      "waktu": "Sesuai jadwal nasional",
+      "hasil": "Kesiapan teknis dan kesiapan peserta"
+    },
+    {
+      "kegiatan": "Menyesuaikan jadwal pembelajaran selama pekan pelaksanaan agar kelas yang tidak mengikuti asesmen tetap belajar",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal pelajaran, jadwal ANBK",
+      "waktu": "Maksimal H-7",
+      "hasil": "Jadwal pembelajaran menyesuaikan"
+    },
+    {
+      "kegiatan": "Melaksanakan ANBK/AKMI sesuai jadwal dan sesi yang ditetapkan, disertai pengisian Berita Acara dan Daftar Hadir",
+      "pelaksana": [
+        "Proktor/Teknisi",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Kartu login, berita acara, daftar hadir",
+      "waktu": "Sesuai jadwal nasional",
+      "hasil": "Pelaksanaan asesmen nasional tuntas"
+    },
+    {
+      "kegiatan": "Melaksanakan sesi susulan bagi peserta yang berhalangan sesuai ketentuan penyelenggara",
+      "pelaksana": [
+        "Proktor/Teknisi"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Daftar peserta susulan",
+      "waktu": "Sesuai jadwal susulan",
+      "hasil": "Seluruh peserta terlayani"
+    },
+    {
+      "kegiatan": "Mengunduh dan menelaah Rapor Pendidikan setelah dirilis, khususnya indikator literasi, numerasi, karakter, dan iklim belajar",
+      "pelaksana": [
+        "Waka Kurikulum",
+        "Guru"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rapor Pendidikan",
+      "waktu": "Setelah rilis",
+      "hasil": "Hasil telaah Rapor Pendidikan"
+    },
+    {
+      "kegiatan": "Menyusun rencana tindak lanjut berbasis hasil Rapor Pendidikan dan mengintegrasikannya ke dalam program kurikulum tahun berikutnya",
+      "pelaksana": [
+        "Kepala Madrasah",
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rapor Pendidikan, format RKT",
+      "waktu": "Maksimal 1 bulan setelah rilis",
+      "hasil": "Rencana tindak lanjut peningkatan mutu"
+    }
+  ]
+}

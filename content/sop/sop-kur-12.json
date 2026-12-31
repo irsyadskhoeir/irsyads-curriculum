@@ -1,0 +1,195 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1 sesuai bidang tugas",
+        "Memiliki kemampuan merencanakan dan melaksanakan pembelajaran yang bermakna",
+        "Memiliki kemampuan melakukan asesmen dan refleksi pembelajaran",
+        "Memahami kode etik guru, tata laksana, visi dan misi, nilai Panca Cinta, serta Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memahami dan dapat memanfaatkan aplikasi penunjang pembelajaran (E-Learning dan aplikasi asesmen madrasah)",
+        "Memahami karakteristik penyelenggaraan pendidikan berasrama (boarding school)",
+        "Memiliki kemampuan berkomunikasi secara santun dengan murid, wali murid, dan sesama pendidik"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-02 — SOP Penyusunan Perencanaan Proses Pembelajaran (Buku Kerja 1 & 2)",
+        "No. SOP-KUR-23 — SOP Penilaian Proses dan Hasil Pembelajaran",
+        "No. SOP-KUR-03 — SOP Penyusunan dan Perubahan Jadwal Pelajaran"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Jadwal penggunaan laboratorium",
+        "Formulir Peminjaman Laboratorium dan Alat",
+        "Lembar Kerja Praktikum dan rubrik penilaian kinerja",
+        "Daftar inventaris alat dan bahan",
+        "Perlengkapan keselamatan kerja (APD, P3K, APAR)",
+        "Buku Jurnal Laboratorium",
+        "Tata tertib laboratorium"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Praktikum tanpa perencanaan berakibat ketidaktersediaan alat dan bahan pada saat pelaksanaan",
+        "Praktikum tanpa penerapan keselamatan kerja berakibat risiko kecelakaan bagi murid dan guru",
+        "Penggunaan laboratorium tanpa penjadwalan berakibat benturan antarkelas",
+        "Alat dan bahan yang tidak diinventarisasi berakibat kehilangan dan gangguan pembelajaran berikutnya"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Buku Jurnal Laboratorium",
+        "Formulir Peminjaman Alat dan Berita Acara Pengembalian",
+        "Daftar hadir praktikum",
+        "Rekap kerusakan dan kehilangan alat",
+        "Laporan penggunaan laboratorium per semester"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menetapkan Kepala Laboratorium dan laboran, serta menyusun jadwal induk penggunaan laboratorium berdasarkan rencana praktikum pada Modul Ajar",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "SK Kepala Laboratorium, Modul Ajar, jadwal pelajaran",
+      "waktu": "Awal semester",
+      "hasil": "SK dan jadwal induk laboratorium"
+    },
+    {
+      "kegiatan": "Menyusun daftar kebutuhan alat dan bahan praktikum satu semester serta mengajukan pengadaan yang belum tersedia",
+      "pelaksana": [
+        "Ka. Laboratorium",
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rencana praktikum, daftar inventaris",
+      "waktu": "Awal semester",
+      "hasil": "Daftar kebutuhan dan usulan pengadaan"
+    },
+    {
+      "kegiatan": "Mengajukan penggunaan laboratorium melalui Formulir Peminjaman disertai Lembar Kerja Praktikum, paling lambat H-3",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Formulir Peminjaman, Lembar Kerja Praktikum",
+      "waktu": "Maksimal H-3",
+      "hasil": "Pengajuan praktikum diterima"
+    },
+    {
+      "kegiatan": "Memverifikasi ketersediaan jadwal, alat, dan bahan yang diminta",
+      "pelaksana": [
+        "Ka. Laboratorium",
+        "Laboran"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Jadwal laboratorium, daftar inventaris",
+      "waktu": "1 hari",
+      "hasil": "Pengajuan terverifikasi"
+    },
+    {
+      "kegiatan": "Menyiapkan alat, bahan, dan perlengkapan keselamatan kerja sebelum praktikum dimulai",
+      "pelaksana": [
+        "Laboran"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Alat dan bahan praktikum, APD, P3K",
+      "waktu": "Maksimal H-1",
+      "hasil": "Laboratorium siap digunakan"
+    },
+    {
+      "kegiatan": "Menyampaikan tata tertib dan prosedur keselamatan kerja kepada murid sebelum praktikum dimulai",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Tata tertib laboratorium, panduan K3",
+      "waktu": "10 menit pertama",
+      "hasil": "Murid memahami prosedur keselamatan"
+    },
+    {
+      "kegiatan": "Melaksanakan praktikum sesuai Lembar Kerja dengan pendampingan guru dan laboran, disertai penilaian kinerja proses",
+      "pelaksana": [
+        "Laboran",
+        "Guru Mapel",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Lembar Kerja Praktikum, rubrik penilaian kinerja, daftar hadir",
+      "waktu": "Sesuai alokasi jam praktikum",
+      "hasil": "Praktikum terlaksana dan ternilai"
+    },
+    {
+      "kegiatan": "Membersihkan, memeriksa, dan mengembalikan alat serta mencatat kondisi akhir pada Buku Jurnal Laboratorium",
+      "pelaksana": [
+        "Laboran",
+        "Murid"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Jurnal Laboratorium, berita acara pengembalian",
+      "waktu": "Segera setelah praktikum",
+      "hasil": "Alat kembali lengkap dan kondisi tercatat"
+    },
+    {
+      "kegiatan": "Melaporkan kerusakan atau kehilangan alat beserta usulan penggantian",
+      "pelaksana": [
+        "Ka. Laboratorium",
+        "Laboran"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Berita acara kerusakan/kehilangan",
+      "waktu": "Maksimal 2 hari",
+      "hasil": "Laporan kerusakan dan tindak lanjutnya"
+    },
+    {
+      "kegiatan": "Menyerahkan laporan praktikum murid dan nilai kinerja kepada aplikasi penilaian",
+      "pelaksana": [
+        "Guru Mapel"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Laporan praktikum murid, aplikasi penilaian",
+      "waktu": "Maksimal 7 hari",
+      "hasil": "Nilai praktikum terekam"
+    },
+    {
+      "kegiatan": "Menyusun laporan penggunaan dan kondisi laboratorium per semester",
+      "pelaksana": [
+        "Ka. Laboratorium"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jurnal laboratorium, rekap peminjaman",
+      "waktu": "Akhir semester",
+      "hasil": "Laporan laboratorium semester"
+    }
+  ]
+}

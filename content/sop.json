@@ -1,6 +1,343 @@
 {
   "judul": "Buku SOP Bidang Kurikulum",
-  "status": "belum-ada",
-  "versi": "",
-  "dokumen": []
+  "status": "usulan",
+  "versi": "Edisi 10 September 2026",
+  "dokumen": [
+    {
+      "kode": "sop-kur-01",
+      "judul": "Penyusunan dan Peninjauan Kurikulum Operasional Madrasah (KOM)",
+      "bab": "Perencanaan kurikulum dan pembelajaran",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-02",
+      "judul": "Penyusunan Perencanaan Proses Pembelajaran (Buku Kerja 1 & 2)",
+      "bab": "Perencanaan kurikulum dan pembelajaran",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-03",
+      "judul": "Penyusunan dan Perubahan Jadwal Pelajaran",
+      "bab": "Perencanaan kurikulum dan pembelajaran",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-04",
+      "judul": "Integrasi Kurikulum Formal, Diniyah, dan Tahfidz",
+      "bab": "Perencanaan kurikulum dan pembelajaran",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-05",
+      "judul": "Matrikulasi",
+      "bab": "Perencanaan kurikulum dan pembelajaran",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-06",
+      "judul": "Pelaksanaan Kegiatan Pembelajaran",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-07",
+      "judul": "Guru Piket Harian (Senin s.d. Jumat)",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-08",
+      "judul": "Ketidakhadiran Guru dan Penugasan Guru Pengganti",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-09",
+      "judul": "Dispensasi Guru dan Murid",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-10",
+      "judul": "Pemberian Tugas dan Pekerjaan Rumah (Maksimal 3 Tugas per Hari)",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-11",
+      "judul": "Wali Kelas Bidang Akademik",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-12",
+      "judul": "Penggunaan Laboratorium dan Pelaksanaan Praktikum",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-13",
+      "judul": "Pembelajaran di Luar Kelas (Studi Lapangan dan Kunjungan Akademik)",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-14",
+      "judul": "Pengelolaan E-Learning dan Platform Pembelajaran Digital",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-15",
+      "judul": "Pelaksanaan Pembelajaran di Luar Jam Kerja",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-16",
+      "judul": "Form Order Penggunaan Ruang untuk Kegiatan Pembelajaran di Luar Jam Kerja",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-17",
+      "judul": "Klinik Pembelajaran dan Belajar Pilihan Terbimbing (Senin, Pukul 20.00–21.30 WIB)",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-18",
+      "judul": "Belajar Malam Terbimbing (Muwajjahah)",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-19",
+      "judul": "Pendampingan Murid Bermasalah Akademik",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-20",
+      "judul": "Layanan Akademik bagi Murid Sakit Berkepanjangan",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-21",
+      "judul": "Pemanggilan Murid dan Pengendalian Akses Gedung Utama",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-22",
+      "judul": "Penerimaan Tamu dan Observasi Kelas oleh Pihak Luar",
+      "bab": "Pelaksanaan pembelajaran harian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-23",
+      "judul": "Penilaian Proses dan Hasil Pembelajaran",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-24",
+      "judul": "Pengelolaan Aplikasi Penilaian",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-25",
+      "judul": "Asesmen Sumatif Tengah Semester (ASTS) dan Laporan Perkembangan Triwulan Murid",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-26",
+      "judul": "Asesmen Sumatif Akhir Semester (ASAS) dan Asesmen Sumatif Akhir Tahun (ASAT)",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-27",
+      "judul": "Asesmen Susulan, Remedial, dan Pengayaan",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-28",
+      "judul": "Penanganan Kecurangan Akademik dan Penjaminan Integritas Asesmen",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-29",
+      "judul": "Rekognisi dan Konversi Nilai bagi Murid Berprestasi",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-30",
+      "judul": "Pengolahan dan Pembagian Laporan Hasil Belajar (Rapor)",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-31",
+      "judul": "Rapat Pleno Kenaikan Kelas dan Kelulusan",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-32",
+      "judul": "Ujian Madrasah dan Kelulusan Kelas XII",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-33",
+      "judul": "Asesmen Nasional Berbasis Komputer (ANBK) dan AKMI",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-34",
+      "judul": "Mutasi Murid Masuk dan Keluar",
+      "bab": "Asesmen dan pelaporan hasil belajar",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-35",
+      "judul": "Asesmen dan Pelaporan Program Tahfidz",
+      "bab": "Program khusus dan kekhasan boarding school",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-36",
+      "judul": "Penyelenggaraan Program Bahasa Arab dan Bahasa Inggris",
+      "bab": "Program khusus dan kekhasan boarding school",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-37",
+      "judul": "Pembinaan Olimpiade dan Kompetisi Akademik",
+      "bab": "Program khusus dan kekhasan boarding school",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-38",
+      "judul": "Kelas Khusus Persiapan Olimpiade dan Karantina Pembinaan",
+      "bab": "Program khusus dan kekhasan boarding school",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-39",
+      "judul": "Izin Latihan Lomba Berkala",
+      "bab": "Program khusus dan kekhasan boarding school",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-40",
+      "judul": "Bimbingan Studi Lanjut dan Penelusuran Alumni Kelas XII",
+      "bab": "Program khusus dan kekhasan boarding school",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-41",
+      "judul": "Penyelenggaraan Pembelajaran Bulan Ramadan dan Pesantren Ramadan",
+      "bab": "Situasi khusus dan kontinjensi",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-42",
+      "judul": "Kelangsungan Pembelajaran pada Masa Darurat dan Karantina Kesehatan",
+      "bab": "Situasi khusus dan kontinjensi",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-43",
+      "judul": "Pengawasan Kegiatan Pembelajaran",
+      "bab": "Pengawasan dan pengembangan keprofesian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-44",
+      "judul": "Induksi Guru Baru dan Microteaching",
+      "bab": "Pengawasan dan pengembangan keprofesian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-45",
+      "judul": "MGMP Internal dan Pengembangan Keprofesian Berkelanjutan (PKB)",
+      "bab": "Pengawasan dan pengembangan keprofesian",
+      "status": "usulan"
+    },
+    {
+      "kode": "sop-kur-46",
+      "judul": "Serah Terima Jabatan dan Transisi Penugasan Bidang Kurikulum",
+      "bab": "Pengawasan dan pengembangan keprofesian",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-01",
+      "judul": "Kriteria kenaikan kelas dan kelulusan",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-02",
+      "judul": "Kriteria dan kurasi lomba yang berhak memperoleh dispensasi",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-03",
+      "judul": "Ketentuan beban belajar harian murid",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-04",
+      "judul": "Ketentuan integritas akademik dan penggunaan kecerdasan buatan",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-05",
+      "judul": "Penetapan KKTP dan bobot komponen nilai",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-06",
+      "judul": "Ketentuan penggunaan gawai dan laptop untuk pembelajaran",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-07",
+      "judul": "Pedoman penulisan deskripsi capaian pada rapor",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-08",
+      "judul": "Ketentuan ekuivalensi beban mengajar dan tugas tambahan",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-09",
+      "judul": "Ketentuan rekognisi dan konversi nilai prestasi",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    },
+    {
+      "kode": "a-10",
+      "judul": "Ketentuan layanan klinik pembelajaran dan belajar pilihan Senin malam",
+      "bab": "Aturan dan ketentuan",
+      "status": "usulan"
+    }
+  ]
 }

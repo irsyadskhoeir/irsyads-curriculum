@@ -1,6 +1,8 @@
 //! Irsyads Curriculum. Modul ini dipasang di jalur `/kurikulum/`.
 pub mod data;
 mod halaman;
+mod muat;
+mod sunting;
 mod tema;
 
 use leptos::prelude::*;
@@ -14,6 +16,7 @@ pub enum Halaman {
     Kalender,
     Sop,
     Dokumen(String),
+    Sunting,
     TidakAda,
 }
 
@@ -31,9 +34,9 @@ impl Halaman {
             [""] => Self::Beranda,
             ["kalender"] => Self::Kalender,
             ["sop"] => Self::Sop,
-            ["sop", kode] if data::sop().dokumen.iter().any(|d| d.kode == kode) => {
-                Self::Dokumen(kode.into())
-            }
+            ["sunting"] => Self::Sunting,
+            // SOP baru dari editor belum tentu ada di daftar yang ikut dibangun.
+            ["sop", kode] if data::kode_sah(kode) => Self::Dokumen(kode.into()),
             _ => Self::TidakAda,
         }
     }
@@ -45,6 +48,7 @@ impl Halaman {
             Self::Kalender => format!("{DASAR}/kalender/"),
             Self::Sop => format!("{DASAR}/sop/"),
             Self::Dokumen(kode) => format!("{DASAR}/sop/{kode}/"),
+            Self::Sunting => format!("{DASAR}/sunting/"),
         }
     }
 
@@ -60,8 +64,12 @@ impl Halaman {
                     .into_iter()
                     .find(|d| d.kode == *kode)
                     .map(|d| d.judul);
-                format!("{}, Irsyads Curriculum", nama.unwrap_or_default())
+                format!(
+                    "{}, Irsyads Curriculum",
+                    nama.unwrap_or_else(|| "SOP".into())
+                )
             }
+            Self::Sunting => "Sunting isi, Irsyads Curriculum".into(),
             Self::TidakAda => "Halaman tidak ada, Irsyads Curriculum".into(),
         }
     }
@@ -69,7 +77,7 @@ impl Halaman {
     /// Semua halaman yang punya alamat sendiri.
     #[must_use]
     pub fn semua() -> Vec<Self> {
-        let mut daftar = vec![Self::Beranda, Self::Kalender, Self::Sop];
+        let mut daftar = vec![Self::Beranda, Self::Kalender, Self::Sop, Self::Sunting];
         daftar.extend(
             data::sop()
                 .dokumen
@@ -102,6 +110,7 @@ fn App() -> impl IntoView {
         <main id="isi" tabindex="-1">{halaman::tampil(&halaman)}</main>
         <footer><p><a href="https://irsyads.com/id">"irsyads.com"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
+            <a href=Halaman::Sunting.jalur()>"Sunting isi"</a>
             <a href="https://irsyads.com/id/privacy">"Privasi"</a></p></footer>
     }
 }
@@ -129,7 +138,7 @@ mod tests {
             "/",
             "/kurikulumx",
             "/kurikulum/lain",
-            "/kurikulum/sop/tidak-ada",
+            "/kurikulum/sop/Salah_Kode",
             "/kurikulum/kalender/x",
         ] {
             assert_eq!(Halaman::dari(jalur), Halaman::TidakAda, "{jalur}");

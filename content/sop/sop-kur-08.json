@@ -1,0 +1,178 @@
+{
+  "bagian": [
+    {
+      "judul": "Dasar Hukum dan Acuan",
+      "isi": [
+        "Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+        "Undang-Undang Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan Undang-Undang Nomor 28 Tahun 2004",
+        "Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan",
+        "Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana diubah dengan Peraturan Pemerintah Nomor 4 Tahun 2022",
+        "PMA Nomor 90 Tahun 2013 tentang Penyelenggaraan Pendidikan Madrasah sebagaimana diubah terakhir dengan PMA Nomor 66 Tahun 2016",
+        "Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 12 Tahun 2025 tentang Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 13 Tahun 2025 tentang Perubahan atas Permendikbudristek Nomor 12 Tahun 2024 tentang Kurikulum pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah (mencabut Permendikbudristek Nomor 16 Tahun 2022)",
+        "Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan",
+        "Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+        "KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK sebagaimana diubah dengan KMA Nomor 1503 Tahun 2025 (Pembelajaran Mendalam dan Kurikulum Berbasis Cinta)",
+        "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.",
+        "Keputusan Kepala BKPDM Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala BSKAP Nomor 046/H/KR/2025.",
+        "Peraturan Menteri PANRB Nomor 35 Tahun 2012 dan Keputusan Menteri Agama Nomor 168 Tahun 2010 sebagai acuan teknis penyajian SOP.",
+        "Keputusan Ketua Yayasan Endan Andansih Ateh tentang Penyelenggaraan Pendidikan MA Insan Cendekia Nusantara (rujukan internal, nomor dan tahun diisi dari naskah asli)."
+      ]
+    },
+    {
+      "judul": "Kualifikasi Pelaksana",
+      "isi": [
+        "Kualifikasi pendidikan minimal S1 sesuai bidang tugas",
+        "Memiliki kemampuan merencanakan dan melaksanakan pembelajaran yang bermakna",
+        "Memiliki kemampuan melakukan asesmen dan refleksi pembelajaran",
+        "Memahami kode etik guru, tata laksana, visi dan misi, nilai Panca Cinta, serta Profil Lulusan MA Insan Cendekia Nusantara",
+        "Memahami dan dapat memanfaatkan aplikasi penunjang pembelajaran (E-Learning dan aplikasi asesmen madrasah)",
+        "Memahami karakteristik penyelenggaraan pendidikan berasrama (boarding school)",
+        "Memiliki kemampuan berkomunikasi secara santun dengan murid, wali murid, dan sesama pendidik"
+      ]
+    },
+    {
+      "judul": "Keterkaitan",
+      "isi": [
+        "No. SOP-KUR-07 — SOP Guru Piket Harian (Senin s.d. Jumat)",
+        "No. SOP-KUR-09 — SOP Dispensasi Guru dan Murid",
+        "No. SOP-KUR-06 — SOP Pelaksanaan Kegiatan Pembelajaran",
+        "No. SOP-KUR-03 — SOP Penyusunan dan Perubahan Jadwal Pelajaran"
+      ]
+    },
+    {
+      "judul": "Peralatan/Perlengkapan",
+      "isi": [
+        "Formulir Izin/Pemberitahuan Ketidakhadiran Guru",
+        "Lembar Penugasan Guru Pengganti",
+        "Bahan ajar dan tugas terstruktur",
+        "Platform E-Learning",
+        "Buku Jurnal Piket",
+        "Daftar hadir guru"
+      ]
+    },
+    {
+      "judul": "Peringatan",
+      "isi": [
+        "Ketidakhadiran guru tanpa pemberitahuan berakibat jam pembelajaran hilang dan tidak tergantikan",
+        "Penugasan pengganti tanpa bahan ajar berakibat kelas hanya diisi kegiatan yang tidak bermakna",
+        "Ketidakhadiran yang tidak direkap berakibat sulitnya pemetaan kinerja dan pemenuhan beban mengajar",
+        "Jam pembelajaran yang tidak diganti berakibat ketidaktercapaian Alur Tujuan Pembelajaran"
+      ]
+    },
+    {
+      "judul": "Pencatatan/Pendataan",
+      "isi": [
+        "Arsip Formulir Izin/Pemberitahuan Ketidakhadiran Guru",
+        "Rekap ketidakhadiran guru per bulan",
+        "Lembar Penugasan Guru Pengganti yang ditandatangani",
+        "Rekap jam pembelajaran yang wajib diganti dan realisasinya"
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "kegiatan": "Menyampaikan pemberitahuan ketidakhadiran kepada Waka Kurikulum dan guru piket disertai alasan, paling lambat H-1 untuk keperluan terencana atau sebelum jam ke-1 untuk keadaan mendesak",
+      "pelaksana": [
+        "Guru Ybs."
+      ],
+      "keputusan": false,
+      "kelengkapan": "Formulir Izin/Pemberitahuan Ketidakhadiran Guru",
+      "waktu": "H-1 atau sebelum jam ke-1",
+      "hasil": "Pemberitahuan ketidakhadiran diterima"
+    },
+    {
+      "kegiatan": "Menyertakan bahan ajar, tugas terstruktur, atau tautan materi E-Learning yang akan dikerjakan murid selama ketidakhadiran",
+      "pelaksana": [
+        "Guru Ybs."
+      ],
+      "keputusan": false,
+      "kelengkapan": "Modul Ajar, lembar kerja, tautan E-Learning",
+      "waktu": "Bersamaan dengan pemberitahuan",
+      "hasil": "Tersedianya bahan pembelajaran untuk kelas yang ditinggalkan"
+    },
+    {
+      "kegiatan": "Memverifikasi alasan ketidakhadiran dan kelengkapan bahan ajar",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": true,
+      "kelengkapan": "Formulir izin, bahan ajar",
+      "waktu": "1 jam",
+      "hasil": "Ketidakhadiran terverifikasi"
+    },
+    {
+      "kegiatan": "Menunjuk guru pengganti dengan urutan prioritas: (a) guru serumpun mata pelajaran; (b) guru yang tidak mengajar pada jam tersebut; (c) guru piket",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Jadwal pelajaran, data beban mengajar",
+      "waktu": "Maksimal 1 jam",
+      "hasil": "Guru pengganti ditetapkan"
+    },
+    {
+      "kegiatan": "Menerima Lembar Penugasan Guru Pengganti beserta bahan ajar dan melaksanakan pembelajaran sesuai bahan yang ditinggalkan",
+      "pelaksana": [
+        "Guru Pengganti"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Lembar Penugasan, bahan ajar, daftar hadir murid",
+      "waktu": "Sesuai jam pelajaran",
+      "hasil": "Pembelajaran tetap terlaksana"
+    },
+    {
+      "kegiatan": "Mencatat pelaksanaan pembelajaran pengganti pada Buku Jurnal Piket dan agenda kelas",
+      "pelaksana": [
+        "Guru Piket",
+        "Guru Pengganti"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Buku Jurnal Piket, agenda kelas",
+      "waktu": "Setelah jam pelajaran",
+      "hasil": "Pembelajaran pengganti terdokumentasi"
+    },
+    {
+      "kegiatan": "Menyerahkan hasil pekerjaan murid kepada guru mata pelajaran yang bersangkutan",
+      "pelaksana": [
+        "Guru Pengganti"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Lembar kerja murid",
+      "waktu": "Maksimal 1 hari setelah guru kembali bertugas",
+      "hasil": "Hasil kerja murid diterima guru mata pelajaran"
+    },
+    {
+      "kegiatan": "Mengganti jam pembelajaran yang tertinggal apabila materi belum tersampaikan, melalui pembelajaran di luar jam kerja atau kesepakatan jadwal susulan",
+      "pelaksana": [
+        "Guru Ybs."
+      ],
+      "keputusan": false,
+      "kelengkapan": "Kesepakatan jadwal, agenda harian guru",
+      "waktu": "Maksimal 1 minggu",
+      "hasil": "Materi tersampaikan seluruhnya"
+    },
+    {
+      "kegiatan": "Merekap ketidakhadiran guru dan realisasi penggantian jam secara bulanan",
+      "pelaksana": [
+        "Waka Kurikulum"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Formulir izin, jurnal piket",
+      "waktu": "Bulanan",
+      "hasil": "Rekap ketidakhadiran dan penggantian jam"
+    },
+    {
+      "kegiatan": "Menindaklanjuti rekap dalam bentuk pembinaan atau apresiasi kinerja",
+      "pelaksana": [
+        "Kepala Madrasah"
+      ],
+      "keputusan": false,
+      "kelengkapan": "Rekap bulanan",
+      "waktu": "Akhir semester",
+      "hasil": "Catatan pembinaan dan bahan penilaian kinerja guru"
+    }
+  ]
+}

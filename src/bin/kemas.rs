@@ -5,12 +5,14 @@ use std::{env, error::Error, fs, path::Path};
 
 use irsyads_curriculum::{Halaman, DASAR};
 
+const NOINDEX: &str = "<meta name=\"robots\" content=\"noindex\">";
+
 const KEPALA: &str = "/kurikulum/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; connect-src 'self' https://raw.githubusercontent.com
 ";
 
 fn aman(teks: &str) -> String {
@@ -65,6 +67,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             aman(&h.judul()),
             h.jalur()
         );
+        let kepala = if *h == Halaman::Sunting {
+            kepala + NOINDEX
+        } else {
+            kepala
+        };
         fs::write(tempat.join("index.html"), kerangka.replace(&judul, &kepala))?;
     }
     let hilang = format!(

@@ -5,8 +5,10 @@ Situs lama di `https://curriculum.irsyads.com` masih HTML dan JavaScript. Halama
 ## Tahap 1: halaman umum
 
 - [x] Kerangka situs, alamat, tema, dan pengemas
-- [ ] Kalender akademik baru (`kalender.html`), menunggu dokumen dari pemilik
-- [ ] Buku SOP baru, menunggu dokumen dari pemilik
+- [x] Kalender akademik 2026/2027 versi 4.2, usulan
+- [x] Buku SOP: 46 SOP dan 10 ketentuan, usulan
+- [x] Halaman sunting
+- [ ] Kalender lama (`kalender.html`) diarahkan ke kalender baru, menunggu keputusan pemilik
 - [ ] Beranda (`index.html`)
 - [ ] Jadwal mengajar (`jadwal.html`), tanpa nama guru
 - [ ] Dokumen kurikulum (`kom.html`, `buku-kurikulum.html`)

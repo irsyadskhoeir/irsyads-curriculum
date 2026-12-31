@@ -1,0 +1,102 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan batas antara bantuan yang wajar dan kecurangan dalam pengerjaan tugas dan asesmen, termasuk batas penggunaan perangkat kecerdasan buatan."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-28 Penanganan Kecurangan Akademik dan Penjaminan Integritas Asesmen",
+        "SOP-KUR-23 Penilaian Proses dan Hasil Pembelajaran",
+        "SOP-KUR-10 Pemberian Tugas dan Pekerjaan Rumah",
+        "SOP-KUR-14 Pengelolaan E-Learning"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Bentuk Kecurangan Akademik",
+      "isi": [
+        "Menyontek atau memberi contekan pada saat asesmen berlangsung.",
+        "Membawa atau menggunakan catatan, gawai, atau alat bantu yang tidak diizinkan pada saat asesmen.",
+        "Mengerjakan tugas atau asesmen untuk murid lain, atau meminta orang lain mengerjakannya.",
+        "Menyalin karya orang lain tanpa menyebutkan sumbernya (plagiarisme).",
+        "Menggunakan perangkat kecerdasan buatan di luar batas yang diatur pada Pasal 2 tanpa pengakuan.",
+        "Memalsukan data, hasil praktikum, sertifikat prestasi, atau tanda tangan.",
+        "Membocorkan atau memperoleh soal asesmen sebelum waktunya."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Tiga Zona Penggunaan Kecerdasan Buatan",
+      "isi": [],
+      "tabel": [
+        [
+          "Zona",
+          "Keadaan",
+          "Ketentuan"
+        ],
+        [
+          "MERAH — Dilarang",
+          "Asesmen sumatif, Ujian Madrasah, ANBK, tes lisan, serta tugas yang tujuannya menilai kemampuan dasar menulis, berhitung, menghafal, atau menganalisis secara mandiri.",
+          "Penggunaan dalam bentuk apa pun dinyatakan sebagai kecurangan tingkat sedang."
+        ],
+        [
+          "KUNING — Boleh dengan pengakuan",
+          "Tugas proyek, karya tulis, penyusunan presentasi, dan pencarian gagasan awal.",
+          "Diizinkan untuk mencari ide, menjelaskan konsep yang belum dipahami, dan memeriksa tata bahasa. Murid wajib melampirkan Lembar Pernyataan Penggunaan yang mencantumkan perangkat yang dipakai, untuk keperluan apa, dan bagian mana dari karyanya yang terbantu. Isi gagasan pokok tetap harus berasal dari murid."
+        ],
+        [
+          "HIJAU — Bebas",
+          "Latihan mandiri, pengulangan materi, dan belajar di luar kegiatan yang dinilai.",
+          "Tidak memerlukan pengakuan. Murid dianjurkan menggunakannya sebagai alat belajar."
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Kewajiban Guru",
+      "isi": [
+        "Menyatakan zona yang berlaku pada setiap penugasan, secara tertulis pada lembar tugas.",
+        "Merancang penugasan yang tidak dapat diselesaikan seluruhnya oleh perangkat kecerdasan buatan, misalnya dengan menuntut data primer, pengalaman di lingkungan madrasah, wawancara, atau pemaparan lisan.",
+        "Menyertakan komponen pemaparan lisan atau pertanyaan pendalaman pada tugas besar, sebagai cara memastikan pemahaman murid.",
+        "Tidak menuduh murid melakukan kecurangan tanpa bukti dan tanpa kesempatan klarifikasi."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Tingkat Pelanggaran dan Konsekuensi Akademik",
+      "isi": [],
+      "tabel": [
+        [
+          "Tingkat",
+          "Contoh Perbuatan",
+          "Konsekuensi Akademik"
+        ],
+        [
+          "Ringan",
+          "Bekerja sama pada tugas yang seharusnya individu; menggunakan kecerdasan buatan pada zona kuning tanpa mencantumkan pernyataan.",
+          "Tugas diulang. Nilai maksimal sebatas KKTP. Pembinaan oleh guru mata pelajaran."
+        ],
+        [
+          "Sedang",
+          "Menyontek pada asesmen sumatif; plagiarisme; menggunakan kecerdasan buatan pada zona merah.",
+          "Nilai pada asesmen tersebut dibatalkan. Murid menempuh asesmen ulang dengan nilai maksimal sebatas KKTP. Pemberitahuan tertulis kepada wali murid."
+        ],
+        [
+          "Berat",
+          "Membocorkan soal; memalsukan nilai atau sertifikat; mengerjakan asesmen untuk murid lain; mengulangi pelanggaran sedang.",
+          "Nilai seluruh mata pelajaran pada sesi tersebut dibatalkan. Sidang pembinaan bersama Kepala Madrasah, BK, dan wali murid. Surat Perjanjian. Prestasi terkait tidak dapat direkognisi."
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Asas Penanganan",
+      "isi": [
+        "Setiap dugaan harus disertai bukti dan berita acara.",
+        "Klarifikasi dilakukan secara tertutup; murid tidak dipermalukan di hadapan umum.",
+        "Konsekuensi akademik selalu disertai pembinaan; menghukum tanpa membina tidak mengubah perilaku.",
+        "Guru menerapkan tingkat pelanggaran yang sama untuk perbuatan yang sama, tanpa membedakan murid."
+      ]
+    }
+  ],
+  "langkah": []
+}

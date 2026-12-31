@@ -1,0 +1,189 @@
+{
+  "bagian": [
+    {
+      "judul": "Ruang lingkup",
+      "isi": [
+        "Menetapkan lomba mana yang layak memperoleh dispensasi meninggalkan kegiatan pembelajaran, cara mengurasinya, dan berapa lama dispensasi dapat diberikan."
+      ]
+    },
+    {
+      "judul": "SOP yang merujuk",
+      "isi": [
+        "SOP-KUR-09 Dispensasi Guru dan Murid",
+        "SOP-KUR-37 Pembinaan Olimpiade dan Kompetisi Akademik",
+        "SOP-KUR-38 Kelas Khusus Persiapan Olimpiade dan Karantina Pembinaan",
+        "SOP-KUR-29 Rekognisi dan Konversi Nilai bagi Murid Berprestasi",
+        "SOP-KUR-39 Izin Latihan Lomba Berkala"
+      ]
+    },
+    {
+      "judul": "Pasal 1 — Prinsip Dasar",
+      "isi": [
+        "Kelayakan dispensasi ditentukan oleh kredibilitas penyelenggara dan relevansi akademik lomba, bukan semata oleh tingkat atau jenjangnya. Lomba tingkat kecamatan yang diselenggarakan instansi resmi dan relevan dengan capaian pembelajaran dapat lebih layak daripada lomba mengatasnamakan tingkat nasional yang penyelenggaranya tidak jelas."
+      ]
+    },
+    {
+      "judul": "Pasal 2 — Kriteria Kurasi Penyelenggara",
+      "isi": [
+        "Suatu lomba dinyatakan terkurasi apabila memenuhi seluruh butir berikut. Kegagalan pada satu butir saja menyebabkan lomba tidak berhak atas dispensasi."
+      ],
+      "tabel": [
+        [
+          "No.",
+          "Kriteria",
+          "Bukti yang Diperiksa"
+        ],
+        [
+          "1",
+          "Penyelenggara adalah instansi pemerintah, perguruan tinggi terakreditasi, organisasi profesi yang diakui, atau badan hukum yang jelas identitasnya",
+          "Akta, surat keputusan, atau laman resmi penyelenggara"
+        ],
+        [
+          "2",
+          "Memiliki pedoman atau petunjuk teknis tertulis yang dipublikasikan sebelum pendaftaran dibuka",
+          "Dokumen juknis"
+        ],
+        [
+          "3",
+          "Sistem penjurian transparan: kriteria penilaian diumumkan dan juri memiliki kompetensi pada bidangnya",
+          "Juknis dan daftar juri"
+        ],
+        [
+          "4",
+          "Biaya pendaftaran wajar dan tidak terdapat kaitan antara besarnya pembayaran dengan perolehan kejuaraan",
+          "Rincian biaya, ketentuan pendaftaran"
+        ],
+        [
+          "5",
+          "Memiliki rekam jejak sekurang-kurangnya dua kali penyelenggaraan, atau merupakan agenda resmi pemerintah",
+          "Dokumentasi penyelenggaraan sebelumnya"
+        ],
+        [
+          "6",
+          "Materi lomba relevan dengan Capaian Pembelajaran atau Profil Lulusan madrasah",
+          "Silabus atau kisi-kisi lomba"
+        ],
+        [
+          "7",
+          "Tidak bertentangan dengan nilai keislaman dan tata nilai madrasah",
+          "Bentuk kegiatan dan ketentuan peserta"
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 3 — Lomba yang Tidak Terkurasi",
+      "isi": [
+        "Bentuk kegiatan berikut dinyatakan tidak berhak atas dispensasi, berapa pun tingkat yang diklaimnya.",
+        "Lomba yang mensyaratkan pembelian produk, paket bimbingan, atau sertifikat berbayar sebagai syarat keikutsertaan atau kemenangan.",
+        "Lomba yang penentuan pemenangnya didasarkan pada pemungutan suara di media sosial.",
+        "Lomba yang seluruh atau hampir seluruh pesertanya memperoleh predikat juara.",
+        "Lomba yang tidak memiliki juri berkompeten atau tidak mengumumkan kriteria penilaian.",
+        "Lomba yang penyelenggaranya tidak dapat diverifikasi identitas dan rekam jejaknya."
+      ]
+    },
+    {
+      "judul": "Pasal 4 — Daftar Lomba Terkurasi",
+      "isi": [
+        "Tim Kurasi menyusun Daftar Lomba Terkurasi pada setiap awal tahun pelajaran dan meninjaunya setiap semester.",
+        "Lomba yang belum tercantum dalam daftar dapat diajukan sewaktu-waktu; kurasi diselesaikan paling lama 5 hari kerja sejak pengajuan diterima.",
+        "Daftar Lomba Terkurasi diumumkan kepada seluruh guru pembina dan murid.",
+        "Tim Kurasi terdiri atas Wakil Kepala Madrasah Bidang Kurikulum, Koordinator Olimpiade, dan guru rumpun mata pelajaran terkait."
+      ]
+    },
+    {
+      "judul": "Pasal 5 — Dua Rezim Dispensasi",
+      "isi": [],
+      "tabel": [
+        [
+          "Hal",
+          "Rezim A — Lomba Umum",
+          "Rezim B — Olimpiade dan Kompetisi Berjenjang Resmi"
+        ],
+        [
+          "Cakupan",
+          "Lomba bahasa, seni islami, olahraga, karya tulis, keagamaan, dan sejenisnya yang telah terkurasi.",
+          "Olimpiade Sains Nasional, Kompetisi Sains Madrasah, Olimpiade Madrasah Indonesia, dan kompetisi berjenjang resmi lain yang diselenggarakan pemerintah."
+        ],
+        [
+          "Batas maksimal",
+          "10% hari efektif per murid per semester (sekitar 12 hari).",
+          "Tingkat provinsi: maksimal 14 hari kalender. Tingkat nasional dan internasional: maksimal 30 hari kalender per murid per tahun pelajaran."
+        ],
+        [
+          "Bentuk pelaksanaan",
+          "Dispensasi harian mengikuti SOP SOP-KUR-09.",
+          "Dilaksanakan melalui Kelas Khusus dan karantina pembinaan sesuai SOP SOP-KUR-38."
+        ],
+        [
+          "Waktu pengajuan",
+          "Paling lambat H-3.",
+          "Paling lambat H-14."
+        ],
+        [
+          "Persetujuan",
+          "Wakil Kepala Madrasah Bidang Kurikulum.",
+          "Kepala Madrasah, disertai persetujuan tertulis wali murid."
+        ],
+        [
+          "Syarat tambahan",
+          "Menyelesaikan ketertinggalan materi paling lama 1 pekan setelah kembali.",
+          "Paket penugasan terstruktur mata pelajaran lain, pemantauan kesehatan dua kali sepekan, dan jaminan asesmen susulan."
+        ],
+        [
+          "Dasar pertimbangan",
+          "Prestasi murid dan pengembangan minat bakat.",
+          "Membawa nama madrasah pada kompetisi resmi berjenjang, sehingga memerlukan perlakuan khusus yang terkendali."
+        ]
+      ]
+    },
+    {
+      "judul": "Pasal 6 — Batas yang Tidak Boleh Dilampaui",
+      "isi": [
+        "Tidak ada dispensasi pada pekan pelaksanaan Asesmen Sumatif Akhir Semester, Asesmen Sumatif Akhir Tahun, Ujian Madrasah, dan ANBK/AKMI.",
+        "Pengecualian atas butir 1 hanya berlaku bagi kompetisi tingkat nasional atau internasional yang jadwalnya ditetapkan pemerintah dan tidak dapat diubah, dengan jaminan pelaksanaan asesmen susulan.",
+        "Dalam satu kelas, paling banyak 20% murid boleh memperoleh dispensasi pada hari yang sama, agar pembelajaran kelas tetap dapat berjalan.",
+        "Murid yang capaian akademiknya menurun lebih dari 10 poin selama masa pembinaan tidak dapat memperoleh dispensasi berikutnya sebelum capaiannya pulih.",
+        "Seluruh murid yang memperoleh dispensasi tetap tercatat hadir dengan keterangan Dispensasi (D), bukan tanpa keterangan."
+      ]
+    },
+    {
+      "judul": "Pasal 7 — Klasifikasi Lomba dan Pola Latihan",
+      "isi": [
+        "Dispensasi mengikuti lomba dibedakan dari izin mengikuti latihan. Latihan berlangsung berulang dan berjangka panjang, sehingga tidak dapat diurus melalui izin harian. Klasifikasi berikut menentukan di mana latihan boleh berlangsung."
+      ],
+      "tabel": [
+        [
+          "Kategori",
+          "Cakupan",
+          "Pola Latihan",
+          "Bentuk Izin"
+        ],
+        [
+          "Kategori 1 — Lomba Umum",
+          "Seluruh lomba terkurasi yang tidak termasuk kategori 2 dan 3, misalnya lomba tingkat kabupaten, lomba keagamaan dan seni tingkat lokal, serta lomba yang tidak berjenjang.",
+          "Seluruh latihan berlangsung di luar jam pembelajaran, yaitu sore hari, malam hari, atau akhir pekan. Tidak diperkenankan mengambil jam pembelajaran.",
+          "Tidak diterbitkan izin meninggalkan jam pembelajaran. Dispensasi hanya diberikan pada hari pelaksanaan lomba."
+        ],
+        [
+          "Kategori 2 — Lomba Bergengsi",
+          "Lomba terkurasi tingkat provinsi ke atas, lomba yang diselenggarakan perguruan tinggi ternama atau instansi pemerintah, dan lomba berjenjang yang membawa nama madrasah.",
+          "Latihan pada jam pembelajaran paling banyak 2 jam pelajaran per pekan, hari dan jamnya dirotasi agar tidak selalu mengambil mata pelajaran yang sama, dan tidak berlaku pada pekan asesmen sumatif. Sisanya di luar jam pembelajaran.",
+          "Surat Izin Latihan Berkala bernomor, berlaku paling lama 8 pekan, diterbitkan menurut SOP SOP-KUR-39. Murid tidak perlu mengurus izin harian."
+        ],
+        [
+          "Kategori 3 — Olimpiade dan Kompetisi Berjenjang Resmi",
+          "Olimpiade Sains Nasional, Kompetisi Sains Madrasah, Olimpiade Madrasah Indonesia, dan kompetisi berjenjang resmi lain yang diselenggarakan pemerintah.",
+          "Pembinaan intensif terpusat pada satu mata pelajaran melalui Kelas Khusus dan karantina, dengan hak akademik mata pelajaran lain tetap dipenuhi melalui penugasan terstruktur.",
+          "SK Kelas Khusus Olimpiade menurut SOP SOP-KUR-38, disertai persetujuan Kepala Madrasah dan wali murid."
+        ]
+      ]
+    },
+    {
+      "judul": "",
+      "isi": [
+        "Penetapan kategori dilakukan oleh Tim Kurasi bersamaan dengan penyusunan Daftar Lomba Terkurasi. Satu lomba dapat naik kategori pada tahun berikutnya apabila jenjang dan penyelenggaranya berubah, dan penetapannya berlaku untuk satu tahun pelajaran."
+      ]
+    }
+  ],
+  "langkah": []
+}
