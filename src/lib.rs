@@ -5,6 +5,7 @@ pub mod data;
 mod halaman;
 mod muat;
 mod presentasi;
+mod profil;
 mod sunting;
 mod tema;
 mod tim;
@@ -23,6 +24,7 @@ pub enum Halaman {
     Pustaka,
     Tim,
     Paparan,
+    Wakakur,
     Sop,
     Dokumen(String),
     TidakAda,
@@ -45,6 +47,7 @@ impl Halaman {
             ["pustaka"] => Self::Pustaka,
             ["tim"] => Self::Tim,
             ["paparan"] => Self::Paparan,
+            ["wakakur"] => Self::Wakakur,
             ["sop"] => Self::Sop,
             ["sop", kode] if data::kode_sah(kode) => Self::Dokumen(kode.into()),
             _ => Self::TidakAda,
@@ -60,6 +63,7 @@ impl Halaman {
             Self::Pustaka => format!("{DASAR}/pustaka/"),
             Self::Tim => format!("{DASAR}/tim/"),
             Self::Paparan => format!("{DASAR}/paparan/"),
+            Self::Wakakur => format!("{DASAR}/wakakur/"),
             Self::Sop => format!("{DASAR}/sop/"),
             Self::Dokumen(kode) => format!("{DASAR}/sop/{kode}/"),
         }
@@ -74,6 +78,7 @@ impl Halaman {
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
             Self::Paparan => "Raker · Irsyads Curriculum".into(),
+            Self::Wakakur => "Profil Wakakur · Irsyads Curriculum".into(),
             Self::Sop => "Buku SOP, Irsyads Curriculum".into(),
             Self::Dokumen(kode) => {
                 let nama = data::sop()
@@ -102,6 +107,7 @@ impl Halaman {
             Self::Pustaka,
             Self::Tim,
             Self::Paparan,
+            Self::Wakakur,
         ];
         daftar.extend(
             data::sop()
@@ -131,6 +137,7 @@ fn App() -> impl IntoView {
         (Halaman::Sop, "Cari SOP"),
         (Halaman::Pustaka, "Pustaka"),
         (Halaman::Paparan, "Raker"),
+        (Halaman::Wakakur, "Wakakur"),
     ]
     .map(|(h, nama)| {
         view! {
@@ -142,6 +149,8 @@ fn App() -> impl IntoView {
     .collect_view();
     let sesi = api::sesi();
     provide_context(sesi);
+    let profil = profil::data();
+    provide_context(profil);
     let isi = halaman::tampil(&halaman);
     view! {
         <a class="lewati" href="#isi">
@@ -150,7 +159,8 @@ fn App() -> impl IntoView {
         <header class="kepala" hidden=layar>
             <div class="wrap">
                 <a class="merek" href=Halaman::Beranda.jalur()>
-                    {visual::ikon("brand")}
+                    <img class="lambang" src="/kurikulum/seni/icn.png" width="56" height="56" alt="MA ICN"/>
+                    <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
                     <span>"irsyads"<b>"Curriculum"</b></span>
                 </a>
                 <nav class:buka=move || buka.get() aria-label="Navigasi utama">
@@ -177,9 +187,12 @@ fn App() -> impl IntoView {
             {isi}
         </main>
         <footer class="wrap" hidden=layar>
-            <strong>"MA Insan Cendekia Nusantara"</strong>
-            <span>"Purwakarta"</span>
-            <a href="https://irsyads.com/id">"irsyads.com"</a>
+            <div class="kredit">
+                <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
+                <div><strong>"Dikembangkan oleh "<a href="https://irsyads.com/id">"Irsyads"</a></strong>
+                <a href=Halaman::Wakakur.jalur()>{move || profil.nama()}</a></div>
+            </div>
+            <a href="https://curriculum.irsyads.com/">"Curriculum"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
             <a href=Halaman::Sunting.jalur()>"Sunting isi"</a>
             <a href="https://irsyads.com/id/privacy">"Privasi"</a>

@@ -4,27 +4,6 @@ use rand::{RngCore, rngs::OsRng};
 use sha2::{Digest, Sha256};
 use std::io::Write;
 
-#[derive(Serialize, Clone)]
-pub struct User {
-    pub id: i64,
-    pub username: String,
-    pub name: String,
-    pub role: String,
-    pub active: bool,
-    pub must_change: bool,
-    pub revision: i64,
-}
-impl User {
-    pub fn admin(&self) -> bool {
-        self.role == "admin"
-    }
-    pub fn manager(&self) -> bool {
-        self.admin() || self.role == "wakakur"
-    }
-    pub fn head(&self) -> bool {
-        self.role == "kepala"
-    }
-}
 #[derive(Clone)]
 pub struct Session {
     pub user: User,
@@ -93,7 +72,7 @@ pub fn from_cookie(headers: &HeaderMap) -> Option<String> {
 }
 fn cookie(raw: &str, secure: bool, seconds: i32) -> HeaderValue {
     HeaderValue::from_str(&format!(
-        "ruang_icn={raw}; Path=/kurikulum/; HttpOnly; SameSite=Lax; Max-Age={seconds}{}",
+        "ruang_icn={raw}; Path=/kurikulum; HttpOnly; SameSite=Lax; Max-Age={seconds}{}",
         if secure { "; Secure" } else { "" }
     ))
     .expect("valid cookie")

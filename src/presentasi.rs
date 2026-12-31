@@ -8,6 +8,7 @@ use std::time::Duration;
 
 fn link(to: &str) -> String {
     match to.split_once('/') {
+        Some(("sop", "47")) => "/kurikulum/sop/r36a-47/".into(),
         Some(("sop", angka)) if angka.parse::<u8>().is_ok() => format!(
             "/kurikulum/sop/sop-kur-{:02}/",
             angka.parse::<u8>().unwrap_or_default()
@@ -42,7 +43,7 @@ fn pantau(board: api::Sinyal) {
     reason = "Kontrol layar penuh dan navigasi berbagi keadaan komponen Leptos ini"
 )]
 pub fn ruang() -> AnyView {
-    let sumber = api::ambil("media/paparan.json");
+    let sumber = api::ambil("api/media/paparan.json");
     let board = api::ambil("api/board");
     pantau(board);
     let pos = RwSignal::new(
@@ -168,7 +169,7 @@ pub fn ruang() -> AnyView {
             <a target="_blank" rel="noopener" href="/kurikulum/pustaka/">
                 "Pustaka ↗"
             </a>
-            <a target="_blank" rel="noopener" href="/kurikulum/media/paparan.pdf">
+            <a target="_blank" rel="noopener" href="/kurikulum/api/media/paparan.pdf">
                 "PDF presentasi ↗"
             </a>
             {move || {

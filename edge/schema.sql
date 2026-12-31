@@ -1,0 +1,30 @@
+-- SQLite milik Durable Object RuangTim pada Worker baru saja.
+CREATE TABLE IF NOT EXISTS people (
+  id INTEGER PRIMARY KEY,
+  username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  data TEXT NOT NULL CHECK(json_valid(data) AND json_extract(data,'$.id')=id),
+  passhash TEXT NOT NULL,
+  temporary_until INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  person INTEGER NOT NULL REFERENCES people(id),
+  csrf TEXT NOT NULL,
+  expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS account_sessions ON sessions(person);
+CREATE TABLE IF NOT EXISTS failures (bucket TEXT NOT NULL, stamp INTEGER NOT NULL DEFAULT(unixepoch()));
+CREATE INDEX IF NOT EXISTS login_rate ON failures(stamp);
+CREATE TABLE IF NOT EXISTS items (
+  id INTEGER PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('program','evaluasi','kebutuhan','raker')),
+  code TEXT NOT NULL UNIQUE,
+  data TEXT NOT NULL CHECK(json_valid(data) AND json_extract(data,'$.id')=id)
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY,
+  entry INTEGER REFERENCES items(id),
+  data TEXT NOT NULL CHECK(json_valid(data))
+);
+CREATE INDEX IF NOT EXISTS timeline ON events(entry,id);
+CREATE TABLE IF NOT EXISTS initialized (id INTEGER PRIMARY KEY CHECK(id=1));

@@ -21,7 +21,9 @@ Semua akun aktif setelah penggantian sandi awal dapat membaca dokumen, riwayat d
 5. Pemantauan memeriksa perubahan setiap 10 detik saat halaman aktif. Gunakan pintasan tugas, pengajuan, tindak lanjut dan tenggat untuk memfilter. Jika versi berubah saat penyuntingan, salin isian dan muat ulang versi terbaru sebelum menggabungkan perubahan.
 6. Pada paparan, gunakan tombol panah atau Page Up dan Page Down, F untuk layar penuh, N untuk catatan dan Esc untuk menutup catatan. Preferensi animasi dan pilihan ASAS disimpan per akun di peramban. Bagian penutup menampilkan status agenda dari database. Angka paparan lainnya mengikuti naskah sumber.
 
-## Struktur pemasangan
+## Struktur pemasangan lokal dengan Axum
+
+Untuk Worker produksi ikuti [panduan Cloudflare](CLOUDFLARE.md). Kedua server menyimpan data secara terpisah.
 
 - `rilis/kurikulum` berisi keluaran publik dari Trunk dan kemas. `RUANG_STATIC` dapat menunjuk ke jalur lain.
 - `private` berisi bahan internal. `RUANG_PRIVATE` mengatur lokasinya. Bila paket disediakan, letakkan sebelum menjalankan init. Berkas `private/seed.json` memuat kelompok program, agenda dan need. Data awal diimpor satu kali dalam transaksi. Perubahan setelahnya dilakukan lewat portal.
@@ -29,26 +31,19 @@ Semua akun aktif setelah penggantian sandi awal dapat membaca dokumen, riwayat d
 - `data` berisi kurikulum.sqlite3 dan berkas pendamping SQLite. Atur `RUANG_DATA` ke direktori khusus pada disk lokal persisten. Aplikasi mengatur izin folder ini ke 0700 di Unix. Jangan gunakan direktori bersama atau menaruhnya di bawah direktori publik.
 - Jangan pasang root repositori atau arsip sebagai situs statis. Materi privat dan database harus terpisah dari keluaran web. Jangan berikan akses langsung ke direktori unduhan melalui proxy. Satu proses Rust dapat melayani seluruh tim pada satu server.
 
-## Menghubungkan ke situs utama
+## Menjalankan server lokal
 
-Siapkan HTTPS dan periksa rute yang ada sebelum memasang. Jalankan biner dengan perintah `serve` dari direktori instalasi memakai akun sistem khusus. Mode normal mendengarkan 127.0.0.1 pada port 3100 dan menggunakan cookie Secure. Gunakan variabel `PORT` jika perlu. Gunakan `--local-http` hanya untuk uji lokal. Mode `--cloud` dikhususkan untuk pratinjau di balik gerbang HTTPS.
+Jalankan dari akar proyek sesudah pengemasan. Perintah `init` hanya untuk basis data baru.
 
-Contoh untuk blok server HTTPS Nginx yang sudah ada
-
-```nginx
-location = /kurikulum { return 308 /kurikulum/; }
-location ^~ /kurikulum/ {
-    proxy_pass http://127.0.0.1:3100;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_cache off;
-    client_max_body_size 64k;
-}
+```sh
+cargo build --locked --release -p ruang-kurikulum
+./target/release/ruang-kurikulum init data/akses-awal.txt
+./target/release/ruang-kurikulum serve --local-http
 ```
 
-Pertahankan awalan URL saat meneruskan permintaan. Layanan ini memiliki akun sendiri. Penggabungan identitas dengan aplikasi lain perlu memverifikasi sesi dan memetakan peran di sisi server. Pastikan halaman utama lama tetap dapat dibuka. Periksa respons 204 di `/healthz` pada port aplikasi. Tanpa sesi, pastikan akses langsung ke `/kurikulum/api/board` dan `/kurikulum/media/buku.pdf` memperoleh 401.
+Buka http://127.0.0.1:3100/kurikulum/. Baca berkas akses secara pribadi dan hapus setelah berhasil mengganti sandi. Gunakan `--local-http` hanya pada loopback. Secara bawaan cookie memerlukan HTTPS. Server memakai cookie `ruang_icn` khusus jalur `/kurikulum`. Periksa akses tanpa login ke `/kurikulum/api/board` dan `/kurikulum/api/media/buku.pdf` yang harus menghasilkan 401.
 
-## Pemulihan
+## Pemulihan lokal
 
 Jalankan dengan akun layanan dari direktori dan konfigurasi data yang sama dengan server aktif. Tentukan nama berkas baru untuk setiap perintah.
 

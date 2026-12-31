@@ -14,7 +14,12 @@ use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 mod auth;
 mod entries;
-use auth::{Session, User};
+use auth::Session;
+use identity::User;
+#[path = "../../shared/identity.rs"]
+mod identity;
+#[path = "../../shared/rules.rs"]
+mod rules;
 
 #[derive(Clone)]
 struct App {
@@ -87,7 +92,11 @@ impl App {
         self.db(move |db| {
             let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
             let u = auth::find(&tx, &session.key)?.ok_or(UNAUTH)?.user;
-            if u.must_change {
+            if u.must_change
+                || u.role != session.user.role
+                || u.id != session.user.id
+                || u.revision != session.user.revision
+            {
                 return Err(FORBID);
             }
             let result = task(&tx, &u)?;
@@ -154,10 +163,25 @@ async fn guard(State(app): State<App>, mut req: Request, next: Next) -> Result<R
     Ok(next.run(req).await)
 }
 async fn headers(req: Request, next: Next) -> Response {
+    let path = req.uri().path();
+    let static_file = path
+        .strip_prefix("/kurikulum/")
+        .filter(|s| !s.contains('/') && s.contains('-'))
+        .is_some_and(|s| {
+            [".wasm", ".css", ".js", ".svg"]
+                .iter()
+                .any(|ext| s.ends_with(ext))
+        });
+    let asset = path.starts_with("/kurikulum/fonts/") || path.starts_with("/kurikulum/seni/");
     let mut out = next.run(req).await;
+    let policy = match (out.status().is_success(), static_file, asset) {
+        (true, true, _) => "public, max-age=31536000, immutable",
+        (true, false, true) => "public, max-age=86400",
+        _ => "private, no-store",
+    };
     let h = out.headers_mut();
     for (name, value) in [
-        ("cache-control", "private, no-store"),
+        ("cache-control", policy),
         ("x-content-type-options", "nosniff"),
         ("referrer-policy", "no-referrer"),
         ("x-robots-tag", "noindex, nofollow, noarchive"),
@@ -182,15 +206,25 @@ fn router(app: App, dir: PathBuf, private: PathBuf) -> Router {
         .route("/api/entries", post(entries::create))
         .route("/api/entries/{id}", post(entries::modify))
         .route("/api/entries/{id}/history", get(entries::history))
-        .nest_service("/media", ServeDir::new(private.join("media")))
+        .nest_service("/api/media", ServeDir::new(private.join("media")))
         .layer(DefaultBodyLimit::max(48 * 1024))
         .layer(middleware::from_fn_with_state(app.clone(), guard))
         .with_state(app)
         .route_service(
+            "/profil.json",
+            tower_http::services::ServeFile::new(private.join("publik/profil.json")),
+        )
+        .route_service(
+            "/potret.webp",
+            tower_http::services::ServeFile::new(private.join("publik/potret.webp")),
+        )
+        .route_service(
             "/",
             tower_http::services::ServeFile::new(dir.join("index.html")),
         )
-        .fallback_service(ServeDir::new(dir));
+        .fallback_service(tower_http::compression::Compression::new(ServeDir::new(
+            dir,
+        )));
     Router::new()
         .route("/", get(|| async { Redirect::temporary("/kurikulum/") }))
         .route(

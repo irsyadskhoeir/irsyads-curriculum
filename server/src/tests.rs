@@ -46,7 +46,13 @@ impl Browser {
         assert_eq!(response.status().as_u16(), want, "{path}");
         if let Some(header) = response.headers().get(header::SET_COOKIE) {
             let h = header.to_str().unwrap();
-            assert!(h.contains("Secure") && h.contains("HttpOnly") && h.contains("SameSite=Lax"));
+            assert!(
+                h.contains("Path=/kurikulum;")
+                    && h.starts_with("ruang_icn=")
+                    && h.contains("Secure")
+                    && h.contains("HttpOnly")
+                    && h.contains("SameSite=Lax")
+            );
             self.cookie = h.split(';').next().unwrap().into();
         }
         let bytes = to_bytes(response.into_body(), 1000000).await.unwrap();
@@ -61,7 +67,7 @@ impl Browser {
             .await;
         self.request("api/session", Value::Null, 200).await;
         self.request("api/board", Value::Null, 403).await;
-        self.request("media/sop.json", Value::Null, 403).await;
+        self.request("api/media/sop.json", Value::Null, 403).await;
         self.request(
             "api/password",
             json!({"current":pass,"new_password":format!("{:032x}",rand::random::<u128>())}),
@@ -107,10 +113,23 @@ async fn akses_dan_revisi() {
         dir.0.join("private"),
     );
     let mut admin = Browser::baru(&app);
-    admin.request("media/sop.json", Value::Null, 401).await;
+    for path in [
+        "/api/session",
+        "/api/login",
+        "/kurikulum/media/sop.json",
+        "/kurikulum/private/seed.json",
+    ] {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::NOT_FOUND, "{path}");
+    }
+    admin.request("api/media/sop.json", Value::Null, 401).await;
     admin.request("api/board", Value::Null, 401).await;
     admin.masuk("admin", pass.lines().nth(7).unwrap()).await;
-    admin.request("media/sop.json", Value::Null, 200).await;
+    admin.request("api/media/sop.json", Value::Null, 200).await;
     let mut gagal = admin.clone();
     gagal.csrf.clear();
     gagal.request("api/logout", json!({}), 403).await;
@@ -170,4 +189,27 @@ async fn akses_dan_revisi() {
         )
         .await;
     guru.request("api/board", Value::Null, 401).await;
+}
+
+#[test]
+fn skema_worker_bisa_dibuka_ulang() {
+    let db = Connection::open_in_memory().unwrap();
+    let schema = include_str!("../../edge/schema.sql");
+    db.execute_batch(schema).unwrap();
+    db.execute("INSERT INTO initialized(id) VALUES(1)", [])
+        .unwrap();
+    db.execute_batch(schema).unwrap();
+    assert_eq!(
+        db.query_row("SELECT count(*) FROM initialized", [], |row| row
+            .get::<_, i64>(0))
+            .unwrap(),
+        1
+    );
+    assert!(
+        db.execute(
+            "INSERT INTO items(id,kind,code,data) VALUES(1,'evaluasi','EV-01','tidak valid')",
+            []
+        )
+        .is_err()
+    );
 }

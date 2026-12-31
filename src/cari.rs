@@ -18,9 +18,7 @@ pub fn ringkasan(d: &Sop) -> String {
         .strip_prefix("sop-kur-")
         .or_else(|| d.kode.strip_prefix("r36a-"))
         .and_then(|s| s.parse().ok());
-    istilah(nomor)
-        .map(|i| i.ringkasan.clone())
-        .unwrap_or_default()
+    istilah(nomor).map_or_else(String::new, |i| i.ringkasan.clone())
 }
 pub fn lampiran() -> Sop {
     Sop {
@@ -262,7 +260,7 @@ mod tests {
         ] {
             assert_eq!(cocok(&docs, q)[0].kode, format!("sop-kur-{hasil:02}"));
         }
-        assert!(cocok(&docs, "SOP 99").is_empty());
+        assert_eq!(cocok(&docs, "SOP 99"), Vec::<Sop>::new());
     }
     #[test]
     fn contoh_tambahan() {

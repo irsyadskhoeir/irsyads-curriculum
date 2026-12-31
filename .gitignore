@@ -15,3 +15,12 @@ node_modules/
 *.db
 *.pem
 /akses*.txt
+
+/edge/build/
+/edge/.dev.vars*
+/edge/wrangler.local.*
+
+/edge/wrangler.toml
+/edge/wrangler.jsonc
+/edge/wrangler.json
+/edge/.env*

@@ -1,151 +1,38 @@
 use super::*;
-
-#[derive(Serialize, Deserialize, Default, Clone, Debug)]
-#[serde(default, deny_unknown_fields)]
-pub struct Fields {
-    title: String,
-    body: String,
-    status: String,
-    lead: String,
-    assignee: Option<i64>,
-    date: String,
-    due: String,
-    progress: Option<u8>,
-    proof: String,
-    followup: String,
-    program_id: Option<i64>,
-    checks: Vec<bool>,
-    amount: Option<i64>,
-}
-#[derive(Serialize)]
-struct Entry {
-    id: i64,
-    kind: String,
-    code: String,
-    data: Fields,
-    source: Option<Value>,
-    stage: String,
-    creator: Option<i64>,
-    updated_by: Option<i64>,
-    updated: i64,
-    percent: Option<u8>,
-    report: Option<String>,
-    revision: i64,
-}
-fn statuses(kind: &str) -> &'static [&'static str] {
-    match kind {
-        "program" => &[
-            "Direncanakan",
-            "Berjalan",
-            "Terlaksana sebagian",
-            "Terlaksana",
-            "Perlu verifikasi",
-            "Belum berjalan",
-            "Ditunda",
-            "Dibatalkan",
-        ],
-        "evaluasi" => &["Perlu tindak lanjut", "Dalam tindak lanjut", "Tuntas"],
-        "kebutuhan" => &[
-            "Diusulkan",
-            "Dalam proses",
-            "Tersedia sebagian",
-            "Terpenuhi",
-            "Ditunda",
-            "Dibatalkan",
-        ],
-        "raker" => &[
-            "Belum dibahas",
-            "Dibahas",
-            "Ditunda",
-            "Disepakati",
-            "Ditolak",
-        ],
-        _ => &[],
+use crate::rules::*;
+impl Lookup for Connection {
+    fn program_exists(&self, id: i64) -> Result<bool> {
+        Ok(self.query_row(
+            "SELECT EXISTS(SELECT 1 FROM entries WHERE id=? AND kind='program')",
+            [id],
+            |r| r.get(0),
+        )?)
     }
-}
-fn allowed_create(u: &User, k: &str) -> bool {
-    u.manager()
-        || (u.role == "koordinator" && k != "raker")
-        || (u.role == "guru" && matches!(k, "evaluasi" | "kebutuhan"))
-}
-fn editable(u: &User, e: &Entry) -> bool {
-    matches!(e.stage.as_str(), "Draf" | "Perlu revisi")
-        && allowed_create(u, &e.kind)
-        && (u.manager() || e.creator == Some(u.id) || e.data.assignee == Some(u.id))
+    fn active_role(&self, id: i64) -> Result<Option<String>> {
+        Ok(self
+            .query_row(
+                "SELECT role FROM users WHERE id=? AND active=1",
+                [id],
+                |r| r.get(0),
+            )
+            .optional()?)
+    }
 }
 pub fn seed(db: &Connection, text: &str) -> Result<()> {
-    let init: Value = serde_json::from_str(text)?;
-    for (key, kind) in [
-        ("program", "program"),
-        ("agenda", "raker"),
-        ("need", "kebutuhan"),
-    ] {
-        for (i, source) in init[key]
-            .as_array()
-            .ok_or(bad("Format data awal salah."))?
-            .iter()
-            .enumerate()
-        {
-            let s = |field: &str| source[field].as_str().unwrap_or_default().to_string();
-            let (code, data) = match kind {
-                "program" => (
-                    s("code"),
-                    Fields {
-                        title: s("name"),
-                        lead: s("lead"),
-                        status: s("status"),
-                        followup: s("action"),
-                        ..Default::default()
-                    },
-                ),
-                "raker" => (
-                    format!("RK-{}", s("id")),
-                    Fields {
-                        title: s("title"),
-                        status: "Belum dibahas".into(),
-                        ..Default::default()
-                    },
-                ),
-                _ => (
-                    format!("KB-{:02}", i + 1),
-                    Fields {
-                        title: source[0]
-                            .as_str()
-                            .ok_or(bad("Nama kebutuhan atau pelaksana kosong."))?
-                            .into(),
-                        lead: source[1]
-                            .as_str()
-                            .ok_or(bad("Nama kebutuhan atau pelaksana kosong."))?
-                            .into(),
-                        body: source[3]
-                            .as_str()
-                            .ok_or(bad("Nama kebutuhan atau pelaksana kosong."))?
-                            .into(),
-                        status: "Diusulkan".into(),
-                        checks: vec![
-                            false;
-                            source[4]
-                                .as_array()
-                                .ok_or(bad("Daftar pemeriksaan tidak valid."))?
-                                .len()
-                        ],
-                        ..Default::default()
-                    },
-                ),
-            };
-            db.execute(
-                "INSERT INTO entries(kind,code,data,source) VALUES(?,?,?,?)",
-                params![
-                    kind,
-                    code,
-                    serde_json::to_string(&data)?,
-                    source.to_string()
-                ],
-            )?;
-        }
-    }
-    Ok(())
+    seeds(text, |kind, code, data, source| {
+        db.execute(
+            "INSERT INTO entries(kind,code,data,source) VALUES(?,?,?,?)",
+            params![
+                kind,
+                code,
+                serde_json::to_string(&data)?,
+                source.to_string()
+            ],
+        )?;
+        Ok(())
+    })
 }
+
 const SELECT: &str = "SELECT id,kind,code,data,source,stage,creator,updated_by,updated,revision,percent,report FROM entries LEFT JOIN followups ON entry=entries.id";
 fn read(r: &rusqlite::Row<'_>) -> rusqlite::Result<Entry> {
     fn decode<T: serde::de::DeserializeOwned>(s: String) -> rusqlite::Result<T> {
@@ -172,121 +59,6 @@ fn get_entry(db: &Connection, id: i64) -> Result<Entry> {
     db.query_row(&format!("{SELECT} WHERE id=?"), [id], read)
         .optional()?
         .ok_or(ABSENT)
-}
-fn can_report(u: &User, e: &Entry) -> bool {
-    e.stage == "Disetujui"
-        && !u.head()
-        && (u.manager()
-            || e.data.assignee == Some(u.id)
-            || (e.creator == Some(u.id) && allowed_create(u, &e.kind)))
-}
-fn row_with_permissions(e: &Entry, u: &User) -> Value {
-    let mut out = json!(e);
-    out["can_report"] = json!(can_report(u, e));
-    out["editable"] = json!(editable(u, e));
-    out["reviewable"] = json!(u.head() && e.stage == "Diajukan" && e.updated_by != Some(u.id));
-    out
-}
-fn norm(t: &mut String, n: usize) -> Result<()> {
-    *t = t.trim().into();
-    if t.chars().count() > n || t.contains('\0') {
-        return Err(bad(
-            "Isian terlalu panjang atau memuat karakter yang tidak didukung.",
-        ));
-    }
-    Ok(())
-}
-fn validate(
-    db: &Connection,
-    u: &User,
-    kind: &str,
-    d: &mut Fields,
-    old: Option<&Entry>,
-) -> Result<()> {
-    norm(&mut d.title, 160)?;
-    norm(&mut d.body, 4500)?;
-    norm(&mut d.status, 100)?;
-    norm(&mut d.lead, 130)?;
-    norm(&mut d.proof, 1500)?;
-    norm(&mut d.followup, 2500)?;
-    if d.title.chars().count() < 3 {
-        return Err(bad("Judul minimal tiga karakter."));
-    }
-    if !statuses(kind).contains(&d.status.as_str())
-        && !old.is_some_and(|e| e.data.status == d.status)
-    {
-        return Err(bad("Status tidak sesuai jenis data."));
-    }
-    if d.progress.is_some_and(|p| p > 100)
-        || d.amount
-            .is_some_and(|v| !(0..=1_000_000_000_000).contains(&v) || kind != "kebutuhan")
-    {
-        return Err(bad("Periksa persentase atau nominal biaya."));
-    }
-    if d.checks.len() != old.map_or(0, |e| e.data.checks.len()) {
-        return Err(bad("Jumlah butir pemeriksaan berubah."));
-    }
-    let format = time::macros::format_description!("[year]-[month]-[day]");
-    for date in [&d.date, &d.due] {
-        if !date.is_empty() && time::Date::parse(date, format).is_err() {
-            return Err(bad("Tanggal tidak valid."));
-        }
-    }
-    if !d.due.is_empty() && d.due < d.date {
-        return Err(bad("Tenggat tidak boleh sebelum tanggal kegiatan."));
-    }
-    if kind == "program" && d.program_id.is_some() {
-        return Err(bad("Program induk tidak boleh ditautkan ke program lain."));
-    }
-    if kind == "evaluasi" && d.program_id.is_none() {
-        return Err(bad("Pilih program yang dievaluasi."));
-    }
-    if let Some(id) = d.program_id
-        && !db.query_row(
-            "SELECT EXISTS(SELECT 1 FROM entries WHERE id=? AND kind='program')",
-            [id],
-            |r| r.get::<_, bool>(0),
-        )?
-    {
-        return Err(bad("Program tidak ditemukan."));
-    }
-    if d.assignee != old.and_then(|e| e.data.assignee) {
-        if !u.manager() {
-            return Err(FORBID);
-        }
-        if let Some(id) = d.assignee {
-            let role: String = db
-                .query_row(
-                    "SELECT role FROM users WHERE id=? AND active=1",
-                    [id],
-                    |r| r.get(0),
-                )
-                .optional()?
-                .ok_or(bad("Periksa akun yang ditugaskan."))?;
-            if role == "kepala" || (role == "guru" && kind == "program") {
-                return Err(bad("Peran akun tidak dapat menyunting jenis data ini."));
-            }
-        }
-    }
-    Ok(())
-}
-fn ready(d: &Fields, kind: &str) -> Result<()> {
-    if d.body.is_empty() || d.lead.is_empty() || d.proof.is_empty() {
-        return Err(bad(
-            "Lengkapi uraian, penanggung jawab dan rujukan bukti sebelum mengajukan.",
-        ));
-    }
-    if d.status == "Belum dibahas"
-        || kind == "raker" && (d.date.is_empty() || d.due.is_empty() || d.followup.is_empty())
-    {
-        return Err(bad(
-            "Isi hasil rapat, tanggal, tenggat dan tindak lanjut lebih dahulu.",
-        ));
-    }
-    if kind == "evaluasi" && (d.date.is_empty() || d.followup.is_empty()) {
-        return Err(bad("Lengkapi tanggal dan tindak lanjut evaluasi."));
-    }
-    Ok(())
 }
 fn events(db: &Connection, entry: Option<i64>, admin: bool) -> Result<Vec<Value>> {
     let select = if entry.is_some() {
@@ -345,12 +117,6 @@ pub async fn history(State(app): State<App>, Path(id): Path<i64>) -> Result<Json
     })
     .await
 }
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct New {
-    kind: String,
-    data: Fields,
-}
 pub async fn create(
     State(app): State<App>,
     Extension(s): Extension<Session>,
@@ -383,15 +149,6 @@ pub async fn create(
     })
     .await
 }
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Modify {
-    action: String,
-    revision: i64,
-    note: Option<String>,
-    data: Option<Fields>,
-    percent: Option<u8>,
-}
 pub async fn modify(
     State(app): State<App>,
     Extension(s): Extension<Session>,
@@ -400,54 +157,16 @@ pub async fn modify(
 ) -> Result<Json<Value>> {
     app.write(s, move |db, u| -> Result<Json<Value>> {
         let e = get_entry(db, id)?;
-        if b.revision != e.revision {
-            return Err(CONFLICT);
+        let Change{stage,label,note,data,followup}=change(db,u,&e,b)?;
+        if label=="Komentar" {
+            record(db,u,Some(id),label,&note,e.revision,None)?;
+            return Ok(Json(row_with_permissions(&e,u)));
         }
-        let mut note = b.note.unwrap_or_default();
-        norm(&mut note, 1500)?;
-        if b.action != "report" && b.percent.is_some() {
-            return Err(bad("Pilih tindakan laporan kemajuan."));
+        if stage=="Perlu revisi" && e.stage=="Disetujui"{
+            db.execute("DELETE FROM followups WHERE entry=?",[id])?;
         }
-        if b.action == "comment" {
-            if note.is_empty() {
-                return Err(bad("Masukkan komentar."));
-            }
-            record(db, u, Some(id), "Komentar", &note, e.revision, None)?;
-            return Ok(Json(row_with_permissions(&e, u)));
-        }
-        if b.action != "save" && b.data.is_some() {
-            return Err(bad("Simpan perubahan sebelum mengubah tahap."));
-        }
-        let mut data = e.data.clone();
-        let (stage, label) = match b.action.as_str() {
-            "save" if editable(u, &e) => {
-                data = b.data.ok_or(bad("Isian belum tersedia."))?;
-                validate(db, u, &e.kind, &mut data, Some(&e))?;
-                ("Draf", "Menyunting")
-            }
-            "submit" if editable(u, &e) => {
-                ready(&data, &e.kind)?;
-                ("Diajukan", "Mengajukan")
-            }
-            "approve" if u.head() && e.stage == "Diajukan" && e.updated_by != Some(u.id) => ("Disetujui", "Menyetujui"),
-            "return" if u.head() && e.stage == "Diajukan" => ("Perlu revisi", "Meminta revisi"),
-            "reopen" if u.head() && e.stage == "Disetujui" => {
-                db.execute("DELETE FROM followups WHERE entry=?", [id])?;
-                ("Perlu revisi", "Membuka kembali")
-            }
-            "report" if can_report(u, &e) => {
-                let percent = b.percent.filter(|v| *v <= 100).ok_or(bad("Isi kemajuan antara 0 dan 100 persen."))?;
-                if note.is_empty() {
-                    return Err(bad("Lengkapi laporan dengan hasil atau bukti pekerjaan."));
-                }
-                db.execute("INSERT INTO followups(entry,percent,report) VALUES(?,?,?) ON CONFLICT(entry) DO UPDATE SET percent=excluded.percent,report=excluded.report", params![id, percent, note])?;
-                note = format!("{percent}% · {note}");
-                ("Disetujui", "Melaporkan tindak lanjut")
-            }
-            _ => return Err(FORBID),
-        };
-        if matches!(b.action.as_str(), "return" | "reopen" | "approve") && note.is_empty() {
-            return Err(bad("Tambahkan catatan pemeriksaan atau nomor bukti."));
+        if let Some((percent,detail))=followup{
+            db.execute("INSERT INTO followups(entry,percent,report) VALUES(?,?,?) ON CONFLICT(entry) DO UPDATE SET percent=excluded.percent,report=excluded.report",params![id,percent,detail])?;
         }
         let snapshot = json!({"stage":e.stage,"data":e.data,"percent":e.percent,"report":e.report}).to_string();
         if db.execute("UPDATE entries SET stage=?,data=?,updated_by=?,updated=unixepoch(),revision=revision+1 WHERE id=? AND revision=?", params![stage, serde_json::to_string(&data)?, u.id, id, e.revision])? != 1 {

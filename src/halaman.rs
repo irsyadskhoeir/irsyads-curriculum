@@ -18,6 +18,7 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         Halaman::Sop => daftar_sop().into_any(),
         Halaman::Dokumen(k) => dokumen(k).into_any(),
         Halaman::Pustaka => pustaka().into_any(),
+        Halaman::Wakakur => crate::profil::halaman(),
         Halaman::Tim => crate::tim::ruang(),
         Halaman::Paparan => {
             view! { <div class="panggung">{api::privat(crate::presentasi::ruang)}</div> }.into_any()
@@ -51,10 +52,6 @@ pub(crate) fn hari_ini() -> String {
 fn tanda(s: Status) -> impl IntoView {
     view! { <span class=s.kelas()>{s.label()}</span> }
 }
-#[expect(
-    clippy::too_many_lines,
-    reason = "Satu templat Leptos dengan setiap elemen dan atribut pada baris terpisah"
-)]
 fn beranda() -> impl IntoView {
     let agenda = agenda_terbaru();
     let pintu = [
@@ -96,13 +93,18 @@ fn beranda() -> impl IntoView {
     on_cleanup(move || tombol.remove());
     view! {
         <section class="hero">
+            <div class="panorama" aria-hidden="true">
+                <div class="awan"></div>
+                <div class="rasi"><i></i><i></i><i></i><i></i><i></i></div>
+                <img class="maskot" src="/kurikulum/seni/burung-hantu.webp" alt="" width="720" height="658" fetchpriority="high"/>
+            </div>
             <div class="heroisi">
                 <div class="label">
                     <span class="pendek" />
-                    "MA ICN PURWAKARTA"
+                    "MA ICN · PURWAKARTA"
                 </div>
                 <h1>"Ruang "<em>"Kurikulum"</em></h1>
-                <p>"Temukan prosedur, jadwal akademik, dan panduan kerja madrasah dalam satu tempat."</p>
+                <p>"Cari prosedur sesuai kejadian, lihat agenda akademik, dan pantau program madrasah."</p>
                 <form class="pencarian" role="search" action=Halaman::Sop.jalur()>
                     {ikon("search")}
                     <input
@@ -136,7 +138,7 @@ fn beranda() -> impl IntoView {
                     view! {
                         <a href=h.jalur() class=format!("pintuitem {i}")>
                             <div class="sejajar">
-                                <span class="simbol">{ikon(i)}</span>
+                                <img class="ilustrasi" src=format!("/kurikulum/seni/{i}.svg") alt="" width="96" height="78"/>
                                 {ikon("up")}
                             </div>
                             <strong>{n}</strong>
@@ -180,13 +182,18 @@ fn agenda_depan(agenda: Memo<Kalender>) -> impl IntoView {
         baru
     };
 
-    view! {        <div class="baris">
+    view! {
+        <div class="sorotan">
+        <div><div class="baris">
             <h2>{if lewat { "Agenda terakhir" } else { "Agenda terdekat" }}</h2>
             <a href=Halaman::Kalender.jalur()>"Lihat kalender"{ikon("right")}</a>
         </div>
         <section class="panel agenda">
             {tanda(k.status)}{tampil.into_iter().map(kegiatan).collect_view()}
         </section>
+        </div>
+        {crate::profil::kartu()}
+        </div>
     }
 }
 fn kegiatan(e: Kegiatan) -> impl IntoView {
@@ -368,7 +375,10 @@ fn dokumen(kode: &str) -> AnyView {
         return view!{<div class="judul"><h1>"Semester Pendek"</h1><p>"Lampiran internal R36a · Usulan"</p></div>{api::privat(lampiran_sop)}}.into_any();
     }
     let sesi = expect_context::<api::Sinyal>();
-    let terkait = kode.starts_with("sop-kur-");
+    let terkait = kode
+        .strip_prefix("sop-kur-")
+        .and_then(|n| n.parse::<usize>().ok())
+        .is_some_and(|i| (1..=46).contains(&i));
     view!{<HalamanDokumen kode=kode.to_owned()/>{move|| (terkait&&sesi.with(|s|s["user"]["must_change"]==false)).then(||view!{<details class="panel"><summary>"Bahan tim dan formulir R36a · Usulan"</summary>{lampiran_sop()}</details>})}}.into_any()
 }
 fn langkah((i, l): (usize, Langkah)) -> impl IntoView {
@@ -447,7 +457,7 @@ fn lampiran_sop() -> AnyView {
         .trim_start_matches("r36a-")
         .parse::<usize>()
         .unwrap_or_default();
-    let val = api::ambil("media/sop.json");
+    let val = api::ambil("api/media/sop.json");
     let query = param("q").to_lowercase();
     view! {
         {move || {
@@ -529,7 +539,7 @@ fn lampiran_sop() -> AnyView {
 }
 pub fn unduh(file: &str, name: &str) -> impl IntoView {
     view! {
-        <a class="garis" target="_blank" rel="noopener" href=format!("/kurikulum/media/{file}")>
+        <a class="garis" target="_blank" rel="noopener" href=format!("/kurikulum/api/media/{file}")>
             {ikon("download")}
             {name.to_owned()}
         </a>
@@ -592,7 +602,7 @@ fn lampiran() -> AnyView {
     .into_any()
 }
 fn formulir() -> AnyView {
-    let items = api::ambil("media/sop.json");
+    let items = api::ambil("api/media/sop.json");
     view! {
         <div class="baris">
             <h2>"Formulir"</h2>
