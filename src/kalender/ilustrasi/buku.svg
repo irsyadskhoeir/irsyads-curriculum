@@ -1,0 +1,19 @@
+<svg viewBox="0 0 200 156" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="halaman"><stop stop-color="#b6d7f6"/><stop offset=".22" stop-color="#fff"/><stop offset=".82" stop-color="#fffaf0"/><stop offset="1" stop-color="#b9cee0"/></linearGradient>
+    <linearGradient id="pijar" x2="0" y2="1"><stop stop-color="#ffe193" stop-opacity="0"/><stop offset="1" stop-color="#ffdf87"/></linearGradient>
+    <g id="lembar">
+      <path d="M0 58Q20 39 77 46L69-14Q27-25 0 0Z" fill="#5278d6" stroke="#132f79" stroke-width="5"/>
+      <path d="M0 50Q17 35 72 38L64-20Q22-27 0-4Z" fill="#a8cbed" stroke="#f5d591" stroke-width="3"/>
+      <path d="M0 50Q29 26 66 34L59-27Q26-33 0-4Z" fill="url(#halaman)"/>
+      <path d="M11 4Q28-9 49-9M11 13Q31 0 49 0M12 23Q28 11 40 12" stroke="#8192b4" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g transform="translate(100 78) rotate(-6)">
+    <use href="#lembar"/><use href="#lembar" transform="scale(-1 1)"/>
+    <path d="M-43 38L-42 69L-33 62L-25 67L-26 35Z" fill="#e96c49"/>
+    <path d="M-3 50Q7 1 0-4Q25-37 55-42L58 16Q31 16-3 50" fill="url(#halaman)" class="kal-lembar"/>
+  </g>
+  <path d="M42 6H154L110 95H94Z" fill="url(#pijar)" opacity=".42"/>
+  <g class="kal-bintang" fill="#ffe08f"><path d="M91 9Q94 33 110 34Q94 36 91 59Q88 36 72 34Q88 32 91 9"/><path d="M51 30L54 39 63 42 54 45 51 55 48 45 39 42 48 39Z"/><circle cx="119" cy="19" r="3"/></g>
+</svg>

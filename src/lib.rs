@@ -3,6 +3,7 @@ mod api;
 mod cari;
 pub mod data;
 mod halaman;
+mod kalender;
 mod muat;
 mod presentasi;
 mod profil;
@@ -74,7 +75,7 @@ impl Halaman {
         match self {
             Self::Beranda => "Irsyads Curriculum".into(),
             Self::Sunting => "Sunting isi · Irsyads Curriculum".into(),
-            Self::Kalender => "Kalender akademik, Irsyads Curriculum".into(),
+            Self::Kalender => "Kalender Akademik · MA Insan Cendekia Nusantara".into(),
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
             Self::Paparan => "Raker · Irsyads Curriculum".into(),
@@ -130,6 +131,7 @@ fn App() -> impl IntoView {
     };
 
     let layar = halaman == Halaman::Paparan;
+    let kalender = halaman == Halaman::Kalender;
     let buka = RwSignal::new(false);
     let menu = [
         (Halaman::Beranda, "Beranda"),
@@ -149,8 +151,10 @@ fn App() -> impl IntoView {
     .collect_view();
     let sesi = api::sesi();
     provide_context(sesi);
-    let profil = profil::data();
-    provide_context(profil);
+    let profil = (!kalender).then(profil::data);
+    if let Some(p) = profil {
+        provide_context(p);
+    }
     let isi = halaman::tampil(&halaman);
     view! {
         <a class="lewati" href="#isi">
@@ -160,8 +164,16 @@ fn App() -> impl IntoView {
             <div class="wrap">
                 <a class="merek" href=Halaman::Beranda.jalur()>
                     <img class="lambang" src="/kurikulum/seni/icn.png" width="56" height="56" alt="MA ICN"/>
-                    <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
-                    <span>"irsyads"<b>"Curriculum"</b></span>
+                    {if kalender {
+                        view! {
+                            <span class="kal-merek">"MA ICN"<b>"Purwakarta"</b></span>
+                        }.into_any()
+                    } else {
+                        view! {
+                            <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
+                            <span>"irsyads"<b>"Curriculum"</b></span>
+                        }.into_any()
+                    }}
                 </a>
                 <nav class:buka=move || buka.get() aria-label="Navigasi utama">
                     {menu}
@@ -189,8 +201,14 @@ fn App() -> impl IntoView {
         <footer class="wrap" hidden=layar>
             <div class="kredit">
                 <img class="pena" src="/kurikulum/seni/pena.svg" width="16" height="45" alt=""/>
-                <div><strong>"Dikembangkan oleh "<a href="https://irsyads.com/id">"Irsyads"</a></strong>
-                <a href=Halaman::Wakakur.jalur()>{move || profil.nama()}</a></div>
+                {if let Some(profil) = profil {
+                    view! {
+                        <div><strong>"Dikembangkan oleh "<a href="https://irsyads.com/id">"Irsyads"</a></strong>
+                        <a href=Halaman::Wakakur.jalur()>{move || profil.nama()}</a></div>
+                    }.into_any()
+                } else {
+                    view! { <div><strong>"Mitra digital "<a href="https://irsyads.com">"irsyads.com"</a></strong></div> }.into_any()
+                }}
             </div>
             <a href="https://curriculum.irsyads.com/">"Curriculum"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
