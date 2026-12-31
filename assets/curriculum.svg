@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Irsyads Subdomain Icon: curriculum.irsyads.com (Gulungan Kurikulum Klasik)">
+  <title>Irsyads Subdomain Icon: curriculum.irsyads.com (Gulungan Kurikulum Klasik)</title>
+  <rect x="44" y="42" width="168" height="172" fill="#EEF4FA" stroke="#376A9B" stroke-width="11" stroke-linejoin="round"/>
+  <rect x="24" y="22" width="208" height="28" rx="14" fill="#EEF4FA" stroke="#376A9B" stroke-width="10"/>
+  <rect x="24" y="206" width="208" height="28" rx="14" fill="#EEF4FA" stroke="#376A9B" stroke-width="10"/>
+  <rect x="58" y="60" width="140" height="136" rx="6" fill="#FFFFFF" stroke="#376A9B" stroke-width="3"/>
+  <g transform="translate(70.5,68) scale(0.45)">
+  <path fill="#0B1D35" d="M 119 20 C 78 68, 42 114, 34 162 C 30 184, 42 204, 64 218 L 78 192 C 64 182, 60 168, 64 152 C 72 120, 96 86, 119 58 Z"/>
+  <path fill="#0B1D35" d="M 137 20 C 178 68, 214 114, 222 162 C 226 184, 214 204, 192 218 L 178 192 C 192 182, 196 168, 192 152 C 184 120, 160 86, 137 58 Z"/>
+  <path fill="#0B1D35" d="M 119 88 C 98 116, 82 142, 82 166 L 94 226 C 110 212, 146 212, 162 226 L 174 166 C 174 142, 158 116, 137 88 L 137 148 A 14 14 0 1 1 119 148 Z"/>
+  </g>
+</svg>
