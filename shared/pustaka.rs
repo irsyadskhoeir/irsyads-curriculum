@@ -56,26 +56,55 @@ pub fn media_boleh(nama: &str) -> bool {
         })
 }
 fn terdaftar(a: &Akses, u: &User, buku: &str) -> bool {
+    a.buku.get(buku).is_some_and(|i| {
+        i.akun.contains(&u.id)
+            || (i.peran.contains(&u.role) && !(u.role == "guru" && TERBATAS.contains(&buku)))
+    })
+}
+
+/// Perubahan tugas dan penonaktifan tidak boleh mewariskan izin per akun.
+/// Pemanggil mencatat revisi ini dalam transaksi yang sama dengan perubahan akun.
+pub fn cabut_akun(mut a: Akses, id: i64) -> Option<Akses> {
+    let mut berubah = false;
+    for i in a.buku.values_mut() {
+        let sebelum = i.akun.len();
+        i.akun.retain(|&pemilik| pemilik != id);
+        berubah |= sebelum != i.akun.len();
+    }
+    if !berubah {
+        return None;
+    }
     a.buku
-        .get(buku)
-        .is_some_and(|i| i.peran.contains(&u.role) || i.akun.contains(&u.id))
+        .retain(|_, i| !(i.akun.is_empty() && i.peran.is_empty()));
+    a.revisi += 1;
+    Some(a)
 }
 /// Buku gabungan memuat semuanya, jadi pembacanya harus berhak atas keenam buku.
 fn boleh(a: &Akses, u: &User, buku: &str) -> bool {
     u.active
         && !u.must_change
+        && PERAN.contains(&u.role.as_str())
         && terdaftar(a, u, buku)
         && (buku != GABUNGAN || BUKU.iter().all(|b| terdaftar(a, u, b.0)))
 }
 /// Alamat penampil resmi. Nilai konfigurasi selain ID berkas dianggap belum tersedia.
-fn alamat(id: Option<String>) -> Option<String> {
-    let id = id?;
+fn alamat(id: &str) -> Option<String> {
     let id = id.trim();
     ((20..=100).contains(&id.len())
         && id
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b)))
     .then(|| format!("https://drive.google.com/file/d/{id}/view"))
+}
+
+/// Salah salin ID dari jilid lain tidak boleh membuka berkas dengan izin berbeda.
+fn tujuan(nama: &str, drive: &impl Fn(&str) -> Option<String>) -> Option<String> {
+    let id = drive(nama)?;
+    let url = alamat(&id)?;
+    let ganda = BUKU
+        .iter()
+        .any(|&(_, lain)| lain != nama && drive(lain).is_some_and(|s| s.trim() == id.trim()));
+    (!ganda).then_some(url)
 }
 /// Tujuan pembaca. Izin diperiksa sebelum keadaan konfigurasi diungkapkan.
 pub fn baca(
@@ -88,11 +117,15 @@ pub fn baca(
     if !boleh(a, u, buku) {
         return Err(TERTUTUP);
     }
-    alamat(drive(nama)).ok_or(SIAPKAN)
+    tujuan(nama, &drive).ok_or(SIAPKAN)
 }
 /// Keadaan setiap buku bagi satu pengguna. Matriks lengkap hanya untuk admin.
 pub fn katalog(a: &Akses, u: &User, drive: impl Fn(&str) -> Option<String>) -> Value {
-    let siap = |nama| alamat(drive(nama)).is_some();
+    let ids: BTreeMap<_, _> = BUKU
+        .iter()
+        .filter_map(|&(_, n)| drive(n).map(|id| (n, id)))
+        .collect();
+    let siap = |nama| tujuan(nama, &|k| ids.get(k).cloned()).is_some();
     let buku = BUKU
         .iter()
         .map(|(k, nama)| {
@@ -100,7 +133,7 @@ pub fn katalog(a: &Akses, u: &User, drive: impl Fn(&str) -> Option<String>) -> V
             ((*k).to_string(), json!({"boleh":b,"siap":b && siap(nama)}))
         })
         .collect::<serde_json::Map<_, _>>();
-    if !u.admin() {
+    if !u.admin() || !u.active || u.must_change {
         return json!({"buku":buku});
     }
     let tautan = BUKU
@@ -111,7 +144,7 @@ pub fn katalog(a: &Akses, u: &User, drive: impl Fn(&str) -> Option<String>) -> V
 }
 /// Memeriksa matriks baru dari admin. Revisi mencegah dua admin saling menimpa.
 pub fn atur(db: &impl Lookup, u: &User, lama: &Akses, mut baru: Akses) -> Result<Akses> {
-    if !u.admin() {
+    if !u.admin() || !u.active || u.must_change {
         return Err(FORBID);
     }
     if baru.revisi != lama.revisi {
@@ -172,8 +205,8 @@ mod tests {
     fn matriks(isi: Value) -> Akses {
         serde_json::from_value(json!({"revisi":0,"buku":isi})).unwrap()
     }
-    fn drive(_: &str) -> Option<String> {
-        Some("contoh-ID-fiktif_0123456789".into())
+    fn drive(nama: &str) -> Option<String> {
+        Some(format!("contoh-ID-fiktif_0123456789-{nama}"))
     }
     fn status(h: &Result<String>) -> u16 {
         h.as_ref().map_or_else(|e| e.0.as_u16(), |_| 302)
@@ -191,7 +224,7 @@ mod tests {
         let h = baca(&a, &orang(1, "guru"), "1", drive).ok().unwrap();
         assert_eq!(
             h,
-            "https://drive.google.com/file/d/contoh-ID-fiktif_0123456789/view"
+            "https://drive.google.com/file/d/contoh-ID-fiktif_0123456789-GDRIVE_BUKU_01/view"
         );
         assert_eq!(status(&baca(&a, &orang(1, "guru"), "2", drive)), 403);
         assert_eq!(status(&baca(&a, &orang(7, "guru"), "2", drive)), 302);
@@ -279,6 +312,29 @@ mod tests {
                 .map(|e| e.0.as_u16()),
             Some(409)
         );
+    }
+
+    #[test]
+    fn id_tertukar_dan_izin_lama_tidak_membuka_buku_terbatas() {
+        let a = matriks(json!({"1":{"peran":["guru"],"akun":[]},"2":{"peran":["guru"],"akun":[]}}));
+        let guru = orang(1, "guru");
+        let ganda = |_: &str| Some("contoh-ID-ganda_01234567".into());
+        assert_eq!(status(&baca(&a, &guru, "1", ganda)), 404);
+        assert_eq!(katalog(&a, &guru, ganda)["buku"]["1"]["siap"], false);
+        assert_eq!(status(&baca(&a, &guru, "2", drive)), 403);
+    }
+
+    #[test]
+    fn cabut_satu_akun_semua_jilid_tanpa_mengubah_peran() {
+        let a = matriks(
+            json!({"1":{"peran":["kepala"],"akun":[1,2]},"gabungan":{"peran":[],"akun":[1]}}),
+        );
+        let baru = cabut_akun(a, 1).unwrap();
+        assert_eq!(baru.revisi, 1);
+        assert_eq!(baru.buku["1"].akun, [2]);
+        assert_eq!(baru.buku["1"].peran, ["kepala"]);
+        assert!(!baru.buku.contains_key("gabungan"));
+        assert!(cabut_akun(baru, 1).is_none());
     }
 
     #[test]

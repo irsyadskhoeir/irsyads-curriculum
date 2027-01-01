@@ -48,3 +48,22 @@ pub fn kepala(kecil: &str, judul: &str, isi: &str) -> impl IntoView {
         </div>
     }
 }
+/// Tombol jeda untuk gerak yang terus berjalan di sebuah panel. Induknya memakai kelas `jeda`.
+pub fn jeda(diam: RwSignal<bool>) -> impl IntoView {
+    view! {
+        <button
+            class="putar"
+            type="button"
+            aria-pressed=move || diam.get().to_string()
+            aria-label="Jeda animasi"
+            title=move || if diam.get() { "Lanjutkan animasi" } else { "Jeda animasi" }
+            on:click=move |_| diam.update(|x| *x = !*x)
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d=move || {
+                    if diam.get() { "M6 4L20 12L6 20Z" } else { "M5 4H10V20H5ZM14 4H19V20H14Z" }
+                } />
+            </svg>
+        </button>
+    }
+}

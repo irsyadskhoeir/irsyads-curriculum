@@ -140,7 +140,7 @@ body:has(.kal-modal[open]){overflow:hidden}
  .kal-hero{padding:22px;display:block}
  .kal-hero h1{font-size:clamp(26px,7.7vw,40px);margin-bottom:10px}
  .kal-hero .label{font-size:9px}
- .kal-hero .btn{min-height:39px;padding:9px 14px;font-size:12px}
+ .kal-hero .btn{min-height:44px;padding:9px 14px;font-size:12px}
  .kal-tahun{gap:7px;font-size:12px}
  .kal-tahun span{font-size:10px}
  .kal-tools{gap:9px;margin:14px 0}
@@ -294,7 +294,6 @@ body:has(.kal-modal[open]){overflow:hidden}
 @media(forced-colors:active){.kal-sampul h1 em{color:CanvasText}}
 
 /* Nama bulan dan tanggal Hijriah */
-@font-face{font-family:Amiri;src:url(/kurikulum/fonts/amiri.ttf) format("truetype");font-display:swap;font-weight:400}
 .kal [lang=ar]{font-family:Amiri,"Traditional Arabic",serif;font-weight:400;line-height:1.35;letter-spacing:normal}
 .kal-khat{font-size:25px;text-align:left;color:#ffdf9d;margin:-12px 0 10px}
 .kal-hilal{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;color:var(--jade);margin:-6px 0 16px;font-size:14px;font-weight:600}

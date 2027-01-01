@@ -5,6 +5,7 @@ mod cari;
 pub mod data;
 mod halaman;
 mod kalender;
+mod layanan;
 mod muat;
 mod presentasi;
 mod profil;

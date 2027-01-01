@@ -261,7 +261,7 @@ impl RuangTim {
             }
             _ => (),
         }
-        if db.needs_seed()? {
+        if path != "api/pustaka" && !path.starts_with("api/pustaka/") && db.needs_seed()? {
             // Tanpa bahan awal, penanda impor tidak boleh tersimpan.
             let obj = self.env.bucket("BAHAN")?.get("seed.json").execute().await?;
             let obj = obj.ok_or(NO_SEED)?;

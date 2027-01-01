@@ -28,15 +28,25 @@ impl Board {
     }
     pub fn atur_buku(&self, u: &User, body: Value) -> Result<Value> {
         let a = pustaka::atur(self, u, &self.akses()?, serde_json::from_value(body)?)?;
+        self.catat_akses(u, &a)?;
+        Ok(json!(a))
+    }
+    pub fn cabut_akses_buku(&self, admin: &User, id: i64) -> Result<()> {
+        if let Some(a) = pustaka::cabut_akun(self.akses()?, id) {
+            self.catat_akses(admin, &a)?;
+        }
+        Ok(())
+    }
+    fn catat_akses(&self, u: &User, a: &Akses) -> Result<()> {
         self.0.exec(
             "INSERT INTO pustaka(revisi,data,oleh,waktu) VALUES(?,?,?,unixepoch())",
             vec![
                 a.revisi.into(),
-                serde_json::to_string(&a)?.into(),
+                serde_json::to_string(a)?.into(),
                 u.id.into(),
             ],
         )?;
-        Ok(json!(a))
+        Ok(())
     }
 }
 fn rahasia(env: &Env, nama: &str) -> Option<String> {

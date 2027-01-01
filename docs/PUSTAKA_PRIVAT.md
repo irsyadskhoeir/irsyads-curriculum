@@ -63,3 +63,20 @@ Lampiran di daftar itu terbuka bagi semua staf yang sudah masuk. Jangan memasukk
 4. Pemeriksaan pada [panduan Cloudflare](CLOUDFLARE.md) lulus.
 
 Jika perlu kembali ke versi sebelumnya, ingat bahwa versi tanpa pustaka ini melayani lagi buku kepada semua staf yang sudah masuk. Lebih aman memasang versi perbaikan daripada kembali. Jika terpaksa kembali, siapkan versi yang tetap memuat daftar izin `api/media/`.
+
+### Pencabutan izin dan pemeriksaan berkas
+
+Saat akun dinonaktifkan, diaktifkan kembali, atau berganti peran, izin khusus
+akun untuk semua jilid dan gabungan dicabut dalam transaksi yang sama.
+Izin dari peran yang aktif tetap berlaku. Periksa kedua jenis izin saat
+mencabut akses. Muat ulang matriks sebelum menyimpan jika ada konflik revisi.
+Pencabutan di portal tidak membatalkan izin Drive atau menutup dokumen yang
+sudah terbuka. Cabut pula izin pada file, folder induk, dan grup di Google Drive.
+
+Gunakan tujuh ID berbeda. Konfigurasi ganda menutup akses ke berkas yang
+bertumpang tindih. Verifikasi judul setiap tujuan dengan akun uji sebelum rilis.
+Gunakan akses umum Terbatas, berikan hak Pelihat hanya pada file yang sesuai
+dan nonaktifkan unduh, cetak, serta salin bagi pelihat dan pemberi komentar.
+Periksa dengan akun berizin dan tanpa izin, termasuk akses langsung ke file.
+Jangan memberikan akses folder jika izin tiap jilid berbeda. Tidak ada cara
+menjamin pembaca tidak mengambil tangkapan layar.

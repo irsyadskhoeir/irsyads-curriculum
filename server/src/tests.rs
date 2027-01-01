@@ -340,3 +340,42 @@ fn skema_worker_bisa_dibuka_ulang() {
         .is_err()
     );
 }
+
+#[tokio::test]
+async fn perubahan_tugas_mencabut_izin_pribadi_dan_menjaga_riwayat() {
+    let (_dir, app, pass) = aplikasi();
+    let mut admin = Browser::baru(&app);
+    admin.masuk("admin", pass.lines().nth(7).unwrap()).await;
+    let mut guru = admin.undang("guru").await;
+    let pengguna = guru.request("api/session", Value::Null, 200).await;
+    let id = pengguna["user"]["id"].as_i64().unwrap();
+    let akun = format!("api/users/{id}");
+    for (i, perintah) in ["edit", "disable"].into_iter().enumerate() {
+        let revisi = i * 2;
+        let lama = json!({"revisi":revisi,"buku":{"2":{"peran":["kepala"],"akun":[id]},"gabungan":{"peran":[],"akun":[id]}}});
+        admin.request("api/pustaka", lama.clone(), 200).await;
+        admin
+            .request(
+                &akun,
+                json!({"action":perintah,"revision":2+i,"role":"koordinator"}),
+                200,
+            )
+            .await;
+        let baru = admin.request("api/pustaka", Value::Null, 200).await;
+        assert_eq!(baru["akses"]["revisi"], revisi + 2);
+        assert_eq!(
+            baru["akses"]["buku"],
+            json!({"2":{"peran":["kepala"],"akun":[]}})
+        );
+        let mut stale = lama;
+        stale["revisi"] = json!(revisi + 1);
+        admin.request("api/pustaka", stale, 409).await;
+        guru.request("api/pustaka", Value::Null, 401).await;
+    }
+    admin
+        .request(&akun, json!({"action":"enable","revision":4}), 200)
+        .await;
+    let akhir = admin.request("api/pustaka", Value::Null, 200).await;
+    assert_eq!(akhir["akses"]["buku"]["2"]["akun"], json!([]));
+    assert_eq!(akhir["akses"]["revisi"], 4);
+}
