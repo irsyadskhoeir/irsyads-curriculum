@@ -87,6 +87,7 @@ fn gaya(html: &str, halaman: &Halaman) -> String {
         ("kalender", *halaman == Halaman::Kalender),
         ("pustaka", *halaman == Halaman::Pustaka),
         ("ttd", matches!(halaman, Halaman::Ttd | Halaman::Cek)),
+        ("akademik", halaman.akademik()),
     ];
     html.split_inclusive('>')
         .filter(|tag| {
@@ -145,7 +146,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             aman(&h.judul()),
             h.jalur()
         );
-        let kepala = if matches!(h, Halaman::Sunting | Halaman::Ttd | Halaman::Cek) {
+        let kepala = if h.akademik() || matches!(h, Halaman::Sunting | Halaman::Ttd | Halaman::Cek)
+        {
             kepala + NOINDEX
         } else {
             kepala

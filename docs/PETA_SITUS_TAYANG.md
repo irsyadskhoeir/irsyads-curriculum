@@ -28,3 +28,7 @@ Jangan mulai sebelum pemilik menetapkan aturan akses dan server.
 - [ ] Asesmen dan bank soal (`asesmen.html`)
 - [ ] Buku kerja guru (`buku-kerja.html`)
 - [ ] Admin kurikulum (`admin.html`)
+
+## Modul akademik untuk staf
+
+[Alur dan hak akses kelas](AKADEMIK_PRIVAT.md) mencakup data murid, presensi per JP, asesmen, bank soal, leger dan rapor di Ruang tim. Daftar tahap 2 di atas tetap menjadi acuan untuk riwayat lama dan fungsi yang belum diverifikasi di portal asal.

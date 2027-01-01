@@ -275,6 +275,7 @@ pub fn toolbar() -> impl IntoView {
             <a href=crate::Halaman::Ajuan.jalur()>"Ajuan"</a>
             <a href=crate::Halaman::Ttd.jalur()>"Tanda tangan"</a>
             <a href=TIM>"Pantau bersama"</a>
+            <a href=crate::Halaman::Akademik.jalur()>"Akademik"</a>
             {(role == "admin").then(|| view! { <a href=taut("akun")>"Kelola akun"</a> })}
             <a href=taut("sandi")>"Ganti sandi"</a>
             <button on:click=move |_| a.kirim("logout", json!({}), TIM)>"Keluar"</button>

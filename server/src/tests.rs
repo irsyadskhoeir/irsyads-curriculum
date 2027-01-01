@@ -2,6 +2,8 @@
 use super::*;
 use axum::body::{Body, to_bytes};
 use tower::ServiceExt;
+#[path = "tests_akademik.rs"]
+mod uji_akademik;
 
 struct Folder(PathBuf);
 impl Drop for Folder {
@@ -44,6 +46,9 @@ impl Browser {
             .await
             .unwrap();
         assert_eq!(response.status().as_u16(), want, "{path}");
+        if path == "api/akademik" {
+            assert_eq!(response.headers()["cache-control"], "private, no-store");
+        }
         if let Some(header) = response.headers().get(header::SET_COOKIE) {
             let h = header.to_str().unwrap();
             assert!(
@@ -67,6 +72,8 @@ impl Browser {
             .await;
         self.request("api/session", Value::Null, 200).await;
         self.request("api/board", Value::Null, 403).await;
+        self.request("api/akademik", json!({"aksi":"daftar"}), 403)
+            .await;
         self.request("api/media/sop.json", Value::Null, 403).await;
         self.request(
             "api/password",
@@ -97,6 +104,7 @@ fn aplikasi() -> (Folder, Router, String) {
     let path = dir.0.join("uji.sqlite3");
     let mut db = open(&path).unwrap();
     db.execute_batch(include_str!("schema.sql")).unwrap();
+    db.execute_batch(akademik::SKEMA).unwrap();
     let key = dir.0.join("awal");
     auth::setup(&mut db, key.to_str().unwrap(), false).unwrap();
     let pass = fs::read_to_string(key).unwrap();
