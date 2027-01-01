@@ -194,6 +194,16 @@ pub fn validasi_goresan(g: &Goresan) -> Result<Goresan> {
     })
 }
 
+/// Dua tanda tangan pada halaman yang sama tidak boleh saling menimpa.
+/// Tinggi cap paling besar sekitar 17% dari tinggi halaman mendatar.
+pub fn bertumpuk(a: &Letak, b: &Letak) -> bool {
+    a.halaman > 0
+        && a.halaman == b.halaman
+        && a.x + 0.000_1 < b.x + b.lebar
+        && b.x + 0.000_1 < a.x + a.lebar
+        && (a.y - b.y).abs() < 0.17
+}
+
 pub fn validasi_letak(letak: &Letak, jumlah_halaman: u32) -> Result<Letak> {
     if !letak.x.is_finite() || !letak.y.is_finite() || !letak.lebar.is_finite() {
         return Err(bad("Koordinat letak tanda tangan tidak valid."));
@@ -385,6 +395,16 @@ pub fn terapkan_aksi(
                     .ok_or(bad("Letak tanda tangan belum ditentukan."))?,
                 asal.halaman,
             )?;
+            if doc
+                .penanda
+                .iter()
+                .filter_map(|p| p.letak.as_ref())
+                .any(|l| bertumpuk(l, &letak))
+            {
+                return Err(bad(
+                    "Posisi itu sudah dipakai penanda lain. Pilih posisi atau halaman lain.",
+                ));
+            }
             if let Some(p) = doc.penanda.get_mut(idx) {
                 p.status = "Ditandatangani".into();
                 p.waktu = Some(waktu);
@@ -716,6 +736,23 @@ mod tests {
             garis: vec![vec![[100, 200], [400, 500], [800, 300]]],
             teks: String::new(),
         }
+    }
+
+    #[test]
+    fn letak_tidak_boleh_bertumpuk() {
+        let l = |halaman, x, y, lebar| Letak {
+            halaman,
+            x,
+            y,
+            lebar,
+        };
+        assert!(bertumpuk(&l(1, 0.64, 0.78, 0.28), &l(1, 0.64, 0.78, 0.28)));
+        assert!(bertumpuk(&l(1, 0.60, 0.80, 0.28), &l(1, 0.64, 0.78, 0.28)));
+        // Posisi bersebelahan, halaman lain, dan lembar pengesahan tetap boleh.
+        assert!(!bertumpuk(&l(1, 0.36, 0.78, 0.28), &l(1, 0.64, 0.78, 0.28)));
+        assert!(!bertumpuk(&l(1, 0.64, 0.44, 0.28), &l(1, 0.64, 0.78, 0.28)));
+        assert!(!bertumpuk(&l(1, 0.64, 0.78, 0.28), &l(2, 0.64, 0.78, 0.28)));
+        assert!(!bertumpuk(&l(0, 0.0, 0.0, 0.25), &l(0, 0.0, 0.0, 0.25)));
     }
 
     fn letak_sah(halaman: u32) -> Letak {

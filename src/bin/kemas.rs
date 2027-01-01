@@ -67,6 +67,19 @@ fn periksa(root: &Path, folder: &Path) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// Gambar latar kecil yang terlihat pertama, supaya tidak menunggu WASM.
+fn pramuat(h: &Halaman) -> &'static str {
+    match h {
+        Halaman::Beranda => {
+            r#"<link rel="preload" href="/kurikulum/seni/fajar.svg" as="image"><link rel="preload" href="/kurikulum/seni/butir.svg" as="image">"#
+        }
+        Halaman::Pustaka => {
+            r#"<link rel="preload" href="/kurikulum/seni/pustaka/pola.svg" as="image"><link rel="preload" href="/kurikulum/seni/butir.svg" as="image">"#
+        }
+        _ => "",
+    }
+}
+
 // Navigasi memakai dokumen HTML baru per rute. CSS yang tidak dipakai
 // pada rute tersebut tidak perlu memblokir penampilan pertama.
 fn gaya(html: &str, halaman: &Halaman) -> String {
@@ -137,7 +150,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         } else {
             kepala
         };
-        let mut halaman = gaya(&kerangka, h).replace(&judul, &kepala);
+        let mut halaman = gaya(&kerangka, h).replace(&judul, &(kepala + pramuat(h)));
         if *h == Halaman::Kalender {
             halaman = halaman.replacen(
                 "</head>",

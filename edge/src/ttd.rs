@@ -187,7 +187,8 @@ fn bangun_cap_data(doc: &DokumenTtd, origin: &str) -> Result<CapData> {
     })
 }
 
-/// Objek R2 tidak dihapus otomatis: kuncinya memakai SHA-256, jadi percobaan ulang memakai objek yang sama.
+/// Objek R2 tidak dihapus otomatis. Unggahan ulang berkas asal memakai objek yang sama karena kuncinya SHA-256;
+/// berkas akhir bisa mendapat objek baru karena waktu pengesahannya berbeda.
 fn catat_tanpa_rujukan(id: i64) {
     worker::console_warn!("ttd {id}: objek R2 tersimpan, tetapi pencatatan dibatalkan");
 }

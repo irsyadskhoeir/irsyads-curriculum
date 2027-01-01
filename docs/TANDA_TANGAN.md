@@ -56,7 +56,7 @@ Yang boleh melihat dokumen: pembuat, para penanda, `kepala`, `wakakur`, dan `adm
 - Setiap baris log memuat hash baris sebelumnya, sehingga perubahan jejak dapat ketahuan. Kata sandi, goresan, dan isi dokumen tidak masuk log.
 - R2 lewat binding `BAHAN`: `ttd/{id}/asal-<sha256>.pdf` dan `ttd/{id}/akhir-<sha256>.pdf`. Objek lama tidak ditimpa.
 - Baca dan tulis R2 bersifat asinkron. Setelah menunggu R2, periksa ulang sesi, revisi, dan giliran sebelum menulis SQLite. Sebelum mengirim PDF, periksa ulang akun, izin, dan berkas yang berlaku.
-- Objek R2 yang tersimpan tetapi gagal dicatat tidak dihapus otomatis. Kuncinya memakai SHA-256, jadi percobaan ulang memakai objek yang sama.
+- Objek R2 yang tersimpan tetapi gagal dicatat tidak dihapus otomatis. Kuncinya memakai SHA-256, jadi unggahan ulang berkas asal memakai objek yang sama. Berkas akhir bisa mendapat objek baru karena waktu pengesahannya berbeda. Log Worker mencatat nomor dokumennya.
 - Daftar dokumen disaring di SQL dan tidak memuat goresan. Waktu tanda tangan terakhir di PDF sama dengan waktu di basis data.
 
 ## Berkas
@@ -76,7 +76,7 @@ Pengait yang boleh disentuh: `edge/schema.sql`, `edge/src/lib.rs`, `edge/Cargo.t
 - HP 390 px lebih dulu. Kotak goresan minimal tinggi 180 px, `touch-action: none`, memakai Pointer Events, ada tombol **Ulangi** dan **Urungkan**.
 - Pilihan tanpa menggambar: ketik nama, lalu nama itu dipakai sebagai tanda tangan teks. Ini diperlukan pengguna papan ketik dan pembaca layar.
 - Tombol **Tanda tangani** baru aktif setelah dokumen dibuka, kotak persetujuan dicentang, goresan terisi, dan sandi ditulis.
-- Letak dipilih lewat nomor halaman dan sembilan posisi. Tanpa penampil PDF JavaScript.
+- Letak dipilih lewat nomor halaman dan sembilan posisi. Posisi yang sudah dipakai penanda lain terkunci; server juga menolak letak yang bertumpuk. Tanpa penampil PDF JavaScript.
 
 ## Uji yang wajib ada
 

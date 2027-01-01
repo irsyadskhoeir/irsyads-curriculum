@@ -1030,11 +1030,30 @@ fn kotak_goresan_svg(
     }
 }
 
+/// Posisi yang sudah dipakai penanda sebelumnya pada satu halaman.
+fn posisi_terpakai(terpakai: &[(u32, f64, f64)], halaman: u32, i: usize) -> bool {
+    let (_, x, y) = POSISI_9[i.min(8)];
+    terpakai
+        .iter()
+        .any(|(h, px, py)| *h == halaman && (px - x).abs() < 0.279 && (py - y).abs() < 0.17)
+}
+
 fn pemilih_letak(
     jumlah_halaman: u32,
     halaman: RwSignal<u32>,
     posisi: RwSignal<usize>,
+    terpakai: StoredValue<Vec<(u32, f64, f64)>>,
 ) -> impl IntoView {
+    // Bila posisi pilihan sudah terisi, pindah ke tempat kosong terdekat dari bawah.
+    Effect::new(move |_| {
+        let h = halaman.get();
+        let penuh = |i: usize| terpakai.with_value(|t| posisi_terpakai(t, h, i));
+        if h > 0 && penuh(posisi.get()) {
+            if let Some(i) = (0..9).rev().find(|i| !penuh(*i)) {
+                posisi.set(i);
+            }
+        }
+    });
     view! {
         <div class="isian ttd-letak">
             <label>
@@ -1065,6 +1084,9 @@ fn pemilih_letak(
                                             type="button"
                                             role="radio"
                                             class="garis"
+                                            disabled=move || {
+                                                terpakai.with_value(|t| posisi_terpakai(t, halaman.get(), i))
+                                            }
                                             aria-checked=move || (posisi.get() == i).to_string()
                                             class:ttd-dipilih=move || posisi.get() == i
                                             on:click=move |_| posisi.set(i)
@@ -1271,6 +1293,16 @@ fn panel_tanda_tangan(
     let jumlah_hal = u32::try_from(doc["asal"]["halaman"].as_u64().unwrap_or(1)).unwrap_or(1);
     let url_asal = format!("{}/api/ttd/{id}/asal", crate::DASAR);
 
+    let terpakai = StoredValue::new(
+        baris(&doc["penanda"])
+            .iter()
+            .filter_map(|p| {
+                let l = &p["letak"];
+                let h = u32::try_from(l["halaman"].as_u64()?).ok()?;
+                Some((h, l["x"].as_f64()?, l["y"].as_f64()?))
+            })
+            .collect::<Vec<_>>(),
+    );
     let mode_teks = RwSignal::new(false);
     let garis = RwSignal::new(Vec::<Vec<[u16; 2]>>::new());
     let menggambar = RwSignal::new(false);
@@ -1345,7 +1377,7 @@ fn panel_tanda_tangan(
             </div>
             <form class="isian" on:submit=kirim_tanda>
                 {input_goresan_atau_teks(mode_teks, garis, menggambar, nama_teks)}
-                {pemilih_letak(jumlah_hal, halaman, posisi)}
+                {pemilih_letak(jumlah_hal, halaman, posisi, terpakai)}
                 {bagian_konfirmasi_tanda(setuju, sandi, sibuk, galat, siap)}
             </form>
             {bagian_tolak(id, rev, sibuk, galat, data_sinyal)}
@@ -1531,6 +1563,15 @@ mod tests {
         assert_eq!(format_ukuran(512), "512 B");
         assert_eq!(format_ukuran(2048), "2 KB");
         assert_eq!(format_ukuran(2 * 1_048_576), "2.0 MB");
+    }
+
+    #[test]
+    fn posisi_terisi_dikunci() {
+        let t = [(1, 0.64, 0.78)];
+        assert!(posisi_terpakai(&t, 1, 8));
+        assert!(!posisi_terpakai(&t, 1, 7));
+        assert!(!posisi_terpakai(&t, 1, 5));
+        assert!(!posisi_terpakai(&t, 2, 8));
     }
 
     #[test]
