@@ -116,6 +116,8 @@
 .pus-akun button svg{width:14px;height:14px}
 .pus-akun select{min-height:44px;max-width:100%;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
 
+/* Judul punggung tidak muat bila panggung menyempit; nomor buku tetap tampil. */
+@media(max-width:1180px){.pus-punggung{justify-content:center}.pus-punggung span{display:none}}
 @media(max-width:1000px){.pus-rak{grid-template-columns:repeat(2,minmax(0,1fr))}.pus-alas{--w:clamp(180px,27vw,244px)}}
 @media(max-width:760px){
  .pus-buka{grid-template-columns:minmax(0,1fr);gap:0;border-radius:22px}
