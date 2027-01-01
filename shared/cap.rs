@@ -1,11 +1,21 @@
 //! Pembubuhan goresan tanda tangan vektor dan lembar pengesahan A4 dengan `lopdf`.
 //! Murni: menerima `&[u8]` PDF asal + data pengesahan, mengembalikan `Vec<u8>` PDF akhir.
 use lopdf::content::{Content, Operation};
-use lopdf::{Dictionary, Document, Object, ObjectId, Stream, StringFormat, dictionary};
+use lopdf::{
+    Dictionary, Document, LoadOptions, Object, ObjectId, Stream, StringFormat, dictionary,
+};
 use qrcodegen::{QrCode, QrCodeEcc};
 
 pub const MAX_PDF_BYTES: usize = 5 * 1024 * 1024;
 pub const MAX_PDF_HALAMAN: u32 = 60;
+/// Memori Worker 128 MB. Berkas kecil dapat mengembang sangat besar saat dibongkar.
+const MAX_BONGKAR: usize = 24 * 1024 * 1024;
+const AKTIF: &str =
+    "PDF memuat skrip, formulir dinamis, atau tindakan otomatis. Cetak ulang sebagai PDF biasa.";
+const LAMPIRAN: &str =
+    "PDF memuat berkas lampiran atau media. Cetak ulang sebagai PDF biasa tanpa lampiran.";
+const BERTANDA: &str =
+    "PDF ini sudah bertanda tangan digital. Unggah versi tanpa tanda tangan digital.";
 
 const A4_W: f64 = 595.28;
 const A4_H: f64 = 841.89;
@@ -50,8 +60,80 @@ pub struct CapData {
     pub penanda: Vec<CapPenanda>,
 }
 
-/// Memeriksa keabsahan PDF mentah tanpa panik dan mengembalikan jumlah halamannya.
-pub fn periksa_pdf(bytes: &[u8]) -> Result<u32, &'static str> {
+fn nama_sama(doc: &Document, d: &Dictionary, kunci: &[u8], isi: &[&[u8]]) -> bool {
+    d.get(kunci)
+        .and_then(|o| doc.dereference(o))
+        .and_then(|(_, o)| o.as_name().map(|n| isi.contains(&n)))
+        .unwrap_or(false)
+}
+
+/// Menolak isi yang dapat berjalan sendiri atau membawa berkas lain.
+/// Tautan biasa, daftar isi, dan gambar pindaian tetap diterima.
+fn periksa_isi(doc: &Document, o: &Object, dalam: usize) -> Result<(), &'static str> {
+    if dalam > 64 {
+        return Err("Struktur PDF terlalu dalam.");
+    }
+    let d = match o {
+        Object::Array(a) => return a.iter().try_for_each(|x| periksa_isi(doc, x, dalam + 1)),
+        Object::Dictionary(d) => d,
+        Object::Stream(s) => &s.dict,
+        _ => return Ok(()),
+    };
+    if d.has(b"ByteRange") || (nama_sama(doc, d, b"FT", &[b"Sig"]) && d.has(b"V")) {
+        return Err(BERTANDA);
+    }
+    let aksi: &[&[u8]] = &[
+        b"JavaScript",
+        b"Launch",
+        b"SubmitForm",
+        b"ImportData",
+        b"Rendition",
+        b"GoToE",
+        b"RichMediaExecute",
+    ];
+    // Nama huruf di `Resources` bebas, jadi `AA` hanya dihitung pada halaman, katalog, dan anotasi.
+    let pemilik = [&b"Type"[..], b"Subtype", b"FT", b"Pages", b"Contents"]
+        .iter()
+        .any(|k| d.has(k));
+    if nama_sama(doc, d, b"S", aksi)
+        || d.has(b"JavaScript")
+        || d.has(b"XFA")
+        || (d.has(b"AA") && pemilik)
+    {
+        return Err(AKTIF);
+    }
+    if let Ok((_, buka)) = d.get(b"OpenAction").and_then(|x| doc.dereference(x))
+        && buka
+            .as_dict()
+            .is_ok_and(|a| !nama_sama(doc, a, b"S", &[b"GoTo"]))
+    {
+        return Err(AKTIF);
+    }
+    if d.has(b"EmbeddedFiles")
+        || (d.has(b"EF") && (d.has(b"F") || d.has(b"UF")))
+        || nama_sama(doc, d, b"Type", &[b"EmbeddedFile"])
+        || nama_sama(
+            doc,
+            d,
+            b"Subtype",
+            &[
+                b"FileAttachment",
+                b"RichMedia",
+                b"Movie",
+                b"Sound",
+                b"Screen",
+                b"3D",
+            ],
+        )
+    {
+        return Err(LAMPIRAN);
+    }
+    d.iter()
+        .try_for_each(|(_, x)| periksa_isi(doc, x, dalam + 1))
+}
+
+/// Membuka dan memeriksa PDF mentah tanpa panik. Mengembalikan dokumen dan jumlah halamannya.
+fn muat_pdf(bytes: &[u8]) -> Result<(Document, u32), &'static str> {
     if bytes.is_empty() {
         return Err("Berkas PDF kosong.");
     }
@@ -63,13 +145,18 @@ pub fn periksa_pdf(bytes: &[u8]) -> Result<u32, &'static str> {
     }
     // Menulis ulang berkas akan merusak tanda tangan digital yang sudah ada.
     if bytes.windows(10).any(|w| w == b"/ByteRange") {
-        return Err(
-            "PDF ini sudah bertanda tangan digital. Unggah versi tanpa tanda tangan digital.",
-        );
+        return Err(BERTANDA);
     }
-    let doc = Document::load_mem(bytes).map_err(|_| "Berkas PDF rusak atau tidak dapat dibaca.")?;
-    if doc.is_encrypted() || doc.trailer.get(b"Encrypt").is_ok() {
+    let opsi = LoadOptions::with_max_decompressed_size(MAX_BONGKAR);
+    let doc = Document::load_mem_with_options(bytes, opsi)
+        .map_err(|_| "Berkas PDF rusak atau tidak dapat dibaca.")?;
+    // `was_encrypted`: berkas bersandi kosong dibuka otomatis oleh pustaka.
+    if doc.is_encrypted() || doc.was_encrypted() || doc.trailer.has(b"Encrypt") {
         return Err("PDF terenkripsi tidak didukung.");
+    }
+    // Berkas terpotong dapat dipulihkan pustaka, tetapi isinya bisa berkurang.
+    if doc.xref_recovery.is_some() {
+        return Err("Berkas PDF rusak atau tidak lengkap. Simpan ulang sebagai PDF.");
     }
     let pages = doc.get_pages();
     if pages.is_empty() {
@@ -79,7 +166,15 @@ pub fn periksa_pdf(bytes: &[u8]) -> Result<u32, &'static str> {
     if jumlah > MAX_PDF_HALAMAN {
         return Err("Jumlah halaman PDF melebihi batas 60 halaman.");
     }
-    Ok(jumlah)
+    doc.objects
+        .values()
+        .try_for_each(|o| periksa_isi(&doc, o, 0))?;
+    Ok((doc, jumlah))
+}
+
+/// Memeriksa keabsahan PDF dan mengembalikan jumlah halamannya.
+pub fn periksa_pdf(bytes: &[u8]) -> Result<u32, &'static str> {
+    muat_pdf(bytes).map(|(_, jumlah)| jumlah)
 }
 
 /// Mengonversi teks UTF-8 ke byte `WinAnsiEncoding`; karakter di luar WinAnsi diganti aman.
@@ -685,9 +780,7 @@ fn susun_lembar_pengesahan(data: &CapData) -> Result<Vec<u8>, &'static str> {
 
 /// Membubuhkan goresan penanda (bila halaman > 0) dan menambahkan lembar pengesahan A4 di akhir PDF.
 pub fn bubuhkan(pdf_asal: &[u8], data: &CapData) -> Result<Vec<u8>, &'static str> {
-    let jumlah_awal = periksa_pdf(pdf_asal)?;
-    let mut doc =
-        Document::load_mem(pdf_asal).map_err(|_| "Berkas PDF rusak atau tidak dapat dibaca.")?;
+    let (mut doc, jumlah_awal) = muat_pdf(pdf_asal)?;
 
     let font_reg = buat_font(&mut doc, "Helvetica");
     let font_bold = buat_font(&mut doc, "Helvetica-Bold");
@@ -987,6 +1080,114 @@ mod tests {
         let enkrip = buat_pdf_uji(1, false, None, true);
         assert!(periksa_pdf(&enkrip).is_err());
         assert!(bubuhkan(&enkrip, &data_cap_uji(0)).is_err());
+    }
+
+    fn dengan_katalog(ubah: impl FnOnce(&mut Document) -> (&'static str, Object)) -> Vec<u8> {
+        let mut doc = Document::load_mem(&buat_pdf_uji(1, false, None, false)).unwrap();
+        let (kunci, isi) = ubah(&mut doc);
+        let akar = doc.trailer.get(b"Root").unwrap().as_reference().unwrap();
+        doc.get_object_mut(akar)
+            .unwrap()
+            .as_dict_mut()
+            .unwrap()
+            .set(kunci, isi);
+        let mut bytes = Vec::new();
+        doc.save_to(&mut bytes).unwrap();
+        bytes
+    }
+
+    #[test]
+    fn isi_aktif_dan_lampiran_ditolak() {
+        let skrip = dengan_katalog(|d| {
+            let a = d.add_object(dictionary! {
+                "S" => "JavaScript", "JS" => Object::string_literal("app.alert(1)"),
+            });
+            ("OpenAction", Object::Reference(a))
+        });
+        let buka_laman = dengan_katalog(|_| {
+            let a = dictionary! { "S" => "URI", "URI" => Object::string_literal("https://contoh.test") };
+            ("OpenAction", a.into())
+        });
+        let otomatis = dengan_katalog(|_| ("AA", dictionary! { "WC" => dictionary! {} }.into()));
+        let formulir = dengan_katalog(|_| {
+            (
+                "AcroForm",
+                dictionary! { "XFA" => Object::string_literal("x") }.into(),
+            )
+        });
+        for b in [&skrip, &buka_laman, &otomatis, &formulir] {
+            assert_eq!(periksa_pdf(b), Err(AKTIF));
+            assert!(bubuhkan(b, &data_cap_uji(0)).is_err());
+        }
+        let lampiran = dengan_katalog(|d| {
+            let isi = d.add_object(Stream::new(
+                dictionary! { "Type" => "EmbeddedFile" },
+                b"isi".to_vec(),
+            ));
+            let berkas = dictionary! {
+                "Type" => "Filespec", "F" => Object::string_literal("a.txt"),
+                "EF" => dictionary! { "F" => Object::Reference(isi) },
+            };
+            ("AF", vec![berkas.into()].into())
+        });
+        assert_eq!(periksa_pdf(&lampiran), Err(LAMPIRAN));
+        // Tanda tangan di dalam aliran objek tidak tampak pada pencarian byte mentah.
+        let ttd = dengan_katalog(|_| {
+            let isian = dictionary! { "FT" => "Sig", "V" => dictionary! { "Type" => "Sig" } };
+            (
+                "AcroForm",
+                dictionary! { "Fields" => vec![isian.into()] }.into(),
+            )
+        });
+        assert_eq!(periksa_pdf(&ttd), Err(BERTANDA));
+    }
+
+    #[test]
+    fn tujuan_awal_dan_tautan_biasa_diterima() {
+        // Pola yang ditulis pengolah kata: buka di halaman pertama, tautan web, huruf bernama AA.
+        let asal = dengan_katalog(|d| {
+            let hal = d.get_pages()[&1];
+            let tautan = dictionary! {
+                "Type" => "Annot", "Subtype" => "Link",
+                "A" => dictionary! { "S" => "URI", "URI" => Object::string_literal("https://contoh.test") },
+            };
+            let sumber = dictionary! { "Font" => dictionary! { "AA" => dictionary! {} } };
+            let isi = d.get_object_mut(hal).unwrap().as_dict_mut().unwrap();
+            isi.set("Annots", vec![tautan.into()]);
+            isi.set("Resources", sumber);
+            (
+                "OpenAction",
+                vec![Object::Reference(hal), "Fit".into()].into(),
+            )
+        });
+        assert_eq!(periksa_pdf(&asal), Ok(1));
+        assert!(bubuhkan(&asal, &data_cap_uji(1)).is_ok());
+    }
+
+    #[test]
+    fn berkas_terpotong_dan_sandi_kosong_ditolak() {
+        let asal = buat_pdf_uji(3, false, None, false);
+        assert!(periksa_pdf(&asal[..asal.len() * 2 / 3]).is_err());
+        let mut doc = Document::load_mem(&asal).unwrap();
+        doc.trailer.set(
+            "ID",
+            vec![
+                Object::string_literal("0123456789abcdef"),
+                Object::string_literal("0123456789abcdef"),
+            ],
+        );
+        let versi = lopdf::EncryptionVersion::V2 {
+            document: &doc,
+            owner_password: "uji",
+            user_password: "",
+            key_length: 128,
+            permissions: lopdf::Permissions::all(),
+        };
+        let keadaan = lopdf::EncryptionState::try_from(versi).unwrap();
+        doc.encrypt(&keadaan).unwrap();
+        let mut bytes = Vec::new();
+        doc.save_to(&mut bytes).unwrap();
+        assert_eq!(periksa_pdf(&bytes), Err("PDF terenkripsi tidak didukung."));
     }
 
     #[test]

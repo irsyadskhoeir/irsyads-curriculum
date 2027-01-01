@@ -19,6 +19,7 @@ nav [aria-current]:after{border-radius:3px;background:var(--primary);height:3px}
 /* Ilustrasi panggung */
 .hero{border-radius:30px;min-height:0;background:#0b1d35;box-shadow:0 20px 34px -22px #02193575,0 3px 5px #1221340b}
 .hero:before{display:none}
+.panorama:after{content:"";position:absolute;inset:0;background:url(/kurikulum/seni/butir.svg);opacity:.3;mix-blend-mode:soft-light}
 .panorama{position:absolute;inset:0 0 0 auto;width:75%;z-index:-1;background:url(/kurikulum/seni/fajar.svg) right bottom/100% 100% no-repeat;mask-image:linear-gradient(90deg,transparent 1%,#0002 11%,#000 46%)}
 .maskot{position:absolute;bottom:14%;left:33%;width:50%;height:auto;max-height:80%;object-fit:contain;object-position:bottom;filter:drop-shadow(4px 10px 7px #080c1d55);animation:terbit .85s cubic-bezier(.2,.65,.3,1) both}
 @keyframes terbit{from{opacity:0;translate:0 14px}}

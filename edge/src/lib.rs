@@ -15,6 +15,9 @@ mod cap;
 #[path = "../../shared/identity.rs"]
 mod identity;
 mod pengajuan;
+mod perpustakaan;
+#[path = "../../shared/pustaka.rs"]
+mod pustaka;
 #[path = "../../shared/rules.rs"]
 mod rules;
 mod store;
@@ -106,11 +109,9 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> worker::Result<Resp
     let Some(s) = path.strip_prefix("/kurikulum/") else {
         return Response::error("Tidak ditemukan", 404);
     };
+    // Buku ditolak di sini untuk semua metode, sebelum sesi atau R2 disentuh.
     if let Some(name) = s.strip_prefix("api/media/")
-        && (!name
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b))
-            || name.contains(".."))
+        && !pustaka::media_boleh(name)
     {
         return finish(Err(ABSENT));
     }
@@ -313,18 +314,18 @@ impl RuangTim {
                     .strip_suffix("/asal")
                     .and_then(|s| s.parse::<i64>().ok())
                 {
-                    return self.ttd_pdf(&user, id, false).await;
+                    return self.ttd_pdf(&user, &key, id, false).await;
                 }
                 if let Some(id) = rest
                     .strip_suffix("/akhir")
                     .and_then(|s| s.parse::<i64>().ok())
                 {
-                    return self.ttd_pdf(&user, id, true).await;
+                    return self.ttd_pdf(&user, &key, id, true).await;
                 }
             }
             return Err(ABSENT);
         }
-        if db.needs_seed()? {
+        if path != "api/pustaka" && !path.starts_with("api/pustaka/") && db.needs_seed()? {
             // Tanpa bahan awal, penanda impor tidak boleh tersimpan.
             let obj = self.env.bucket("BAHAN")?.get("seed.json").execute().await?;
             let obj = obj.ok_or(NO_SEED)?;
@@ -351,9 +352,16 @@ impl RuangTim {
             .strip_prefix("api/ajuan/")
             .and_then(|p| p.parse::<i64>().ok());
         if !write {
+            let buku = path
+                .strip_prefix("api/pustaka/")
+                .and_then(|p| p.strip_suffix("/baca"));
+            if let Some(buku) = buku {
+                return db.baca_buku(&user, buku, &self.env);
+            }
             let value = match path {
                 "api/board" => db.board(&user, since)?,
                 "api/ajuan" => db.daftar_ajuan(&user)?,
+                "api/pustaka" => db.katalog_buku(&user, &self.env)?,
                 _ if ajuan.is_some() => db.rincian_ajuan(&user, ajuan.unwrap_or_default())?,
                 _ if id.is_some_and(|n| path == format!("api/entries/{n}/history")) => {
                     db.history(id.ok_or(ABSENT)?)?
@@ -375,6 +383,7 @@ impl RuangTim {
                     "api/entries" => db.create(&user, body),
                     "api/ajuan" => db.buat_ajuan(&user, body),
                     "api/kontak" => db.ubah_kontak(&user, body),
+                    "api/pustaka" => db.atur_buku(&user, body),
                     _ if ajuan.is_some() => db.ubah_ajuan(&user, ajuan.unwrap_or_default(), body),
                     _ if id.is_some_and(|n| path == format!("api/entries/{n}")) => {
                         db.modify(&user, id.unwrap_or_default(), body)

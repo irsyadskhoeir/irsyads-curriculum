@@ -79,8 +79,13 @@ impl Board {
     }
 
     pub fn ttd_list(&self, u: &User) -> Result<Value> {
+        // Goresan dibuang di SQL (paling banyak enam penanda), jadi tidak ikut dimuat ke memori.
+        let semua = i64::from(u.manager() || u.head());
         let docs = self
-            .rows::<DokumenTtd>("SELECT data FROM ttd ORDER BY id DESC", vec![])?
+            .rows::<DokumenTtd>(
+                "SELECT json_remove(data,'$.penanda[0].goresan','$.penanda[1].goresan','$.penanda[2].goresan','$.penanda[3].goresan','$.penanda[4].goresan','$.penanda[5].goresan') AS data FROM ttd WHERE ?1=1 OR json_extract(data,'$.pembuat')=?2 OR EXISTS(SELECT 1 FROM json_each(ttd.data,'$.penanda') WHERE json_extract(value,'$.user_id')=?2) ORDER BY id DESC",
+                vec![semua.into(), u.id.into()],
+            )?
             .into_iter()
             .filter(|d| ttd_rules::boleh_lihat(u, d))
             .map(|d| ttd_rules::ringkas_untuk(&d, u))
@@ -180,6 +185,11 @@ fn bangun_cap_data(doc: &DokumenTtd, origin: &str) -> Result<CapData> {
         alamat_cek: format!("{origin}/kurikulum/cek/?k={}", doc.cek),
         penanda,
     })
+}
+
+/// Objek R2 tidak dihapus otomatis: kuncinya memakai SHA-256, jadi percobaan ulang memakai objek yang sama.
+fn catat_tanpa_rujukan(id: i64) {
+    worker::console_warn!("ttd {id}: objek R2 tersimpan, tetapi pencatatan dibatalkan");
 }
 
 async fn simpan_r2_jika_belum_ada(env: &Env, kunci: &str, bytes: Vec<u8>) -> Result<()> {
@@ -292,23 +302,31 @@ impl RuangTim {
                     worker::Error::RustError("Unggah berkas dibatalkan".into())
                 })
             })
-            .map_err(|_| reason.unwrap_or(UNAVAILABLE))?;
+            .map_err(|_| {
+                catat_tanpa_rujukan(id);
+                reason.unwrap_or(UNAVAILABLE)
+            })?;
         Ok(Response::from_json(&value)?)
     }
 
-    pub(crate) async fn ttd_pdf(&self, user: &User, id: i64, akhir: bool) -> Result<Response> {
+    pub(crate) async fn ttd_pdf(
+        &self,
+        user: &User,
+        key: &str,
+        id: i64,
+        akhir: bool,
+    ) -> Result<Response> {
         let storage = self.state.storage();
         let db = Board(storage.sql());
-        let doc = db.ttd_get_doc(id)?;
-        if !ttd_rules::boleh_lihat(user, &doc) {
-            return Err(ABSENT);
-        }
-        let berkas = if akhir {
-            doc.akhir.as_ref()
-        } else {
-            doc.asal.as_ref()
-        }
-        .ok_or(ABSENT)?;
+        let pilih = |u: &User| -> Result<(String, BerkasPdf)> {
+            let doc = db.ttd_get_doc(id)?;
+            if !ttd_rules::boleh_lihat(u, &doc) {
+                return Err(ABSENT);
+            }
+            let berkas = if akhir { doc.akhir } else { doc.asal }.ok_or(ABSENT)?;
+            Ok((doc.kode, berkas))
+        };
+        let (kode, berkas) = pilih(user)?;
         let obj = self
             .env
             .bucket("BAHAN")?
@@ -316,12 +334,20 @@ impl RuangTim {
             .execute()
             .await?
             .ok_or(ABSENT)?;
+        // Akun, izin, atau berkas dapat berubah selama menunggu R2. Periksa lagi sebelum mengirim isi.
+        let (fresh, _) = db.active(key)?.ok_or(UNAUTH)?;
+        if fresh.id != user.id || fresh.revision != user.revision || fresh.must_change {
+            return Err(UNAUTH);
+        }
+        if pilih(&fresh)?.1.kunci_r2 != berkas.kunci_r2 {
+            return Err(CONFLICT);
+        }
         let mut resp = Response::from_stream(obj.body().ok_or(ABSENT)?.stream()?)?;
         let label = if akhir { "akhir" } else { "asal" };
         resp.headers_mut().set("Content-Type", "application/pdf")?;
         resp.headers_mut().set(
             "Content-Disposition",
-            &format!("inline; filename=\"{}-{label}.pdf\"", doc.kode),
+            &format!("inline; filename=\"{kode}-{label}.pdf\""),
         )?;
         Ok(resp)
     }
@@ -455,7 +481,8 @@ impl RuangTim {
                     if doc.revisi != revisi_awal {
                         return Err(CONFLICT);
                     }
-                    let waktu = db.now()?;
+                    // Sama dengan waktu yang sudah tercetak di lembar pengesahan.
+                    let waktu = waktu_sim;
                     let hasil =
                         ttd_rules::terapkan_aksi(&db, &fresh, &mut doc, aksi_req.clone(), waktu)?;
                     if !hasil.perlu_cap {
@@ -490,7 +517,10 @@ impl RuangTim {
                     worker::Error::RustError("Pengesahan TTD dibatalkan".into())
                 })
             })
-            .map_err(|_| reason.unwrap_or(UNAVAILABLE))?;
+            .map_err(|_| {
+                catat_tanpa_rujukan(id);
+                reason.unwrap_or(UNAVAILABLE)
+            })?;
         Ok(Response::from_json(&value)?)
     }
 }

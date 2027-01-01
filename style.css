@@ -112,7 +112,7 @@ select{max-width:100%}
 .hasil{margin-bottom:18px}
 .hasilitem small{display:flex;align-items:center;font-weight:600;color:var(--primary)}
 .hasilitem small svg{margin-left:auto}
-.hasilitem h3,.jilid h3{margin:12px 0 6px}
+.hasilitem h3{margin:12px 0 6px}
 .hasilitem p{font-size:14px}
 .langkah{padding-inline:58px 24px}
 .langkah li{padding:17px 8px}
@@ -122,13 +122,6 @@ select{max-width:100%}
 .call,.pintumasuk{margin:24px 0;background:var(--soft)}
 .call h3,.panel h2,.panel p{margin-bottom:12px}
 .call a{margin-right:7px}
-.jilid{display:flex;gap:19px;align-items:center}
-.sampul{width:84px;flex:none;height:128px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#ffe2b5;background:#173957;border-radius:4px 9px 9px 4px;border-left:6px double #ffffff50;box-shadow:0 5px 10px #0002,inset 0 -5px #0003}
-.j1 .sampul,.j4 .sampul{background:#225550}
-.j2 .sampul,.j5 .sampul{background:#804533}
-.sampul strong{font:400 35px var(--font-serif)}
-.jilid h3{font-size:17px;margin:4px 0 12px}
-.jilid .btn,.jilid .garis{padding:7px 10px;font-size:13px}
 @keyframes masuk{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 @media(max-width:1120px){
  .hero{background-size:72% auto;background-position:right bottom;background-size:auto 100%;background-position:left 16vw bottom}
@@ -366,3 +359,59 @@ output{display:block;padding:12px;background:var(--surface);font-family:monospac
 .kabari,.putusan{margin-top:18px}
 .tersimpan{background:var(--soft)}
 @media print{.kepala,footer,.toolbar,.balik,.aksi,.kabari,.putusan,.tersimpan,.lewati{display:none!important}.detail{display:block}.panel{box-shadow:none;break-inside:avoid}}
+@font-face{font-family:Amiri;src:url(/kurikulum/fonts/amiri.ttf) format("truetype");font-display:swap;font-weight:400}
+.pus-cari label,.lay-head label{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--muted);transition:border-color .3s}
+.pus-cari label:focus-within,.lay-head label:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.pus-cari input,.lay-head input{min-width:0;flex:1;background:none;border:0;padding:0;color:var(--ink);font-size:16px;outline:none}
+.pus-cari input::placeholder,.lay-head input::placeholder{color:var(--muted)}
+/* Direktori layanan akademik dan gerak navigasi */
+.layanan{margin-top:26px;padding-block:16px;border-block:1px solid var(--line)}
+.lay-head,.lay-head button,.lay-cepat,.lay-isi a{display:flex;align-items:center;gap:12px}
+.lay-head{gap:clamp(14px,3vw,44px)}
+.lay-head label{margin-left:auto}
+.lay-head kbd{color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font:600 11px var(--font-sans)}
+.lay-head svg,.lay-isi svg{width:20px;height:20px}
+.lay-head button{font:600 18px var(--font-sans);min-height:44px}
+.lay-head button svg:last-child{width:16px;transition:transform .3s}
+.lay-head button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.lay-cepat{gap:24px;font-size:14px;color:var(--primary);font-weight:600}
+.lay-cepat a{padding-block:12px}
+.lay-cepat a:hover{text-decoration:underline;text-underline-offset:5px}
+#lay-daftar{padding-block:16px 10px;animation:terbit .4s both}
+#lay-daftar>p{color:var(--muted);font-size:14px}
+.lay-isi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px;margin-top:22px}
+.lay-isi h3{font:600 22px var(--font-serif);margin-bottom:14px}
+.lay-isi a{justify-content:space-between;min-height:44px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.lay-isi a>svg{width:16px;transition:transform .25s}
+.lay-isi a>span{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px}
+.lay-isi small{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
+.lay-isi small svg{width:13px;height:13px}
+.lay-isi a:is(:hover,:focus-visible)>svg{transform:translateX(5px)}
+@media(max-width:960px){.lay-cepat{display:none}.lay-isi{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:690px){.lay-head{align-items:stretch;flex-direction:column;gap:8px}.lay-head label{margin:0}.lay-head button svg:last-child{margin-left:auto}.lay-isi{grid-template-columns:1fr}.lay-head kbd{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ body,.kepala,.pintuitem,.pus-kartu,.pus-cari label,.lay-head label,footer{transition:background-color .42s,border-color .42s,color .36s,transform .35s,box-shadow .35s}
+ .tema svg{animation:ganti-tema .42s ease-out}
+ .kepala nav [aria-current]:after{animation:jalur-aktif .54s both;transform-origin:left}
+ .kepala nav a:hover{transform:translateY(-2px)}
+ .lay-isi>div{animation:terbit .45s backwards}
+ .lay-isi>div:nth-child(2){animation-delay:65ms}
+ .lay-isi>div:nth-child(3){animation-delay:130ms}
+ @keyframes jalur-aktif{from{transform:scaleX(0)}}
+ @keyframes ganti-tema{from{transform:rotate(-70deg) scale(.65);opacity:0}}
+}
+@media print{.layanan{display:none}}
+
+/* Jeda untuk gerak yang terus berjalan */
+.putar{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff4;border-radius:50%;background:#0b1d35a6;color:#fffaf0}
+.putar:hover{background:#fffaf0;color:#0b1d35}
+.putar svg{width:16px;height:16px;fill:currentColor}
+.jeda *,.jeda *:before,.jeda *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.putar{display:none}}
+@media print{.putar{display:none}}
+/* Selama aplikasi dimuat, ikuti tema perangkat dan tampilkan lambang madrasah. */
+@media(prefers-color-scheme:dark){html:not([data-theme]){--bg:#09172b;--surface:#102640;color-scheme:dark}}
+body:not(:has(>:not(noscript,script)))::before{content:"";position:fixed;inset:0;margin:auto;width:72px;height:72px;background:url(/kurikulum/seni/icn.png) center/contain no-repeat;clip-path:polygon(50% 9%,63% 22%,78% 22%,78% 37%,91% 50%,78% 63%,78% 78%,63% 78%,50% 91%,37% 78%,22% 78%,22% 63%,9% 50%,22% 37%,22% 22%,37% 22%);animation:muat-masuk .5s .25s both,muat-denyut 1.8s .75s ease-in-out infinite alternate}
+@keyframes muat-masuk{from{opacity:0}}
+@keyframes muat-denyut{to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){body:not(:has(>:not(noscript,script)))::before{animation:none}}

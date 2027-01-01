@@ -625,6 +625,37 @@ pub fn detail_untuk(doc: &DokumenTtd, logs: &[LogTtd], u: &User) -> Value {
     })
 }
 
+/// Jabatan diketik bebas dan dapat memuat nama orang. Halaman periksa hanya memakai label umum ini.
+pub fn jabatan_umum(jabatan: &str) -> &'static str {
+    let j = jabatan.to_lowercase();
+    [
+        (
+            &["wakil kepala", "wakakur", "waka "][..],
+            "Wakil Kepala Madrasah",
+        ),
+        (
+            &["kepala madrasah", "kepala sekolah", "kamad"],
+            "Kepala Madrasah",
+        ),
+        (&["tata usaha"], "Tata Usaha"),
+        (
+            &["kepala laboratorium", "kepala lab"],
+            "Kepala Laboratorium",
+        ),
+        (&["koordinator"], "Koordinator"),
+        (&["wali kelas"], "Wali Kelas"),
+        (&["bendahara"], "Bendahara"),
+        (&["sekretaris"], "Sekretaris"),
+        (&["ketua"], "Ketua"),
+        (&["komite"], "Komite Madrasah"),
+        (&["pengawas"], "Pengawas"),
+        (&["guru"], "Guru"),
+    ]
+    .into_iter()
+    .find(|(kata, _)| kata.iter().any(|k| j.contains(k)))
+    .map_or("Penanda tangan", |(_, label)| label)
+}
+
 /// Jawaban publik tanpa sesi untuk `/kurikulum/cek/?k=<kode>`.
 /// Hanya memuat kode dokumen, status, SHA-256 asal dan akhir, serta jabatan dan waktu tanda tangan.
 pub fn tampilan_cek(doc: &DokumenTtd) -> Value {
@@ -635,7 +666,7 @@ pub fn tampilan_cek(doc: &DokumenTtd) -> Value {
         "sha256_akhir": doc.akhir.as_ref().map(|b| &b.sha256),
         "penanda": doc.penanda.iter().map(|p| json!({
             "urutan": p.urutan,
-            "jabatan": p.jabatan,
+            "jabatan": jabatan_umum(&p.jabatan),
             "status": p.status,
             "waktu": p.waktu,
         })).collect::<Vec<_>>(),
@@ -1091,7 +1122,7 @@ mod tests {
         assert!(cek.get("pembuat_nama").is_none());
         assert!(cek["penanda"][0].get("nama").is_none());
         assert!(cek["penanda"][0].get("user_id").is_none());
-        assert_eq!(cek["penanda"][0]["jabatan"], "Wakil Kepala Kurikulum");
+        assert_eq!(cek["penanda"][0]["jabatan"], "Wakil Kepala Madrasah");
     }
 
     #[test]
@@ -1134,5 +1165,30 @@ mod tests {
         // Mengubah isi log harus merusak verifikasi rantai
         logs[0].catatan = "diubah".into();
         assert!(!verifikasi_rantai_log(&logs));
+    }
+
+    #[test]
+    fn halaman_periksa_tidak_memuat_data_pribadi() {
+        let db = db_uji();
+        let mut doc = buat_dua_penanda(&db);
+        doc.penanda[0].jabatan = "Wakil Kepala Kurikulum Bapak Contoh".into();
+        doc.penanda[1].jabatan = "Contoh Nama Orang".into();
+        doc.penanda[0].goresan = Some(goresan_sah());
+        let cek = tampilan_cek(&doc);
+        assert_eq!(cek["penanda"][0]["jabatan"], "Wakil Kepala Madrasah");
+        assert_eq!(cek["penanda"][1]["jabatan"], "Penanda tangan");
+        let teks = cek.to_string();
+        for rahasia in [
+            "Contoh",
+            "Jabatan Uji",
+            "Surat Keputusan",
+            "AJ-0007",
+            "user_id",
+            "garis",
+            "ttd/",
+            "kunci",
+        ] {
+            assert!(!teks.contains(rahasia), "{rahasia}");
+        }
     }
 }

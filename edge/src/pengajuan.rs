@@ -6,6 +6,13 @@ impl Board {
     fn waktu(&self) -> Result<i64> {
         self.number("SELECT unixepoch() AS n", vec![])
     }
+    /// Nama dan peran tanpa nama pengguna.
+    pub fn orang(&self) -> Result<Vec<Value>> {
+        self.rows(
+            "SELECT json_object('id',id,'name',json_extract(data,'$.name'),'role',json_extract(data,'$.role'),'active',json(CASE json_extract(data,'$.active') WHEN 1 THEN 'true' ELSE 'false' END)) AS data FROM people ORDER BY json_extract(data,'$.name')",
+            vec![],
+        )
+    }
     pub fn daftar_ajuan(&self, u: &User) -> Result<Value> {
         let daftar = self
             .rows::<Ajuan>("SELECT data FROM ajuan ORDER BY id DESC LIMIT 1000", vec![])?
@@ -13,10 +20,7 @@ impl Board {
             .filter(|a| ajuan::boleh_lihat(u, a))
             .map(|a| ajuan::baris(u, a))
             .collect::<Vec<_>>();
-        let orang = self.rows::<Value>(
-            "SELECT json_object('id',id,'name',json_extract(data,'$.name'),'role',json_extract(data,'$.role'),'active',json(CASE json_extract(data,'$.active') WHEN 1 THEN 'true' ELSE 'false' END)) AS data FROM people ORDER BY json_extract(data,'$.name')",
-            vec![],
-        )?;
+        let orang = self.orang()?;
         let kontak = self
             .rows::<Kontak>("SELECT data FROM setelan WHERE id=1", vec![])?
             .pop()

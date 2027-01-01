@@ -395,6 +395,9 @@ pub async fn manage(
             }
             _ => return Err(bad("Tindakan akun tidak dikenal.")),
         };
+        if role != u.role || active != u.active {
+            perpustakaan::cabut_akses_buku(db,a,id)?;
+        }
         let (temp, ph) = pair.unzip();
         db.execute("UPDATE users SET name=?,role=?,active=?,passhash=COALESCE(?,passhash),must_change=CASE WHEN ? THEN 1 ELSE must_change END,revision=revision+1,updated=CASE WHEN ? THEN unixepoch() ELSE updated END WHERE id=?", params![name, role, active, ph, temp.is_some(), temp.is_some(), id])?;
         db.execute("DELETE FROM sessions WHERE user_id=?", [id])?;

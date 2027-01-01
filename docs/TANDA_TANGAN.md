@@ -1,6 +1,6 @@
 # Rancangan tanda tangan dokumen lewat web
 
-Status: usulan. Rancangan: Claude. Pelaksana: Antigravity. Peninjau: Claude dan GPT.
+Rancangan: Claude. Pelaksana: Antigravity. Peninjau: Claude dan GPT.
 
 ## Tujuan
 
@@ -13,7 +13,7 @@ Ini **tanda tangan elektronik internal madrasah, bukan tanda tangan tersertifika
 `Draf` → `Menunggu` → `Selesai`. Jalan lain: `Ditolak` (oleh penanda tangan, wajib beralasan) dan `Dibatalkan` (oleh pembuat, hanya sebelum `Selesai`).
 
 1. **Buat.** Judul (3–160 huruf), jenis, rujukan ajuan opsional (misalnya `AJ-0007`), dan 1–6 penanda tangan berurutan. Setiap penanda: id akun aktif dan sebutan jabatan (2–80 huruf). Satu akun hanya sekali.
-2. **Unggah PDF**, paling besar 5 MB, diawali `%PDF-`, tidak terenkripsi, belum bertanda tangan digital, paling banyak 60 halaman. Server menghitung SHA-256. Berkas hanya dapat diganti selama `Draf`.
+2. **Unggah PDF**, paling besar 5 MB, diawali `%PDF-`, tidak terenkripsi (termasuk sandi kosong), tidak terpotong, belum bertanda tangan digital, paling banyak 60 halaman. PDF berisi skrip, tindakan otomatis, formulir XFA, lampiran, atau media ditolak. Tautan biasa dan gambar pindaian diterima. Server menghitung SHA-256. Berkas hanya dapat diganti selama `Draf`.
 3. **Kirim.** Isi dan berkas terkunci. Giliran jatuh ke penanda pertama.
 4. **Tanda tangan.** Hanya akun yang mendapat giliran. Kirim: `revision`, `sha256` dokumen yang dibaca, `password` (diperiksa ulang di server lewat `check_password`), `setuju: true`, `goresan`, dan `letak`. Server menolak bila revisi atau hash berbeda.
 5. **Selesai.** Setelah tanda tangan terakhir, server membuat PDF akhir, menghitung SHA-256-nya, dan menyimpannya di R2.
@@ -32,7 +32,7 @@ Halaman A4 di akhir PDF: judul, kode, SHA-256 dokumen asal, tabel penanda (nama,
 
 ## Pemeriksaan umum
 
-`/kurikulum/cek/?k=<kode>` tanpa masuk. Kode 32 heksadesimal acak. Jawaban hanya memuat: kode dokumen, status, SHA-256 asal dan akhir, serta daftar jabatan dan waktu tanda tangan. **Tidak memuat judul, nama orang, isi, atau tautan berkas.** Pengunjung dapat memilih PDF di perangkatnya; SHA-256 dihitung di browser dan berkas tidak diunggah.
+`/kurikulum/cek/?k=<kode>` tanpa masuk. Kode 32 heksadesimal acak. Jawaban hanya memuat: kode dokumen, status, SHA-256 asal dan akhir, serta daftar jabatan dan waktu tanda tangan. Jabatan diketik bebas, jadi halaman ini hanya memakai label umum seperti "Kepala Madrasah" atau "Penanda tangan". **Tidak memuat judul, nama orang, isi, atau tautan berkas.** Pengunjung dapat memilih PDF di perangkatnya; SHA-256 dihitung di browser dan berkas tidak diunggah.
 
 ## API
 
@@ -55,7 +55,9 @@ Yang boleh melihat dokumen: pembuat, para penanda, `kepala`, `wakakur`, dan `adm
 - SQLite Durable Object, tabel baru saja: `ttd(id, kode UNIQUE, cek UNIQUE, data)` dan `ttd_log(id, ttd, data)`. Pakai `CREATE TABLE IF NOT EXISTS`. Jangan mengubah atau menghapus tabel lama. Tidak ada kelas Durable Object atau migrasi baru.
 - Setiap baris log memuat hash baris sebelumnya, sehingga perubahan jejak dapat ketahuan. Kata sandi, goresan, dan isi dokumen tidak masuk log.
 - R2 lewat binding `BAHAN`: `ttd/{id}/asal-<sha256>.pdf` dan `ttd/{id}/akhir-<sha256>.pdf`. Objek lama tidak ditimpa.
-- Baca dan tulis R2 bersifat asinkron. Setelah menunggu R2, periksa ulang sesi, revisi, dan giliran sebelum menulis SQLite, seperti pola di `handle`.
+- Baca dan tulis R2 bersifat asinkron. Setelah menunggu R2, periksa ulang sesi, revisi, dan giliran sebelum menulis SQLite. Sebelum mengirim PDF, periksa ulang akun, izin, dan berkas yang berlaku.
+- Objek R2 yang tersimpan tetapi gagal dicatat tidak dihapus otomatis. Kuncinya memakai SHA-256, jadi percobaan ulang memakai objek yang sama.
+- Daftar dokumen disaring di SQL dan tidak memuat goresan. Waktu tanda tangan terakhir di PDF sama dengan waktu di basis data.
 
 ## Berkas
 

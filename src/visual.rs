@@ -15,6 +15,11 @@ pub fn ikon(nama: &str) -> impl IntoView {
  "right"=>"M4 12h16m-7-7 7 7-7 7",
  "left"=>"M20 12H4m7-7-7 7 7 7",
  "lock"=>"M5 10h14v11H5Zm3 0V7a4 4 0 1 1 8 0v3m-4 4v3",
+ "grid"=>"M3 3h7v7H3ZM14 3h7v7h-7ZM14 14h7v7h-7ZM3 14h7v7H3Z",
+ "list"=>"M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13",
+ "down"=>"m6 9 6 6 6-6",
+ "prev"=>"m15 6-6 6 6 6",
+ "next"=>"m9 6 6 6-6 6",
  "download"=>"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
  _=>"M5 19 19 5M5 5h14v14",
  };
@@ -41,5 +46,24 @@ pub fn kepala(kecil: &str, judul: &str, isi: &str) -> impl IntoView {
             <h1>{judul.to_owned()}</h1>
             <p>{isi.to_owned()}</p>
         </div>
+    }
+}
+/// Tombol jeda untuk gerak yang terus berjalan di sebuah panel. Induknya memakai kelas `jeda`.
+pub fn jeda(diam: RwSignal<bool>) -> impl IntoView {
+    view! {
+        <button
+            class="putar"
+            type="button"
+            aria-pressed=move || diam.get().to_string()
+            aria-label="Jeda animasi"
+            title=move || if diam.get() { "Lanjutkan animasi" } else { "Jeda animasi" }
+            on:click=move |_| diam.update(|x| *x = !*x)
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d=move || {
+                    if diam.get() { "M6 4L20 12L6 20Z" } else { "M5 4H10V20H5ZM14 4H19V20H14Z" }
+                } />
+            </svg>
+        </button>
     }
 }

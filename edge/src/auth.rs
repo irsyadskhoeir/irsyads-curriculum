@@ -287,6 +287,8 @@ impl Board {
             if b["revision"].as_i64() != Some(u.revision) {
                 return Err(CONFLICT);
             }
+            let peran_lama = u.role.clone();
+            let aktif_lama = u.active;
             let label = match action {
                 "edit" => {
                     u.name = name.into();
@@ -309,6 +311,9 @@ impl Board {
                 }
                 _ => return Err(FORBID),
             };
+            if u.role != peran_lama || u.active != aktif_lama {
+                self.cabut_akses_buku(admin, id)?;
+            }
             u.revision += 1;
             self.0.exec(
                 "UPDATE people SET data=? WHERE id=?",

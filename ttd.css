@@ -12,7 +12,7 @@
 .ttd-penanda-item{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
 .ttd-penanda-item:first-of-type{border-top:0;padding-top:0}
 .ttd-urutan-btn{display:flex;gap:6px;flex-wrap:wrap}
-.ttd-urutan-btn .garis{padding:6px 10px;min-height:36px;font-size:12px}
+.ttd-urutan-btn .garis{padding:6px 10px;min-height:40px;font-size:12px}
 .ttd-berkas-info,.ttd-berkas-akhir,.ttd-unggah{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .ttd-berkas-info:first-of-type{margin-top:0;padding-top:0;border-top:0}
 .ttd-berkas-akhir{background:var(--soft);padding:16px;border-radius:14px;border:1px solid var(--line)}

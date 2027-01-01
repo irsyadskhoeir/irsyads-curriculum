@@ -557,6 +557,7 @@ fn baris_input_penanda(
                         placeholder="Misalnya, Wakil Kepala Kurikulum"
                         on:input=move |ev| b.jabatan.set(event_target_value(&ev))
                     />
+                    <small>"Halaman periksa umum hanya menampilkan jabatan dalam bentuk umum."</small>
                 </label>
             </div>
         </div>

@@ -345,7 +345,12 @@ fn borang(d: &Value, j: &Value, lama: Option<&Value>) -> AnyView {
             None => aksi.kirim("ajuan", json!({"jenis":kunci,"isi":isian}), HASIL),
         }
     };
-    let nilai = |k: &Value| lama.map_or_else(String::new, |a| teks(&a["isi"][teks(&k["kunci"])]));
+    let nilai = |k: &Value| {
+        lama.map_or_else(
+            || param(&teks(&k["kunci"])),
+            |a| teks(&a["isi"][teks(&k["kunci"])]),
+        )
+    };
     view! {
         <a class="balik" href=balik.clone()>{ikon("left")}"Kembali"</a>
         {kepala(&teks(&j["kelompok"]), &teks(&j["nama"]), &teks(&j["ringkas"]))}
