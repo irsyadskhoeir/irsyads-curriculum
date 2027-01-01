@@ -134,3 +134,12 @@ img.segel{object-fit:contain;background:var(--surface);padding:18%}
 }
 @media(max-width:360px){.kepala .btn{padding-inline:8px}.merek .lambang{width:36px;height:36px}.merek{font-size:19px}.merek b{font-size:7px}}
 @media print{.hero,.biografi{print-color-adjust:exact}}
+
+/* Enam pintu layanan, termasuk jadwal dan matriks. */
+.jadwal.pintuitem{--cor:#4ebcaa}.matriks.pintuitem{--cor:#93a8ed}
+@media(min-width:901px){.pintu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1160px){
+ .kepala nav{gap:clamp(9px,1.15vw,14px)}.kepala nav a{font-size:13px;white-space:nowrap}
+ .kepala .wrap{gap:9px}.kepala .btn{padding-inline:11px}
+}
+@media(min-width:901px) and (max-width:978px){.kepala .tim svg{display:none}.kepala .merek .pena{display:none}}

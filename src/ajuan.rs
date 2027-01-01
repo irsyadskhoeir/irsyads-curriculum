@@ -109,8 +109,29 @@ fn kartu(d: &Value, a: &Value) -> (String, AnyView) {
     };
     (cari, baris.into_any())
 }
+// Hanya menyaring riwayat Ruang tim yang telah diizinkan server untuk akun aktif.
+fn riwayat(kunci: &str) -> Option<(&'static str, &'static [&'static str])> {
+    match kunci {
+        "jadwal" => Some((
+            "Izin dan perubahan jam",
+            &["izin-guru", "tukar-jam", "ubah-jadwal"],
+        )),
+        "piket" => Some(("Catatan piket", &["piket"])),
+        "jurnal" => Some(("Jurnal mengajar", &["jurnal"])),
+        "klinik" => Some(("Klinik pembelajaran", &["klinik"])),
+        _ => None,
+    }
+}
+fn riwayat_tampil(d: &Value, kunci: &str) -> (Option<&'static str>, Vec<Value>) {
+    let lingkup = riwayat(kunci);
+    let mut semua = baris(&d["ajuan"]);
+    if let Some((_, jenis)) = lingkup {
+        semua.retain(|a| a["jenis"].as_str().is_some_and(|j| jenis.contains(&j)));
+    }
+    (lingkup.map(|(nama, _)| nama), semua)
+}
 fn daftar(d: &Value) -> AnyView {
-    let semua = baris(&d["ajuan"]);
+    let (lingkup, semua) = riwayat_tampil(d, &param("riwayat"));
     let saya = user()["id"].clone();
     let milik = |a: &&Value| a["pengaju"] == saya;
     let hitung = [
@@ -118,7 +139,11 @@ fn daftar(d: &Value) -> AnyView {
         semua.iter().filter(milik).count(),
         semua.len(),
     ];
-    let pilihan = RwSignal::new(usize::from(hitung[0] == 0));
+    let pilihan = RwSignal::new(if lingkup.is_some() {
+        2
+    } else {
+        usize::from(hitung[0] == 0)
+    });
     let cari = RwSignal::new(String::new());
     let admin = user()["role"] == "admin";
     let d = StoredValue::new(d.clone());
@@ -169,6 +194,14 @@ fn daftar(d: &Value) -> AnyView {
                 })}
         </div>
         <section class="panel daftar">
+            {lingkup.map(|judul|view!{
+                <div class="aksi">
+                    <h2>{judul}</h2>
+                    <a class="garis" href=AJUAN>"Semua jenis ajuan"</a>
+                    <a class="garis" href=crate::Halaman::Jadwal.jalur()>"Jadwal mengajar"</a>
+                </div>
+                <p>"Riwayat mencakup data Ruang tim yang dapat dilihat akun Anda."</p>
+            })}
             <div class="filter">
                 {["Perlu keputusan saya", "Kiriman saya", "Semua"]
                     .into_iter()
@@ -662,4 +695,19 @@ fn kontak(k: &Value) -> AnyView {
         </form>
     }
     .into_any()
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn riwayat_menyaring_jenis_dari_data_akun() {
+        let data = json!({"ajuan":[{"jenis":"izin-guru"},{"jenis":"tukar-jam"},{"jenis":"jurnal"},{"jenis":"piket"}]});
+        assert_eq!(riwayat_tampil(&data, "jadwal").1.len(), 2);
+        assert_eq!(
+            riwayat_tampil(&data, "jurnal").1,
+            vec![json!({"jenis":"jurnal"})]
+        );
+        assert_eq!(riwayat_tampil(&data, "klinik").1, Vec::<Value>::new());
+        assert_eq!(riwayat_tampil(&data, "").1.len(), 4);
+    }
 }

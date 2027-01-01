@@ -10,7 +10,9 @@ Situs lama di `https://curriculum.irsyads.com` masih HTML dan JavaScript. Halama
 - [x] Halaman sunting
 - [ ] Kalender lama (`kalender.html`) diarahkan ke kalender baru, menunggu keputusan pemilik
 - [ ] Beranda (`index.html`)
-- [ ] Jadwal mengajar (`jadwal.html`), tanpa nama guru
+- [x] Jadwal mengajar kelas X, tampilan harian dan mingguan tanpa nama guru
+- [x] Matriks pengampu, beban JP, tugas piket, dan simulasi tukar jam
+- [x] Rutinitas asrama dan jam klinik, lihat [cakupan migrasi](MIGRASI_JADWAL.md)
 - [ ] Dokumen kurikulum (`kom.html`, `buku-kurikulum.html`)
 - [ ] Struktur dan KKTP (`struktur.html`)
 - [ ] Kokurikuler (`kokurikuler.html`)
@@ -20,9 +22,9 @@ Situs lama di `https://curriculum.irsyads.com` masih HTML dan JavaScript. Halama
 
 Jangan mulai sebelum pemilik menetapkan aturan akses dan server.
 
-- [ ] Klinik pembelajaran (`klinik.html`)
+- [ ] Klinik pembelajaran lengkap (`klinik.html`). Jadwal dan pengisian awal Ajuan tersedia. Kapasitas dan rekam layanan lama belum dipindahkan.
 - [ ] Info murid dan data murid (`info-murid.html`, `murid.html`)
-- [ ] Presensi dan jurnal (`presensi.html`)
+- [ ] Presensi dan jurnal (`presensi.html`). Jurnal, piket dan izin Ruang tim dapat dibuka dari jadwal. Presensi per murid dan riwayat portal lama belum dipindahkan.
 - [ ] Perkembangan murid (`karakter.html`)
 - [ ] Rapor dan leger (`rapor.html`)
 - [ ] Asesmen dan bank soal (`asesmen.html`)
