@@ -28,6 +28,7 @@ Setiap perubahan tersimpan di riwayat. Tidak seorang pun dapat memutus ajuannya 
 | Telaah soal | SOP 23 | Penelaah yang dipilih |
 | Pengesahan perangkat ajar | SOP 02 | Wakakur, lalu Kepala Madrasah |
 | Permintaan tanda tangan | – | Penanda tangan yang dipilih |
+| Izin membaca buku pustaka | – | Wakakur; admin menetapkan izinnya secara terpisah |
 | Permohonan surat | – | Wakakur, lalu Kepala Madrasah |
 | Kegiatan luar kelas atau kokurikuler | SOP 13 | Wakakur, lalu Kepala Madrasah |
 | Serah terima tugas | SOP 46 | Penerima bersedia, lalu Wakakur |

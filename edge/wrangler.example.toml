@@ -1,3 +1,4 @@
+# Secret opsional: GDRIVE_BUKU_01 sampai GDRIVE_BUKU_06 dan GDRIVE_BUKU_GABUNGAN (docs/PUSTAKA_PRIVAT.md).
 # Bandingkan dahulu dengan konfigurasi lokal pemilik. Rahasia tidak ditulis di sini.
 name = "irsyadskhoeir-curriculum-rust"
 main = "build/index.js"

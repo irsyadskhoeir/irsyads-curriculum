@@ -112,7 +112,7 @@ select{max-width:100%}
 .hasil{margin-bottom:18px}
 .hasilitem small{display:flex;align-items:center;font-weight:600;color:var(--primary)}
 .hasilitem small svg{margin-left:auto}
-.hasilitem h3,.jilid h3{margin:12px 0 6px}
+.hasilitem h3{margin:12px 0 6px}
 .hasilitem p{font-size:14px}
 .langkah{padding-inline:58px 24px}
 .langkah li{padding:17px 8px}
@@ -122,13 +122,6 @@ select{max-width:100%}
 .call,.pintumasuk{margin:24px 0;background:var(--soft)}
 .call h3,.panel h2,.panel p{margin-bottom:12px}
 .call a{margin-right:7px}
-.jilid{display:flex;gap:19px;align-items:center}
-.sampul{width:84px;flex:none;height:128px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#ffe2b5;background:#173957;border-radius:4px 9px 9px 4px;border-left:6px double #ffffff50;box-shadow:0 5px 10px #0002,inset 0 -5px #0003}
-.j1 .sampul,.j4 .sampul{background:#225550}
-.j2 .sampul,.j5 .sampul{background:#804533}
-.sampul strong{font:400 35px var(--font-serif)}
-.jilid h3{font-size:17px;margin:4px 0 12px}
-.jilid .btn,.jilid .garis{padding:7px 10px;font-size:13px}
 @keyframes masuk{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 @media(max-width:1120px){
  .hero{background-size:72% auto;background-position:right bottom;background-size:auto 100%;background-position:left 16vw bottom}

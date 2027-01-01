@@ -9,7 +9,7 @@ use axum::{
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use std::{env, fs, path::PathBuf, sync::Arc, time::Duration};
+use std::{collections::HashMap, env, fs, path::PathBuf, sync::Arc, time::Duration};
 use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 #[path = "../../shared/ajuan.rs"]
@@ -17,6 +17,9 @@ mod ajuan;
 mod auth;
 mod entries;
 mod pengajuan;
+mod perpustakaan;
+#[path = "../../shared/pustaka.rs"]
+mod pustaka;
 use auth::Session;
 use identity::User;
 #[path = "../../shared/identity.rs"]
@@ -29,6 +32,8 @@ struct App {
     path: Arc<PathBuf>,
     hashes: Arc<Semaphore>,
     secure: bool,
+    /// ID Google Drive per nama konfigurasi. Tidak pernah dikirim sebagai data.
+    drive: Arc<HashMap<String, String>>,
 }
 #[derive(Debug)]
 struct ErrMsg(StatusCode, &'static str);
@@ -133,6 +138,13 @@ async fn guard(State(app): State<App>, mut req: Request, next: Next) -> Result<R
     {
         return Err(FORBID);
     }
+    // Buku ditolak untuk semua metode, meski berkasnya masih ada di direktori privat.
+    if path
+        .strip_prefix("/api/media/")
+        .is_some_and(|nama| !pustaka::media_boleh(nama))
+    {
+        return Err(ABSENT);
+    }
     if path == "/api/login" {
         return Ok(next.run(req).await);
     }
@@ -215,6 +227,11 @@ fn router(app: App, dir: PathBuf, private: PathBuf) -> Router {
             get(pengajuan::rincian).post(pengajuan::ubah),
         )
         .route("/api/kontak", post(pengajuan::kontak))
+        .route(
+            "/api/pustaka",
+            get(perpustakaan::katalog).post(perpustakaan::atur),
+        )
+        .route("/api/pustaka/{buku}/baca", get(perpustakaan::baca))
         .nest_service("/api/media", ServeDir::new(private.join("media")))
         .layer(DefaultBodyLimit::max(48 * 1024))
         .layer(middleware::from_fn_with_state(app.clone(), guard))
@@ -329,6 +346,12 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                 path: Arc::new(path),
                 hashes: Arc::new(Semaphore::new(4)),
                 secure: !local,
+                drive: Arc::new(
+                    pustaka::BUKU
+                        .iter()
+                        .filter_map(|(_, nama)| Some(((*nama).into(), env::var(nama).ok()?)))
+                        .collect(),
+                ),
             },
             dir,
             private,

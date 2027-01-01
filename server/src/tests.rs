@@ -102,12 +102,18 @@ fn aplikasi() -> (Folder, Router, String) {
     let pass = fs::read_to_string(key).unwrap();
     let media = dir.0.join("private/media");
     fs::create_dir_all(&media).unwrap();
-    fs::write(media.join("sop.json"), "{}").unwrap();
+    for nama in ["sop.json", "F-01.pdf", "buku-1.pdf", "buku.pdf"] {
+        fs::write(media.join(nama), "{}").unwrap();
+    }
     let app = router(
         App {
             path: Arc::new(path),
             hashes: Arc::new(Semaphore::new(2)),
             secure: true,
+            drive: Arc::new(HashMap::from([(
+                "GDRIVE_BUKU_01".into(),
+                "contoh-ID-fiktif_0123456789".into(),
+            )])),
         },
         dir.0.join("rilis"),
         dir.0.join("private"),
@@ -235,6 +241,81 @@ async fn ajuan_dari_kirim_sampai_putus() {
     admin.request("api/kontak", json!({"wa":"abc"}), 422).await;
     let d = guru.request("api/ajuan", Value::Null, 200).await;
     assert_eq!(d["kontak"]["wa"], "6280000000000");
+}
+
+#[tokio::test]
+async fn buku_hanya_lewat_drive_dengan_izin() {
+    let (dir, app, pass) = aplikasi();
+    fs::create_dir_all(dir.0.join("rilis/kalender")).unwrap();
+    fs::write(dir.0.join("rilis/kalender/index.html"), "kalender").unwrap();
+    let mut tamu = Browser::baru(&app);
+    let buka = |jalur: &str, cookie: &str, metode: &str| {
+        let r = Request::builder()
+            .uri(format!("/kurikulum/{jalur}"))
+            .method(metode)
+            .header("cookie", cookie)
+            .header("range", "bytes=0-1");
+        app.clone().oneshot(r.body(Body::empty()).unwrap())
+    };
+    tamu.request("api/pustaka", Value::Null, 401).await;
+    tamu.request("api/pustaka/1/baca", Value::Null, 401).await;
+    let mut admin = Browser::baru(&app);
+    admin.masuk("admin", pass.lines().nth(7).unwrap()).await;
+    let mut guru = admin.undang("guru").await;
+    let mut koor = admin.undang("koordinator").await;
+    // Tanpa matriks, semua buku tertutup bagi semua orang.
+    admin.request("api/pustaka/1/baca", Value::Null, 403).await;
+    guru.request("api/pustaka/1/baca", Value::Null, 403).await;
+    let izin = json!({"peran":["guru"],"akun":[]});
+    let baru = json!({"revisi":0,"buku":{"1":izin,"3":izin}});
+    guru.request("api/pustaka", baru.clone(), 403).await;
+    admin
+        .request("api/pustaka", json!({"revisi":0,"buku":{"2":izin}}), 422)
+        .await;
+    admin.request("api/pustaka", baru.clone(), 200).await;
+    admin.request("api/pustaka", baru, 409).await;
+    // Izin berlaku per buku, dan konfigurasi kosong tidak memakai berkas lama.
+    let r = buka("api/pustaka/1/baca", &guru.cookie, "GET")
+        .await
+        .unwrap();
+    assert_eq!(r.status(), StatusCode::FOUND);
+    assert_eq!(
+        r.headers()["location"],
+        "https://drive.google.com/file/d/contoh-ID-fiktif_0123456789/view"
+    );
+    assert_eq!(r.headers()["cache-control"], "private, no-store");
+    assert_eq!(r.headers()["referrer-policy"], "no-referrer");
+    guru.request("api/pustaka/3/baca", Value::Null, 404).await;
+    guru.request("api/pustaka/2/baca", Value::Null, 403).await;
+    guru.request("api/pustaka/9/baca", Value::Null, 404).await;
+    koor.request("api/pustaka/1/baca", Value::Null, 403).await;
+    let k = guru.request("api/pustaka", Value::Null, 200).await;
+    assert_eq!(k["buku"]["1"], json!({"boleh":true,"siap":true}));
+    assert_eq!(k["buku"]["3"], json!({"boleh":true,"siap":false}));
+    assert!(k.get("akses").is_none() && !k.to_string().contains("fiktif"));
+    let k = admin.request("api/pustaka", Value::Null, 200).await;
+    assert_eq!(k["tautan"]["1"], true);
+    assert!(!k.to_string().contains("fiktif"));
+    // Berkas buku lama ditolak untuk setiap metode; formulir tetap tersedia bagi staf.
+    for metode in ["GET", "HEAD", "POST", "PUT", "OPTIONS"] {
+        for nama in ["buku-1.pdf", "buku.pdf", "buku%2D1.pdf", "cetak.pdf"] {
+            for cookie in [&admin.cookie, ""] {
+                let r = buka(&format!("api/media/{nama}"), cookie, metode)
+                    .await
+                    .unwrap();
+                assert!(
+                    matches!(r.status().as_u16(), 403 | 404),
+                    "{metode} {nama} {}",
+                    r.status()
+                );
+            }
+        }
+    }
+    guru.request("api/media/F-01.pdf", Value::Null, 200).await;
+    guru.request("api/media/sop.json", Value::Null, 200).await;
+    // Kalender publik, tempat unduhan dibuat di peramban, tidak memerlukan sesi.
+    let r = buka("kalender/", "", "GET").await.unwrap();
+    assert!(r.status().is_success());
 }
 
 #[test]

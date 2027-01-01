@@ -6,7 +6,7 @@ Sumber baru `curriculum.irsyads.com` dengan Rust, Leptos, dan WebAssembly. Modul
 
 - Mulai di [beranda](https://curriculum.irsyads.com/kurikulum/). Cari SOP berdasarkan kejadian, judul, kode, atau formulir. Hasil dari indeks publik membuka langkah, pelaksana, waktu, dan tabel yang tersedia. Lampiran internal R36a ditandai terpisah.
 - Jalur tambahan mencakup `/kurikulum/pustaka/`, `/kurikulum/paparan/`, `/kurikulum/tim/`, dan `/kurikulum/wakakur/`. Profil dan potret diterbitkan pengelola dari penyimpanan terpisah. Tanpa bahan itu, portal menampilkan jabatan dan lambang madrasah.
-- Baca [panduan Cloudflare](docs/CLOUDFLARE.md) untuk contoh Wrangler, skema SQLite dan nama secret. [Panduan ruang tim](docs/RUANG_TIM.md) menjelaskan peran, proses persetujuan dan server lokal.
+- Baca [panduan Cloudflare](docs/CLOUDFLARE.md) untuk contoh Wrangler, skema SQLite dan nama secret. [Panduan ruang tim](docs/RUANG_TIM.md) menjelaskan peran, proses persetujuan dan server lokal. [Pustaka privat](docs/PUSTAKA_PRIVAT.md) menjelaskan pembacaan buku lewat Google Drive.
 - Seluruh logika aplikasi ditulis dalam Rust. Trunk dan worker-build menghasilkan pemuat WebAssembly. Logo pena dan maskot berasal dari aset situs Irsyads, lambang ICN dari materi madrasah.
 
 Mulai dari [AGENTS.md](AGENTS.md) untuk aturan kerja dan [docs/PETA_SITUS_TAYANG.md](docs/PETA_SITUS_TAYANG.md) untuk halaman yang perlu dibangun ulang.

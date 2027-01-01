@@ -44,3 +44,11 @@ CREATE TABLE IF NOT EXISTS setelan (
   id INTEGER PRIMARY KEY CHECK(id=1),
   data TEXT NOT NULL CHECK(json_valid(data))
 );
+
+-- Izin membaca buku. Setiap perubahan menjadi baris baru, jadi riwayatnya tetap ada.
+CREATE TABLE IF NOT EXISTS pustaka (
+  revisi INTEGER PRIMARY KEY,
+  data TEXT NOT NULL CHECK(json_valid(data)),
+  oleh INTEGER NOT NULL,
+  waktu INTEGER NOT NULL
+);

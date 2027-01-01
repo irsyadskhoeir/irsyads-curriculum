@@ -355,6 +355,32 @@ pub const JENIS: &[Jenis] = &[
         ..DASAR
     },
     Jenis {
+        kunci: "akses-buku",
+        nama: "Izin membaca buku pustaka",
+        kelompok: ADMIN,
+        ringkas: "Persetujuan tidak langsung membuka akses. Admin menetapkannya di Pustaka dan Google Drive.",
+        sop: "",
+        formulir: "",
+        kolom: &[
+            k(
+                "buku",
+                "Buku",
+                Pilih(&[
+                    "Buku I",
+                    "Buku II",
+                    "Buku III",
+                    "Buku IV",
+                    "Buku V",
+                    "Buku VI",
+                    "Buku gabungan",
+                ]),
+                true,
+            ),
+            k("keperluan", "Keperluan membaca", Panjang, true),
+        ],
+        ..DASAR
+    },
+    Jenis {
         kunci: "surat",
         nama: "Permohonan surat",
         kelompok: ADMIN,

@@ -42,7 +42,7 @@ Buat nilai acak kuat sepanjang 32–256 byte yang dapat diketik, di pengelola sa
 | `publik/profil.json` | Dipublikasikan melalui `/kurikulum/profil.json`. Berisi bidang teks `nama`, `gelar`, `ringkas`, `pendidikan`, `fokus` |
 | `publik/potret.webp` | Potret resmi melalui `/kurikulum/potret.webp`. Gunakan hanya berkas yang disetujui untuk publikasi |
 | `seed.json` | Bahan program, kebutuhan dan agenda awal dari paket internal. Hanya dibaca server |
-| `media/` | Materi raker, SOP internal, formulir dan buku untuk staf setelah masuk dan mengganti sandi |
+| `media/` | Materi raker, SOP internal dan formulir untuk staf setelah masuk dan mengganti sandi. Buku yang masih tersimpan di sini tidak dilayani; lihat [Pustaka privat](PUSTAKA_PRIVAT.md) |
 
 Siapkan bahan awal sebelum membuka ruang tim untuk pertama kali. Saat catatan tim diakses pertama kali, impor dilakukan satu kali. Tanpa `seed.json`, ruang tim menjawab 503 dan penanda impor tidak disimpan, jadi bahan dapat diunggah lalu halaman dibuka lagi. Untuk mulai tanpa data awal, unggah berkas dengan daftar `program`, `agenda`, dan `need` yang kosong. Unggahan berikutnya tidak menimpa catatan. Jika profil tidak tersedia, antarmuka menggunakan jabatan dan lambang ICN. Jangan memasukkan paket internal, foto, nama orang, materi siswa, sandi atau direktori privat ke Git atau `ASSETS`.
 
@@ -68,7 +68,7 @@ Versi pengujian menggunakan Trunk 0.22.3, worker-build 0.10.0 dan Wrangler 4.177
 Untuk simulasi, salin contoh ke `edge/wrangler.local.toml`, hilangkan rute produksi, gunakan bucket uji, secret uji di `edge/.dev.vars` dan data fiktif. Jalankan `wrangler dev --local -c wrangler.local.toml` dari `edge/`. Jangan gunakan binding jarak jauh. Periksa batas CPU untuk hashing Argon2id, kuota Durable Objects dan ukuran aset sebelum pemilik memutuskan rilis.
 
 1. Periksa pengalihan jalur tanpa garis miring, kalender, editor, pencarian, dokumen `sop-kur-07`, ketentuan `a-01`, serta tampilan terang dan gelap pada lebar 390 piksel. CSP harus mengizinkan pembacaan konten dari `raw.githubusercontent.com`.
-2. Tanpa sesi, pastikan `/kurikulum/api/session` mengembalikan objek kosong dan akses ke `/kurikulum/api/board` serta `/kurikulum/api/media/buku.pdf` menghasilkan 401. Jalur di luar modul tidak dilayani Worker ini.
+2. Tanpa sesi, pastikan `/kurikulum/api/session` mengembalikan objek kosong dan akses ke `/kurikulum/api/board` serta `/kurikulum/api/media/sop.json` menghasilkan 401. `/kurikulum/api/media/buku.pdf` harus menghasilkan 404, dengan maupun tanpa sesi. Jalur di luar modul tidak dilayani Worker ini.
 3. Uji penggantian sandi, hak lima peran, komentar, perubahan bersamaan, persetujuan, penonaktifan akun dan logout. Verifikasi cookie beserta jalurnya. Pastikan sesi web lama tetap berfungsi secara terpisah.
 4. Sebelum perubahan produksi, catat versi Worker statis, rute yang berlaku, status migrasi dan opsi pemulihan SQLite. Jika perlu kembali, pulihkan versi statis Worker baru yang kompatibel dengan binding yang sudah dibuat. Jika migrasi mencegah pemulihan versi, gunakan kembali aset statis lama sambil mempertahankan kelas penyimpanan. Jangan menghapus namespace, objek, atau bucket.
 

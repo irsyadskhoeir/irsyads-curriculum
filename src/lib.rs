@@ -8,6 +8,7 @@ mod kalender;
 mod muat;
 mod presentasi;
 mod profil;
+mod pustaka;
 mod sunting;
 mod tema;
 mod tim;
