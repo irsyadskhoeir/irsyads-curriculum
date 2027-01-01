@@ -50,6 +50,7 @@ impl Board {
     pub fn init(&self) -> Result<()> {
         for sql in include_str!("../schema.sql")
             .split(';')
+            .chain(akademik::SKEMA.split(';'))
             .filter(|q| !q.trim().is_empty())
         {
             self.0.exec(sql, None)?;

@@ -1,5 +1,6 @@
 //! Irsyads Curriculum. Modul ini dipasang di jalur `/kurikulum/`.
 mod ajuan;
+mod akademik;
 mod api;
 mod cari;
 pub mod data;
@@ -34,6 +35,11 @@ pub enum Halaman {
     Paparan,
     Wakakur,
     Sop,
+    Akademik,
+    Murid,
+    Presensi,
+    Asesmen,
+    Rapor,
     Dokumen(String),
     TidakAda,
 }
@@ -60,6 +66,11 @@ impl Halaman {
             ["paparan"] => Self::Paparan,
             ["wakakur"] => Self::Wakakur,
             ["sop"] => Self::Sop,
+            ["akademik"] => Self::Akademik,
+            ["murid"] => Self::Murid,
+            ["presensi"] => Self::Presensi,
+            ["asesmen"] => Self::Asesmen,
+            ["rapor"] => Self::Rapor,
             ["sop", kode] if data::kode_sah(kode) => Self::Dokumen(kode.into()),
             _ => Self::TidakAda,
         }
@@ -79,6 +90,11 @@ impl Halaman {
             Self::Paparan => format!("{DASAR}/paparan/"),
             Self::Wakakur => format!("{DASAR}/wakakur/"),
             Self::Sop => format!("{DASAR}/sop/"),
+            Self::Akademik => format!("{DASAR}/akademik/"),
+            Self::Murid => format!("{DASAR}/murid/"),
+            Self::Presensi => format!("{DASAR}/presensi/"),
+            Self::Asesmen => format!("{DASAR}/asesmen/"),
+            Self::Rapor => format!("{DASAR}/rapor/"),
             Self::Dokumen(kode) => format!("{DASAR}/sop/{kode}/"),
         }
     }
@@ -97,6 +113,11 @@ impl Halaman {
             Self::Paparan => "Raker · Irsyads Curriculum".into(),
             Self::Wakakur => "Profil Wakakur · Irsyads Curriculum".into(),
             Self::Sop => "Buku SOP, Irsyads Curriculum".into(),
+            Self::Akademik => "Kelola kelas · MA ICN".into(),
+            Self::Murid => "Data murid · MA ICN".into(),
+            Self::Presensi => "Presensi · MA ICN".into(),
+            Self::Asesmen => "Asesmen · MA ICN".into(),
+            Self::Rapor => "Rapor dan leger · MA ICN".into(),
             Self::Dokumen(kode) => {
                 let nama = data::sop()
                     .dokumen
@@ -112,6 +133,13 @@ impl Halaman {
         }
     }
 
+    #[must_use]
+    pub fn akademik(&self) -> bool {
+        matches!(
+            self,
+            Self::Akademik | Self::Murid | Self::Presensi | Self::Asesmen | Self::Rapor
+        )
+    }
     /// Semua halaman yang punya alamat sendiri.
     #[must_use]
     pub fn semua() -> Vec<Self> {
@@ -121,6 +149,11 @@ impl Halaman {
             Self::Sunting,
             Self::Dokumen("r36a-47".into()),
             Self::Sop,
+            Self::Akademik,
+            Self::Murid,
+            Self::Presensi,
+            Self::Asesmen,
+            Self::Rapor,
             Self::Pustaka,
             Self::Tim,
             Self::Ajuan,

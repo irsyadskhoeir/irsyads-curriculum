@@ -1,16 +1,12 @@
 //! Navigasi ke halaman resmi. Sesi dan data tetap dikelola oleh layanan asal.
-use crate::{api::Sinyal, visual::ikon};
+use crate::{api::Sinyal, visual::ikon, Halaman};
 use leptos::{ev, html, prelude::*};
 
 /// Halaman asal yang meminta login portal akademik.
-const MASUK: [&str; 12] = [
-    "murid",
-    "presensi",
+const MASUK: [&str; 8] = [
     "jurnal",
     "karakter",
     "buku-kerja",
-    "rapor",
-    "asesmen",
     "struktur",
     "program-kurikulum",
     "kurikulum",
@@ -37,7 +33,7 @@ const BAGIAN: &[Bagian] = &[
             ),
             ("Info murid", "info-murid", "siswa"),
             ("Data murid", "murid", "siswa"),
-            ("Presensi dan jurnal", "presensi", "kehadiran absensi"),
+            ("Presensi kelas", "presensi", "kehadiran absensi"),
             ("Jurnal mengajar", "jurnal", "kelas"),
             ("Perkembangan murid", "karakter", "siswa"),
             ("Klinik pembelajaran", "klinik", "pendampingan"),
@@ -86,10 +82,33 @@ fn cocok(nama: &str, kata: &str, q: &str) -> bool {
 }
 
 fn alamat(slug: &str) -> String {
+    if let Some(h) = akademik(slug).or_else(|| jadwal(slug)) {
+        return h.jalur();
+    }
     if slug == "jadwal.html#tab-matriks" {
         format!("/{slug}")
     } else {
         format!("/{slug}.html")
+    }
+}
+
+// Ikuti rute Rust hanya bila edisi yang dipasang sudah memuat modul jadwal.
+fn jadwal(slug: &str) -> Option<Halaman> {
+    let halaman = Halaman::dari(match slug {
+        "jadwal" => "/kurikulum/jadwal/",
+        "jadwal.html#tab-matriks" => "/kurikulum/matriks/",
+        _ => return None,
+    });
+    (halaman != Halaman::TidakAda).then_some(halaman)
+}
+
+fn akademik(slug: &str) -> Option<Halaman> {
+    match slug {
+        "murid" => Some(Halaman::Murid),
+        "presensi" => Some(Halaman::Presensi),
+        "asesmen" => Some(Halaman::Asesmen),
+        "rapor" => Some(Halaman::Rapor),
+        _ => None,
     }
 }
 
@@ -130,9 +149,9 @@ pub fn direktori() -> impl IntoView {
                     {ikon("grid")}"Layanan akademik"{ikon("down")}
                 </button>
                 <div class="lay-cepat">
-                    <a href="/jadwal.html">"Jadwal"</a>
-                    <a href="/presensi.html">"Presensi"</a>
-                    <a href="/rapor.html">"E-Rapor"</a>
+                    <a href=alamat("jadwal")>"Jadwal"</a>
+                    <a href=Halaman::Presensi.jalur()>"Presensi"</a>
+                    <a href=Halaman::Rapor.jalur()>"E-Rapor"</a>
                 </div>
                 <label>{ikon("search")}
                     <input node_ref=cari type="search" aria-label="Cari layanan akademik" aria-keyshortcuts="Control+k Meta+k"
@@ -142,14 +161,16 @@ pub fn direktori() -> impl IntoView {
                 </label>
             </div>
             <div hidden=move || !tampil() id="lay-daftar">
-                <p>"Layanan ini dibuka di portal akademik. Gunakan akun portal untuk halaman yang memerlukan login."</p>
+                <p>"Data murid, presensi, asesmen, dan rapor memerlukan akun Ruang tim dan hak akses kelas. Layanan bertanda Login portal tetap memakai akun portal asal."</p>
                 <div class="lay-isi">
                     {move || {
                         let q=kueri.get().to_lowercase();
                         let kelola=pengelola.get();
                         let grup = BAGIAN.iter().filter_map(|Bagian(judul, isi)|{
                             let tautan = isi.iter().filter(|(n,s,k)| tampak(s,kelola) && cocok(n,k,&q)).map(|(n,s,_)|view!{
-                                <a href=alamat(s)><span>{*n}{MASUK.contains(s).then(||view!{<small>{ikon("lock")}"Login portal"</small>})}</span>{ikon("right")}</a>
+                                <a href=alamat(s)><span>{*n}
+                                {akademik(s).map(|_|view!{<small>{ikon("lock")}"Ruang tim"</small>})}
+                                {MASUK.contains(s).then(||view!{<small>{ikon("lock")}"Login portal"</small>})}</span>{ikon("right")}</a>
                             }).collect::<Vec<_>>();
                             (!tautan.is_empty()).then(||view!{<div><h3>{*judul}</h3>{tautan}</div>})
                         }).collect::<Vec<_>>();
@@ -172,8 +193,12 @@ mod tests {
         for Bagian(_, isi) in BAGIAN {
             for (_, slug, _) in *isi {
                 let url = alamat(slug);
-                assert!(url.starts_with('/') && !url[1..].contains('/'));
-                assert!(url.contains(".html") && !url.contains('?'));
+                if let Some(halaman) = akademik(slug).or_else(|| jadwal(slug)) {
+                    assert_eq!(Halaman::dari(&url), halaman);
+                } else {
+                    assert!(url.starts_with('/') && !url[1..].contains('/'));
+                    assert!(url.contains(".html") && !url.contains('?'));
+                }
                 assert!(rute.insert(url));
             }
         }
@@ -184,6 +209,9 @@ mod tests {
             assert!(!tampak(khusus, false) && tampak(khusus, true));
         }
         assert!(tampak("jadwal", false));
+        for slug in ["murid", "presensi", "asesmen", "rapor"] {
+            assert!(rute.contains(&format!("/kurikulum/{slug}/")));
+        }
         assert!(cocok("Jadwal mengajar", "kbm kelas guru", "jadwal guru"));
     }
 }

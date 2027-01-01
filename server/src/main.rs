@@ -14,8 +14,11 @@ use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 #[path = "../../shared/ajuan.rs"]
 mod ajuan;
+#[path = "../../shared/akademik/mod.rs"]
+mod akademik;
 mod auth;
 mod entries;
+mod kelas;
 mod pengajuan;
 mod perpustakaan;
 #[path = "../../shared/pustaka.rs"]
@@ -221,6 +224,7 @@ fn router(app: App, dir: PathBuf, private: PathBuf) -> Router {
         .route("/api/logout", post(auth::logout))
         .route("/api/password", post(auth::password))
         .route("/api/session", get(auth::session))
+        .route("/api/akademik", post(kelas::proses))
         .route("/api/users", post(auth::create))
         .route("/api/users/{id}", post(auth::manage))
         .route("/api/board", get(entries::board))
@@ -272,6 +276,7 @@ fn init(path: &std::path::Path) -> Result<Connection> {
     db.execute_batch("PRAGMA journal_mode=WAL;")?;
     let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
     tx.execute_batch(include_str!("schema.sql"))?;
+    tx.execute_batch(akademik::SKEMA)?;
     let seed =
         PathBuf::from(env::var("RUANG_PRIVATE").unwrap_or("private".into())).join("seed.json");
     if seed.is_file() && tx.execute("INSERT OR IGNORE INTO markers VALUES ('R36a',1)", [])? == 1 {

@@ -16,6 +16,11 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         }
         Halaman::Kalender => crate::kalender::halaman(agenda_terbaru()).into_any(),
         Halaman::Sop => daftar_sop().into_any(),
+        Halaman::Akademik
+        | Halaman::Murid
+        | Halaman::Presensi
+        | Halaman::Asesmen
+        | Halaman::Rapor => crate::akademik::halaman(),
         Halaman::Dokumen(k) => dokumen(k).into_any(),
         Halaman::Pustaka => crate::pustaka::halaman(),
         Halaman::Wakakur => crate::profil::halaman(),

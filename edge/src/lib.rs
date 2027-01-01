@@ -10,10 +10,13 @@ use worker::{
 };
 #[path = "../../shared/ajuan.rs"]
 mod ajuan;
+#[path = "../../shared/akademik/mod.rs"]
+mod akademik;
 #[path = "../../shared/cap.rs"]
 mod cap;
 #[path = "../../shared/identity.rs"]
 mod identity;
+mod kelas;
 mod pengajuan;
 mod perpustakaan;
 #[path = "../../shared/pustaka.rs"]
@@ -281,6 +284,21 @@ impl RuangTim {
                 return file(&self.env, &path[4..]).await;
             }
             _ => (),
+        }
+        if path == "api/akademik" {
+            if !write {
+                return Err(FORBID);
+            }
+            let mut reason = None;
+            let value = storage
+                .transaction_sync(|| {
+                    akademik::proses(&db, &user, body).map_err(|e| {
+                        reason = Some(e);
+                        worker::Error::RustError("Transaksi kelas dibatalkan".into())
+                    })
+                })
+                .map_err(|_| reason.unwrap_or(UNAVAILABLE))?;
+            return Ok(Response::from_json(&value)?);
         }
         if let Some(id) = ttd_upload_id {
             return self.ttd_berkas(&user, &key, &csrf, id, req).await;
