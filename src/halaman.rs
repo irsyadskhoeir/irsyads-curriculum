@@ -17,7 +17,7 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         Halaman::Kalender => crate::kalender::halaman(agenda_terbaru()).into_any(),
         Halaman::Sop => daftar_sop().into_any(),
         Halaman::Dokumen(k) => dokumen(k).into_any(),
-        Halaman::Pustaka => pustaka().into_any(),
+        Halaman::Pustaka => crate::pustaka::halaman(),
         Halaman::Wakakur => crate::profil::halaman(),
         Halaman::Tim => crate::tim::ruang(),
         Halaman::Ajuan => crate::ajuan::halaman(),
@@ -474,87 +474,4 @@ pub fn unduh(file: &str, name: &str) -> impl IntoView {
             {name.to_owned()}
         </a>
     }
-}
-fn pustaka() -> impl IntoView {
-    let sesi = expect_context::<api::Sinyal>();
-    let buku = [
-        "Pedoman kurikulum",
-        "Program, kalender dan anggaran",
-        "Standar operasional prosedur",
-        "Instrumen dan formulir",
-        "Program akademik khusus",
-        "SDM dan beban kerja",
-    ];
-    view! {
-        {kepala(
-            "Koleksi madrasah · R36a",
-            "Pustaka kurikulum",
-            "Enam buku pedoman dan 31 formulir untuk ditinjau oleh tim. Semua naskah masih berupa usulan.",
-        )}
-        {api::privat(lampiran)}
-        <div class="tiga">
-            {buku
-                .into_iter()
-                .enumerate()
-                .map(|(i, n)| {
-                    view! {
-                        <section class=format!("panel jilid j{i}")>
-                            <div class="sampul">
-                                {ikon("book")}<strong>{["I", "II", "III", "IV", "V", "VI"][i]}</strong>
-                            </div>
-                            <div>
-                                <small>{format!("BUKU {:02}", i + 1)}</small>
-                                <h3>{n}</h3>
-                                {move || {
-                                    if sesi.with(|s| s["user"]["must_change"] == false) {
-                                        unduh(&format!("buku-{}.pdf", i + 1), "Baca PDF").into_any()
-                                    } else {
-                                        view! { <small>{ikon("lock")}" Akses tim"</small> }.into_any()
-                                    }
-                                }}
-                            </div>
-                        </section>
-                    }
-                })
-                .collect_view()}
-        </div>
-        {move || sesi.with(|s| s["user"]["must_change"] == false).then(formulir)}
-    }
-}
-fn lampiran() -> AnyView {
-    view! {
-        <div class="filter">
-            {unduh("buku.pdf", "Buku digital")}{unduh("cetak.pdf", "Cetak A4")}
-            {unduh("prosedur.pdf", "Buku III–IV")}{unduh("formulir.zip", "Semua formulir")}
-            {unduh("audit.pdf", "Catatan audit")}{unduh("paparan.pdf", "Paparan PDF")}
-        </div>
-    }
-    .into_any()
-}
-fn formulir() -> AnyView {
-    let items = api::ambil("api/media/sop.json");
-    view! {
-        <div class="baris">
-            <h2>"Formulir"</h2>
-        </div>
-        <div class="duo">
-            {move || {
-                items
-                    .with(|v| {
-                        v["forms"]
-                            .as_object()
-                            .map(|o| {
-                                o
-                                    .iter()
-                                    .map(|(k, r)| unduh(
-                                        &format!("{k}.pdf"),
-                                        &format!("{k} · {}", teks(&r[1])),
-                                    ))
-                                    .collect_view()
-                            })
-                    })
-            }}
-        </div>
-    }
-    .into_any()
 }
