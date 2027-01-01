@@ -37,7 +37,7 @@ Setiap perubahan tersimpan di riwayat. Tidak seorang pun dapat memutus ajuannya 
 
 Administrator memiliki wewenang yang sama dengan Wakakur. Sistem belum mempunyai peran guru piket atau kepala laboratorium. Untuk sementara pemanggilan murid dan pemesanan ruang diperiksa koordinator atau Wakakur.
 
-**Permintaan tanda tangan** baru mencatat permintaan dan jawabannya. Persetujuan di sini bukan tanda tangan elektronik dan tidak mengubah dokumen.
+**Permintaan tanda tangan** hanya mencatat permintaan dan jawabannya. Untuk menandatangani PDF langsung di web, pakai [Tanda tangan dokumen](TANDA_TANGAN.md) di `/kurikulum/ttd/`.
 
 ## Siapa yang dapat melihat
 

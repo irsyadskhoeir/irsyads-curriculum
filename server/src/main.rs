@@ -22,10 +22,16 @@ mod perpustakaan;
 mod pustaka;
 use auth::Session;
 use identity::User;
+#[cfg(test)]
+#[path = "../../shared/cap.rs"]
+mod cap;
 #[path = "../../shared/identity.rs"]
 mod identity;
 #[path = "../../shared/rules.rs"]
 mod rules;
+#[cfg(test)]
+#[path = "../../shared/ttd.rs"]
+mod ttd_rules;
 
 #[derive(Clone)]
 struct App {

@@ -1,0 +1,45 @@
+/* Gaya halaman tanda tangan dokumen dan pemeriksaan umum */
+.ttd-peringatan{margin-block:18px;background:var(--soft);border-color:var(--primary)}
+.ttd-peringatan strong{display:block;margin-bottom:4px;color:var(--primary)}
+.ttd-peringatan p{margin:0;font-size:14px;color:var(--ink)}
+.ttd-tolak{color:#8f231c;background:#fde5e3}
+:root[data-theme=dark] .ttd-tolak{color:#ffb8b0;background:#4a1d1b}
+.ttd-sorot{color:var(--primary);font-weight:600}
+.ttd-giliran-row{border-left:4px solid var(--primary);padding-left:12px}
+.ttd-hash{display:block;font-family:var(--font-mono,monospace);font-size:12px;word-break:break-all;color:var(--muted);margin-top:4px}
+.ttd-penanda-grup{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0;display:grid;gap:14px}
+.ttd-penanda-grup legend{font-size:14px;font-weight:600;padding-inline:8px}
+.ttd-penanda-item{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.ttd-penanda-item:first-of-type{border-top:0;padding-top:0}
+.ttd-urutan-btn{display:flex;gap:6px;flex-wrap:wrap}
+.ttd-urutan-btn .garis{padding:6px 10px;min-height:40px;font-size:12px}
+.ttd-berkas-info,.ttd-berkas-akhir,.ttd-unggah{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ttd-berkas-info:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.ttd-berkas-akhir{background:var(--soft);padding:16px;border-radius:14px;border:1px solid var(--line)}
+.ttd-catatan-tolak{border-color:#ad362d;background:var(--surface)}
+.ttd-daftar-penanda{margin:12px 0 0;padding-left:22px;display:grid;gap:12px}
+.ttd-daftar-penanda li{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ttd-daftar-penanda li.ttd-aktif{border-color:var(--primary);background:var(--soft)}
+.ttd-daftar-penanda small{display:block;margin-top:3px}
+.ttd-panel-tanda{border-color:var(--primary)}
+.ttd-syarat-buka{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ttd-area-goresan{display:grid;gap:10px}
+.ttd-kanvas{display:block;width:100%;min-height:180px;height:210px;background:var(--bg);color:var(--ink);border:2px dashed var(--line);border-radius:14px;touch-action:none;cursor:crosshair;user-select:none}
+.ttd-kanvas:focus-visible{border-color:var(--primary)}
+.ttd-kontrol-goresan{flex-wrap:wrap}
+.ttd-kontrol-goresan .aksi{margin:0}
+.ttd-pratinjau-teks{font-style:italic;font-family:var(--font-serif);font-size:24px;text-align:center;padding:18px 12px;border:1px dashed var(--line);border-radius:12px;margin:0;color:var(--ink);background:var(--bg)}
+.ttd-letak{gap:12px}
+.ttd-kisi9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.ttd-kisi9 .garis{padding:8px 6px;font-size:12px;min-height:44px;text-align:center}
+.ttd-dipilih{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.ttd-lipat{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.ttd-lipat summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
+.ttd-lipat .isian{margin-top:12px}
+.ttd-bahaya{color:#ad362d;border-color:#ad362d}
+:root[data-theme=dark] .ttd-bahaya{color:#ffae9c;border-color:#ffae9c}
+.ttd-hasil-hash{margin-top:16px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+@media(max-width:680px){
+ .ttd-kanvas{min-height:190px;height:190px}
+ .ttd-kisi9 .garis{font-size:11px;padding:8px 4px}
+}

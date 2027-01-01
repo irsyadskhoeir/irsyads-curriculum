@@ -273,6 +273,7 @@ pub fn toolbar() -> impl IntoView {
                 }}" · "{peran(&role)}
             </strong>
             <a href=crate::Halaman::Ajuan.jalur()>"Ajuan"</a>
+            <a href=crate::Halaman::Ttd.jalur()>"Tanda tangan"</a>
             <a href=TIM>"Pantau bersama"</a>
             {(role == "admin").then(|| view! { <a href=taut("akun")>"Kelola akun"</a> })}
             <a href=taut("sandi")>"Ganti sandi"</a>

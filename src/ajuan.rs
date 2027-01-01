@@ -161,6 +161,7 @@ fn daftar(d: &Value) -> AnyView {
         )}
         <div class="aksi">
             <a class="btn" href=format!("{AJUAN}?baru=pilih")>"+ Buat ajuan"</a>
+            <a class="garis" href=crate::Halaman::Ttd.jalur()>"Tanda tangan dokumen"</a>
             {admin
                 .then(|| {
                     view! {
@@ -377,17 +378,23 @@ fn sandi_url(s: &str) -> String {
 }
 /// Pesan hanya memuat jenis, nomor, tahap, dan tautan. Isi ajuan tidak ikut terkirim.
 fn kabari(d: &Value, j: &Value, a: &Value) -> AnyView {
-    let k = &d["kontak"];
+    kabari_lewat(
+        &d["kontak"],
+        &format!("{} {}", teks(&j["nama"]), teks(&a["kode"])),
+        &teks(&a["tahap"]),
+        &format!("{AJUAN}?id={}", a["id"]),
+    )
+}
+pub fn kabari_lewat(k: &Value, judul: &str, tahap: &str, jalur: &str) -> AnyView {
     let asal = window().location().origin().unwrap_or_default();
-    let tautan = format!("{asal}{AJUAN}?id={}", a["id"]);
-    let judul = format!("{} {}", teks(&j["nama"]), teks(&a["kode"]));
-    let pesan = format!("{judul}\nStatus: {}\n{tautan}", teks(&a["tahap"]));
+    let tautan = format!("{asal}{jalur}");
+    let pesan = format!("{judul}\nStatus: {tahap}\n{tautan}");
     let wa = teks(&k["wa"]);
     let wa_teks = sandi_url(&pesan);
     let surat = format!(
         "mailto:{}?subject={}&body={}",
         teks(&k["email"]),
-        sandi_url(&judul),
+        sandi_url(judul),
         sandi_url(&pesan.replace('\n', "\r\n"))
     );
     let tersalin = RwSignal::new(false);

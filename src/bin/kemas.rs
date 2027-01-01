@@ -67,15 +67,33 @@ fn periksa(root: &Path, folder: &Path) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// Gambar latar kecil yang terlihat pertama, supaya tidak menunggu WASM.
+fn pramuat(h: &Halaman) -> &'static str {
+    match h {
+        Halaman::Beranda => {
+            r#"<link rel="preload" href="/kurikulum/seni/fajar.svg" as="image"><link rel="preload" href="/kurikulum/seni/butir.svg" as="image">"#
+        }
+        Halaman::Pustaka => {
+            r#"<link rel="preload" href="/kurikulum/seni/pustaka/pola.svg" as="image"><link rel="preload" href="/kurikulum/seni/butir.svg" as="image">"#
+        }
+        _ => "",
+    }
+}
+
 // Navigasi memakai dokumen HTML baru per rute. CSS yang tidak dipakai
 // pada rute tersebut tidak perlu memblokir penampilan pertama.
 fn gaya(html: &str, halaman: &Halaman) -> String {
+    let khusus = [
+        ("kalender", *halaman == Halaman::Kalender),
+        ("pustaka", *halaman == Halaman::Pustaka),
+        ("ttd", matches!(halaman, Halaman::Ttd | Halaman::Cek)),
+    ];
     html.split_inclusive('>')
         .filter(|tag| {
             !tag.trim_start().starts_with("<link rel=\"stylesheet\"")
-                || ((*halaman == Halaman::Kalender || !tag.contains("href=\"/kurikulum/kalender-"))
-                    && (*halaman == Halaman::Pustaka
-                        || !tag.contains("href=\"/kurikulum/pustaka-")))
+                || khusus.iter().all(|(nama, dipakai)| {
+                    *dipakai || !tag.contains(&format!("href=\"/kurikulum/{nama}-"))
+                })
         })
         .collect()
 }
@@ -127,12 +145,12 @@ fn main() -> Result<(), Box<dyn Error>> {
             aman(&h.judul()),
             h.jalur()
         );
-        let kepala = if *h == Halaman::Sunting {
+        let kepala = if matches!(h, Halaman::Sunting | Halaman::Ttd | Halaman::Cek) {
             kepala + NOINDEX
         } else {
             kepala
         };
-        let mut halaman = gaya(&kerangka, h).replace(&judul, &kepala);
+        let mut halaman = gaya(&kerangka, h).replace(&judul, &(kepala + pramuat(h)));
         if *h == Halaman::Kalender {
             halaman = halaman.replacen(
                 "</head>",
@@ -191,11 +209,14 @@ mod tests {
 
     #[test]
     fn css_per_halaman() {
-        let html = r#"<head><link rel="stylesheet" href="/kurikulum/style-a.css"><link rel="stylesheet" href="/kurikulum/pustaka-b.css"><link rel="stylesheet" href="/kurikulum/kalender-c.css"></head>"#;
+        let html = r#"<head><link rel="stylesheet" href="/kurikulum/style-a.css"><link rel="stylesheet" href="/kurikulum/pustaka-b.css"><link rel="stylesheet" href="/kurikulum/kalender-c.css"><link rel="stylesheet" href="/kurikulum/ttd-d.css"></head>"#;
         assert!(!gaya(html, &Halaman::Beranda).contains("kalender-"));
         assert!(!gaya(html, &Halaman::Kalender).contains("pustaka-"));
         assert!(gaya(html, &Halaman::Kalender).contains("kalender-"));
         assert!(gaya(html, &Halaman::Pustaka).contains("pustaka-"));
+        assert!(!gaya(html, &Halaman::Pustaka).contains("ttd-"));
+        assert!(gaya(html, &Halaman::Cek).contains("ttd-"));
+        assert!(gaya(html, &Halaman::Ttd).contains("ttd-"));
         assert!(gaya(html, &Halaman::Tim).contains("style-"));
     }
 }

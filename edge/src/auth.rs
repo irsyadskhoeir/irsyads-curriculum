@@ -89,7 +89,7 @@ impl Board {
     }
     /// Batas dihitung per akun dari satu asal, per asal, lalu per akun dari semua asal.
     /// Orang luar tidak dapat mengunci seluruh tim dari satu alamat.
-    fn check_password(&self, username: &str, password: &str, source: &str) -> Result<User> {
+    pub fn check_password(&self, username: &str, password: &str, source: &str) -> Result<User> {
         let account_key = digest(username);
         let buckets = [
             (format!("{account_key}:{source}"), 10),

@@ -13,6 +13,7 @@ mod pustaka;
 mod sunting;
 mod tema;
 mod tim;
+mod ttd;
 mod visual;
 
 use leptos::prelude::*;
@@ -28,6 +29,8 @@ pub enum Halaman {
     Pustaka,
     Tim,
     Ajuan,
+    Ttd,
+    Cek,
     Paparan,
     Wakakur,
     Sop,
@@ -52,6 +55,8 @@ impl Halaman {
             ["pustaka"] => Self::Pustaka,
             ["tim"] => Self::Tim,
             ["ajuan"] => Self::Ajuan,
+            ["ttd"] => Self::Ttd,
+            ["cek"] => Self::Cek,
             ["paparan"] => Self::Paparan,
             ["wakakur"] => Self::Wakakur,
             ["sop"] => Self::Sop,
@@ -69,6 +74,8 @@ impl Halaman {
             Self::Pustaka => format!("{DASAR}/pustaka/"),
             Self::Tim => format!("{DASAR}/tim/"),
             Self::Ajuan => format!("{DASAR}/ajuan/"),
+            Self::Ttd => format!("{DASAR}/ttd/"),
+            Self::Cek => format!("{DASAR}/cek/"),
             Self::Paparan => format!("{DASAR}/paparan/"),
             Self::Wakakur => format!("{DASAR}/wakakur/"),
             Self::Sop => format!("{DASAR}/sop/"),
@@ -85,6 +92,8 @@ impl Halaman {
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
             Self::Ajuan => "Ajuan · Irsyads Curriculum".into(),
+            Self::Ttd => "Tanda tangan · Irsyads Curriculum".into(),
+            Self::Cek => "Periksa dokumen · Irsyads Curriculum".into(),
             Self::Paparan => "Raker · Irsyads Curriculum".into(),
             Self::Wakakur => "Profil Wakakur · Irsyads Curriculum".into(),
             Self::Sop => "Buku SOP, Irsyads Curriculum".into(),
@@ -115,6 +124,8 @@ impl Halaman {
             Self::Pustaka,
             Self::Tim,
             Self::Ajuan,
+            Self::Ttd,
+            Self::Cek,
             Self::Paparan,
             Self::Wakakur,
         ];
@@ -221,6 +232,7 @@ fn App() -> impl IntoView {
             </div>
             <a href="https://curriculum.irsyads.com/">"Curriculum"</a>
             <a href="https://academy.irsyads.com">"Academy"</a>
+            <a href=Halaman::Cek.jalur()>"Periksa dokumen"</a>
             <a href=Halaman::Sunting.jalur()>"Sunting isi"</a>
             <a href="https://irsyads.com/id/privacy">"Privasi"</a>
         </footer>

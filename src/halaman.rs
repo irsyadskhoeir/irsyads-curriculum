@@ -21,6 +21,8 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         Halaman::Wakakur => crate::profil::halaman(),
         Halaman::Tim => crate::tim::ruang(),
         Halaman::Ajuan => crate::ajuan::halaman(),
+        Halaman::Ttd => crate::ttd::ruang(),
+        Halaman::Cek => crate::ttd::cek(),
         Halaman::Paparan => {
             view! { <div class="panggung">{api::privat(crate::presentasi::ruang)}</div> }.into_any()
         }
