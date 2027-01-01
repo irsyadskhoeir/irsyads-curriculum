@@ -15,11 +15,17 @@ const PERAN: [&str; 5] = ["kepala", "wakakur", "koordinator", "guru", "admin"];
 const GABUNGAN: &str = "gabungan";
 const MITRA: &str = "MA Insan Cendekia Nusantara";
 const TAHUN: &str = "2026/2027";
+const EDISI: &str = "R37";
+const TERPADU: &str = "Buku Terpadu I–VI";
+const HAL_TERPADU: u16 = 208;
 
 struct Buku {
     kunci: &'static str,
     romawi: &'static str,
+    /// Judul pendek untuk punggung dan sampul.
     judul: &'static str,
+    nama: &'static str,
+    hal: u16,
     uraian: &'static str,
     rumpun: usize,
 }
@@ -34,6 +40,8 @@ const BUKU: [Buku; 6] = [
         kunci: "1",
         romawi: "I",
         judul: "Pedoman Kurikulum",
+        nama: "Pedoman Kurikulum",
+        hal: 64,
         uraian: "Landasan, arah, dan struktur kurikulum madrasah.",
         rumpun: 1,
     },
@@ -41,6 +49,8 @@ const BUKU: [Buku; 6] = [
         kunci: "2",
         romawi: "II",
         judul: "Program, Kalender, dan Anggaran",
+        nama: "Program, Kalender, dan Anggaran",
+        hal: 32,
         uraian: "Rencana program, agenda, dan pembiayaan bidang kurikulum.",
         rumpun: 1,
     },
@@ -48,6 +58,8 @@ const BUKU: [Buku; 6] = [
         kunci: "3",
         romawi: "III",
         judul: "Standar Operasional Prosedur",
+        nama: "Standar Operasional Prosedur",
+        hal: 54,
         uraian: "Urutan kerja, pelaksana, dan bukti setiap layanan kurikulum.",
         rumpun: 2,
     },
@@ -55,6 +67,8 @@ const BUKU: [Buku; 6] = [
         kunci: "4",
         romawi: "IV",
         judul: "Instrumen dan Formulir",
+        nama: "Instrumen dan Formulir",
+        hal: 35,
         uraian: "Perangkat pemantauan, penilaian, dan pencatatan.",
         rumpun: 2,
     },
@@ -62,6 +76,8 @@ const BUKU: [Buku; 6] = [
         kunci: "5",
         romawi: "V",
         judul: "Program Akademik Khusus",
+        nama: "Program Akademik Unggulan dan Khusus",
+        hal: 13,
         uraian: "Rancangan program unggulan dan pendampingan akademik.",
         rumpun: 3,
     },
@@ -69,6 +85,8 @@ const BUKU: [Buku; 6] = [
         kunci: "6",
         romawi: "VI",
         judul: "SDM dan Beban Kerja",
+        nama: "SDM dan Beban Kerja Guru",
+        hal: 13,
         uraian: "Pembagian tugas dan pengembangan pendidik.",
         rumpun: 3,
     },
@@ -107,7 +125,7 @@ impl Keadaan {
             Self::Tamu => "Terkunci untuk umum",
             Self::TanpaIzin => "Belum ada izin",
             Self::BelumSiap => "Akses belum tersedia",
-            Self::Siap => "Anda berizin",
+            Self::Siap => "Anda berizin, dibuka di Google Drive",
             Self::Gagal => "Status tidak terbaca",
         }
     }
@@ -130,6 +148,7 @@ pub fn halaman() -> AnyView {
     view! {
         <div class="pus">
             {pembuka()}
+            {gabungan(keadaan)}
             <div class="pus-saring" role="group" aria-label="Rumpun buku">
                 {RUMPUN
                     .iter()
@@ -156,7 +175,6 @@ pub fn halaman() -> AnyView {
                         .collect_view()
                 }}
             </div>
-            {gabungan(keadaan)}
             <p class="pus-terbuka">
                 "Kalender akademik dan buku SOP di situs ini tetap terbuka untuk umum. "
                 <a href=Halaman::Kalender.jalur()>"Buka kalender"</a>
@@ -185,8 +203,9 @@ fn pembuka() -> impl IntoView {
                     "المكتبة الرقمية"
                 </p>
                 <h1>"Pustaka Kurikulum"</h1>
+                <p>{format!("Enam jilid kurikulum madrasah edisi {EDISI} dalam satu rak.")}</p>
                 <p>
-                    "Enam buku kurikulum madrasah dalam satu rak. Sampul dan ringkasannya terbuka untuk umum; isinya hanya dibaca oleh staf yang mendapat izin."
+                    "Buku kurikulum merupakan dokumen internal madrasah. Pembacaan hanya tersedia bagi akun yang telah memperoleh izin."
                 </p>
                 <p class="pus-mitra">
                     <img src="/kurikulum/seni/icn.png" alt="" width="34" height="34" />
@@ -282,8 +301,8 @@ fn kartu(
                 </div>
             </div>
             <div class="pus-info">
-                <p class="pus-nomor">{format!("Buku {}", b.romawi)}<span>{TAHUN}</span></p>
-                <h2>{b.judul}</h2>
+                <p class="pus-nomor">{format!("Buku {}", b.romawi)}<span>{cap(b.hal)}</span></p>
+                <h2>{b.nama}</h2>
                 <p>{b.uraian}</p>
                 {keterangan(kini)}
                 {move || tombol(kini(), b.kunci, &format!("Buku {}", b.romawi))}
@@ -291,12 +310,17 @@ fn kartu(
         </article>
     }
 }
+/// Edisi dan tebal buku.
+fn cap(hal: u16) -> String {
+    format!("{EDISI} · {hal} halaman")
+}
 fn keterangan(kini: impl Fn() -> Keadaan + Copy + Send + Sync + 'static) -> impl IntoView {
     view! {
         <ul class="pus-status">
             <li>{gembok()}{move || kini().label()}</li>
             <li>"Dokumen internal madrasah"</li>
             <li>"Akses terbatas"</li>
+            <li>"Telaah internal"</li>
             <li>"Usulan, belum disahkan"</li>
             <li>"Hanya baca"</li>
         </ul>
@@ -339,7 +363,7 @@ fn tombol(k: Keadaan, kunci: &str, nama: &str) -> AnyView {
                 href=format!("/kurikulum/api/pustaka/{kunci}/baca")
                 aria-label=format!("Baca {nama} melalui Google Drive, tab baru")
             >
-                "Baca melalui Google Drive"
+                "Baca Buku"
             </a>
         }
         .into_any(),
@@ -369,11 +393,11 @@ fn gabungan(keadaan: impl Fn(&str) -> Keadaan + Copy + Send + Sync + 'static) ->
                     .collect_view()}
             </div>
             <div class="pus-info">
-                <p class="pus-nomor">"Edisi gabungan"<span>{TAHUN}</span></p>
-                <h2>"Enam buku dalam satu naskah"</h2>
-                <p>"Hanya untuk staf yang berhak membaca keenam bukunya."</p>
+                <p class="pus-nomor">"Edisi lengkap"<span>{cap(HAL_TERPADU)}</span></p>
+                <h2>{TERPADU}</h2>
+                <p>"Seluruh jilid dalam satu naskah, untuk staf yang berhak membaca keenam bukunya."</p>
                 {keterangan(kini)}
-                {move || tombol(kini(), GABUNGAN, "Buku gabungan")}
+                {move || tombol(kini(), GABUNGAN, TERPADU)}
             </div>
         </section>
     }
@@ -458,8 +482,8 @@ fn kelola(v: &Value) -> AnyView {
     };
     let semua = BUKU
         .iter()
-        .map(|b| (b.kunci, format!("Buku {}. {}", b.romawi, b.judul)))
-        .chain([(GABUNGAN, "Edisi gabungan".into())]);
+        .map(|b| (b.kunci, format!("Buku {}. {}", b.romawi, b.nama)))
+        .chain([(GABUNGAN, TERPADU.into())]);
     view! {
         <section class="pus-kelola">
             <h2>"Izin membaca"</h2>
@@ -481,7 +505,7 @@ fn kelola(v: &Value) -> AnyView {
                 </button>
             </div>
             <p class="petunjuk">
-                "Rancangan awal belum berlaku sebelum disimpan. Buku II, Buku VI, dan edisi gabungan tidak dapat dibuka untuk seluruh guru; pilih akunnya satu per satu."
+                "Rancangan awal belum berlaku sebelum disimpan. Buku II, Buku VI, dan Buku Terpadu tidak dapat dibuka untuk seluruh guru; pilih akunnya satu per satu."
             </p>
         </section>
     }

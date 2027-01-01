@@ -10,11 +10,15 @@ Halaman `/kurikulum/pustaka/` adalah katalog. Isi buku tidak pernah dikirim dari
 | Staf yang belum mengganti sandi awal | Masuk untuk membaca | 403 |
 | Staf tanpa izin buku | Ajukan akses | 403 |
 | Staf berizin, tautan belum dipasang | Dokumen sedang disiapkan | 404 |
-| Staf berizin, tautan siap | Baca melalui Google Drive | 302 ke penampil Google Drive |
+| Staf berizin, tautan siap | Baca Buku | 302 ke penampil Google Drive |
 
 Nilai `{buku}` adalah `1` sampai `6` atau `gabungan`. Izin diperiksa sebelum keadaan tautan, jadi staf tanpa izin tidak mengetahui buku mana yang tautannya sudah terpasang. Semua jawaban memakai `Cache-Control: private, no-store` dan `Referrer-Policy: no-referrer`.
 
 **Ajukan akses** membuka formulir "Izin membaca buku pustaka" pada modul Ajuan. Persetujuannya tidak membuka akses. Admin tetap menetapkan izin situs dan izin Google Drive.
+
+## Edisi
+
+Katalog menampilkan edisi R37 beserta jumlah halamannya. Saat edisi berganti, ubah `EDISI`, `HAL_TERPADU`, dan `hal` di `src/pustaka.rs`. Status tetap telaah internal dan usulan sampai ada pengesahan resmi. Folder cetak A4 tidak ditautkan dari situs.
 
 ## Menetapkan izin
 

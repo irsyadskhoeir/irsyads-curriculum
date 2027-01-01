@@ -372,7 +372,7 @@ pub const JENIS: &[Jenis] = &[
                     "Buku IV",
                     "Buku V",
                     "Buku VI",
-                    "Buku gabungan",
+                    "Buku Terpadu I–VI",
                 ]),
                 true,
             ),

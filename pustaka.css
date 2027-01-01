@@ -29,7 +29,7 @@
 .pus-mitra small{display:block;font-weight:400;color:#c3cfde}
 .pus-panggung{display:flex;justify-content:center;align-items:end;gap:5px;padding-inline:8px;border-bottom:9px solid #5e3b1e}
 .pus-punggung{position:relative;flex:0 1 62px;height:clamp(200px,24vw,300px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0 24px;color:var(--foil,#f3d594);background:linear-gradient(90deg,#0006,#fff3 22%,transparent 46%,#0007),linear-gradient(var(--k1),var(--k2));border-radius:4px 4px 1px 1px;transition:transform .4s cubic-bezier(.2,.8,.3,1);box-shadow:0 0 20px #0006}
-.pus-punggung:nth-child(2){height:clamp(186px,22vw,276px)}.pus-punggung:nth-child(4){height:clamp(192px,22.8vw,286px)}.pus-punggung:nth-child(6){height:clamp(180px,21vw,266px)}
+.pus-punggung:nth-child(1){height:clamp(186px,22vw,276px)}.pus-punggung:nth-child(4){height:clamp(192px,22.8vw,286px)}.pus-punggung:nth-child(6){height:clamp(180px,21vw,266px)}
 .pus-punggung:before,.pus-punggung:after{content:"";position:absolute;inset:11px 0 auto;height:3px;border-block:1px solid currentColor;opacity:.75}
 .pus-punggung:after{inset:auto 0 12px}
 .pus-punggung b{font:400 24px var(--font-serif)}
@@ -89,8 +89,9 @@
  .pus-alas:hover .muka{transform:translateZ(calc(var(--t)/2)) rotateY(-58deg)}
 }
 
-/* Edisi gabungan */
-.pus-gabungan{scroll-margin-top:100px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;margin:14px 0 26px;padding:30px 0 6px;border-top:1px solid var(--line)}
+/* Kartu utama: Buku Terpadu */
+.pus-gabungan{scroll-margin-top:100px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;margin:30px 0 0;padding:clamp(20px,3vw,38px) clamp(18px,3.4vw,46px);border:1px solid var(--line);border-radius:26px;background:radial-gradient(60% 120% at 12% 100%,color-mix(in srgb,var(--emas) 20%,transparent),transparent 70%),var(--surface)}
+.pus-gabungan .pus-info{padding-bottom:0}.pus-gabungan h2{font-size:clamp(27px,3vw,40px)}
 .pus-kotak{display:flex;align-items:end;justify-content:center;padding:20px 24px 0;border-bottom:12px solid #7a4e27}
 .pus-kotak i{flex:0 1 40px;height:178px;padding-top:18px;text-align:center;font:400 17px var(--font-serif);color:var(--foil,#f3d594);background:linear-gradient(90deg,#0006,#fff3 24%,transparent 50%,#0006),linear-gradient(var(--k1),var(--k2));border-radius:3px 3px 0 0;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .pus-gabungan:hover i:nth-child(odd){transform:translateY(-6px)}

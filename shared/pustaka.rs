@@ -130,7 +130,7 @@ pub fn atur(db: &impl Lookup, u: &User, lama: &Akses, mut baru: Akses) -> Result
         }
         if TERBATAS.contains(&buku.as_str()) && izin.peran.iter().any(|p| p == "guru") {
             return Err(bad(
-                "Buku II, Buku VI, dan gabungan tidak dibuka untuk seluruh guru. Pilih akun satu per satu.",
+                "Buku II, Buku VI, dan Buku Terpadu tidak dibuka untuk seluruh guru. Pilih akun satu per satu.",
             ));
         }
         for id in &izin.akun {
