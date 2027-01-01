@@ -359,3 +359,42 @@ output{display:block;padding:12px;background:var(--surface);font-family:monospac
 .kabari,.putusan{margin-top:18px}
 .tersimpan{background:var(--soft)}
 @media print{.kepala,footer,.toolbar,.balik,.aksi,.kabari,.putusan,.tersimpan,.lewati{display:none!important}.detail{display:block}.panel{box-shadow:none;break-inside:avoid}}
+@font-face{font-family:Amiri;src:url(/kurikulum/fonts/amiri.ttf) format("truetype");font-display:swap;font-weight:400}
+.pus-cari label,.lay-head label{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--muted);transition:border-color .3s}
+.pus-cari label:focus-within,.lay-head label:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.pus-cari input,.lay-head input{min-width:0;flex:1;background:none;border:0;padding:0;color:var(--ink);font-size:16px;outline:none}
+.pus-cari input::placeholder,.lay-head input::placeholder{color:var(--muted)}
+/* Direktori layanan akademik dan gerak navigasi */
+.layanan{margin-top:26px;padding-block:16px;border-block:1px solid var(--line)}
+.lay-head,.lay-head button,.lay-cepat,.lay-isi a{display:flex;align-items:center;gap:12px}
+.lay-head{gap:clamp(14px,3vw,44px)}
+.lay-head label{margin-left:auto}
+.lay-head kbd{color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font:600 11px var(--font-sans)}
+.lay-head svg,.lay-isi svg{width:20px;height:20px}
+.lay-head button{font:600 18px var(--font-sans);min-height:44px}
+.lay-head button svg:last-child{width:16px;transition:transform .3s}
+.lay-head button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.lay-cepat{gap:24px;font-size:14px;color:var(--primary);font-weight:600}
+.lay-cepat a{padding-block:12px}
+.lay-cepat a:hover{text-decoration:underline;text-underline-offset:5px}
+#lay-daftar{padding-block:16px 10px;animation:terbit .4s both}
+#lay-daftar>p{color:var(--muted);font-size:14px}
+.lay-isi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px;margin-top:22px}
+.lay-isi h3{font:600 22px var(--font-serif);margin-bottom:14px}
+.lay-isi a{justify-content:space-between;min-height:44px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.lay-isi a svg{width:16px;transition:transform .25s}
+.lay-isi a:is(:hover,:focus-visible) svg{transform:translateX(5px)}
+@media(max-width:960px){.lay-cepat{display:none}.lay-isi{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:690px){.lay-head{align-items:stretch;flex-direction:column;gap:8px}.lay-head label{margin:0}.lay-head button svg:last-child{margin-left:auto}.lay-isi{grid-template-columns:1fr}.lay-head kbd{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ body,.kepala,.pintuitem,.pus-kartu,.pus-cari label,.lay-head label,footer{transition:background-color .42s,border-color .42s,color .36s,transform .35s,box-shadow .35s}
+ .tema svg{animation:ganti-tema .42s ease-out}
+ .kepala nav [aria-current]:after{animation:jalur-aktif .54s both;transform-origin:left}
+ .kepala nav a:hover{transform:translateY(-2px)}
+ .lay-isi>div{animation:terbit .45s backwards}
+ .lay-isi>div:nth-child(2){animation-delay:65ms}
+ .lay-isi>div:nth-child(3){animation-delay:130ms}
+ @keyframes jalur-aktif{from{transform:scaleX(0)}}
+ @keyframes ganti-tema{from{transform:rotate(-70deg) scale(.65);opacity:0}}
+}
+@media print{.layanan{display:none}}

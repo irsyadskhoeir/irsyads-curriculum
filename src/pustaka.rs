@@ -6,10 +6,9 @@ use crate::{
     visual::ikon,
     Halaman,
 };
-use leptos::{ev, prelude::*, task::spawn_local};
+use leptos::{prelude::*, task::spawn_local};
 use serde_json::{json, Value};
 use std::fmt::Write;
-use wasm_bindgen::JsCast;
 
 const PERAN: [&str; 5] = ["kepala", "wakakur", "koordinator", "guru", "admin"];
 const GABUNGAN: &str = "gabungan";
@@ -134,21 +133,44 @@ impl Keadaan {
 pub fn halaman() -> AnyView {
     let sesi = expect_context::<Sinyal>();
     let katalog = RwSignal::new(Value::Null);
-    let masuk = Memo::new(move |_| sesi.with(|s| s["user"]["must_change"] == false));
+    let identitas = Memo::new(move |_| {
+        sesi.with(|s| {
+            let u = &s["user"];
+            (u["must_change"] == false && u["active"] == true)
+                .then(|| (u["id"].as_i64(), u["revision"].as_i64(), teks(&u["role"])))
+        })
+    });
     Effect::new(move |_| {
-        if masuk.get() {
+        katalog.set(Value::Null);
+        if let Some(akun) = identitas.get() {
             spawn_local(async move {
                 let v = api::kirim("api/pustaka", None, "").await;
-                katalog.try_set(v.unwrap_or_else(|e| json!({"error":e})));
+                if identitas.try_get_untracked() == Some(Some(akun)) {
+                    katalog.try_set(v.unwrap_or_else(|e| json!({"error":e})));
+                }
             });
         }
     });
     let keadaan = move |k: &str| sesi.with(|s| katalog.with(|v| Keadaan::dari(s, v, k)));
     let rumpun = RwSignal::new(0_usize);
+    let kueri = RwSignal::new(String::new());
+    let hasil = Memo::new(move |_| {
+        let q = kueri.get().trim().to_lowercase();
+        let jenis = rumpun.get();
+        BUKU.iter()
+            .enumerate()
+            .filter_map(|(i, b)| ((jenis == 0 || jenis == b.rumpun) && sesuai(b, &q)).then_some(i))
+            .collect::<Vec<_>>()
+    });
+    let jeda = RwSignal::new(false);
     view! {
-        <div class="pus">
-            {pembuka()}
-            {gabungan(keadaan)}
+        <div class="pus" class:pus-jeda=move || jeda.get()>
+            {pembuka(keadaan,jeda)}
+            <div class="pus-cari" id="koleksi">
+                <h2>"Koleksi per jilid"</h2>
+                <label>{ikon("search")}<input type="search" aria-label="Cari buku" placeholder="Cari judul atau topik…" maxlength="80"
+                    prop:value=move || kueri.get() on:input=move |e| kueri.set(event_target_value(&e)) /></label>
+            </div>
             <div class="pus-saring" role="group" aria-label="Rumpun buku">
                 {RUMPUN
                     .iter()
@@ -165,70 +187,90 @@ pub fn halaman() -> AnyView {
                     })
                     .collect_view()}
             </div>
-            <div class="pus-rak" aria-live="polite">
-                {move || {
-                    let pilih = rumpun.get();
-                    BUKU.iter()
-                        .filter(|b| pilih == 0 || b.rumpun == pilih)
-                        .enumerate()
-                        .map(|(i, b)| kartu(i, b, keadaan))
-                        .collect_view()
+            <div role="status" class="pus-hasil">
+                {move || match hasil.get().len() {
+                    0 => "Tidak ada buku yang cocok.".to_owned(),
+                    6 => String::new(),
+                    n => format!("{n} dari 6 jilid"),
                 }}
+                {move || (hasil.get().len()<6).then(|| view!{
+                    <button on:click=move |_| {rumpun.set(0);kueri.set(String::new());}>"Tampilkan semua"</button>
+                })}
+            </div>
+            <div class="pus-rak">
+                {move || hasil.get().into_iter().enumerate().map(|(i,n)| kartu(i,&BUKU[n],keadaan)).collect_view()}
             </div>
             <p class="pus-terbuka">
-                "Kalender akademik dan buku SOP di situs ini tetap terbuka untuk umum. "
+                "Layanan publik "
                 <a href=Halaman::Kalender.jalur()>"Buka kalender"</a>
                 " · "
                 <a href=Halaman::Sop.jalur()>"Cari SOP"</a>
             </p>
-            {move || masuk.get().then(lampiran)}
+            {move || identitas.get().is_some().then(lampiran)}
             {move || {
-                katalog.with(|v| v["akses"].is_object().then(|| kelola(v)))
+                katalog.with(|v| (identitas.get().is_some_and(|u| u.2 == "admin") && v["akses"].is_object()).then(|| kelola(v)))
             }}
         </div>
     }
     .into_any()
 }
 
-/// Panggung pembuka: enam punggung buku di bawah lampu.
-fn pembuka() -> impl IntoView {
+fn sesuai(b: &Buku, q: &str) -> bool {
+    let istilah = match b.kunci {
+        "3" => "sop",
+        "6" => "sumber daya manusia",
+        "2" => "biaya",
+        _ => "",
+    };
+    let cari = format!("{} {} {} {}", b.kunci, b.nama, b.uraian, istilah).to_lowercase();
+    q.split_whitespace()
+        .filter(|k| !matches!(*k, "buku" | "jilid"))
+        .all(|k| {
+            if ["i", "ii", "iii", "iv", "v", "vi"].contains(&k) {
+                b.romawi.eq_ignore_ascii_case(k)
+            } else {
+                cari.contains(k)
+            }
+        })
+}
+
+fn pembuka(
+    keadaan: impl Fn(&str) -> Keadaan + Copy + Send + Sync + 'static,
+    jeda: RwSignal<bool>,
+) -> impl IntoView {
+    let kini = move || keadaan(GABUNGAN);
     view! {
-        <section class="pus-buka">
-            <div class="pus-cahaya" aria-hidden="true"></div>
-            <div class="pus-debu" aria-hidden="true">
-                {(0..14).map(|_| view! { <i></i> }).collect_view()}
-            </div>
+        <section class="pus-buka" id="buku-gabungan" class:terbuka=move || kini()==Keadaan::Siap>
             <div class="pus-kata">
-                <p class="pus-arab" lang="ar" dir="rtl">
-                    "المكتبة الرقمية"
-                </p>
-                <h1>"Pustaka Kurikulum"</h1>
-                <p>{format!("Enam jilid kurikulum madrasah edisi {EDISI} dalam satu rak.")}</p>
-                <p>
-                    "Buku kurikulum merupakan dokumen internal madrasah. Pembacaan hanya tersedia bagi akun yang telah memperoleh izin."
-                </p>
-                <p class="pus-mitra">
-                    <img src="/kurikulum/seni/icn.png" alt="" width="34" height="34" />
-                    <span>{MITRA}<small>"Mitra digital irsyads.com"</small></span>
-                </p>
+                <p class="pus-edisi">{format!("MA ICN   /   {TAHUN}   /   {EDISI}")}</p>
+                <h1>"Pustaka "<em>"Kurikulum"</em></h1>
+                <p class="pus-judul">{TERPADU} <span>{format!(" · {HAL_TERPADU} halaman")}</span></p>
+                <p class="pus-ringkas">"Usulan untuk telaah internal, belum disahkan. Hanya dapat dibaca di Google Drive oleh akun yang diizinkan."</p>
+                {keterangan(kini)}
+                <div class="pus-aksi">
+                    {move || tombol(kini(), GABUNGAN, TERPADU)}
+                    <a href="#koleksi">"Lihat enam jilid"{ikon("down")}</a>
+                </div>
             </div>
-            <div class="pus-panggung">
-                {BUKU
-                    .iter()
-                    .map(|b| {
-                        view! {
-                            <a
-                                class=format!("pus-punggung p{}", b.kunci)
-                                href=format!("#buku-{}", b.kunci)
-                                aria-label=format!("Buku {}, {}", b.romawi, b.judul)
-                            >
-                                <b>{b.romawi}</b>
-                                <span>{b.judul}</span>
-                            </a>
-                        }
-                    })
-                    .collect_view()}
+            <div class="pus-panggung" aria-hidden="true">
+                <div class="pus-lengkung">
+                    <div class="pus-cahaya"></div>
+                    <div class="pus-debu">{(0..12).map(|_|view!{<i></i>}).collect_view()}</div>
+                    <p lang="ar" dir="rtl">"المكتبة الرقمية"</p>
+                    <div class="pus-deret">
+                        {BUKU.iter().enumerate().map(|(i,b)| view!{
+                            <div class=format!("pus-punggung p{}",b.kunci) style=format!("--j:{i}")>
+                                <b>{b.romawi}</b><span>{b.judul}</span><i></i>
+                            </div>
+                        }).collect_view()}
+                    </div>
+                </div>
             </div>
+            <button class="pus-putar" type="button" aria-pressed=move || jeda.get().to_string()
+                aria-label="Jeda animasi" title=move || if jeda.get() {"Lanjutkan animasi"} else {"Jeda animasi"}
+                on:click=move |_| jeda.update(|x| *x = !*x)>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d=move || if jeda.get() {"M6 4L20 12L6 20Z"} else {"M5 4H10V20H5ZM14 4H19V20H14Z"}/></svg>
+            </button>
         </section>
     }
 }
@@ -241,24 +283,6 @@ fn gembok() -> impl IntoView {
             <path class="lubang" d="M12 14.5v3" />
         </svg>
     }
-}
-/// Memiringkan buku mengikuti penunjuk. Sentuhan tidak memicu gerakan ini.
-fn miring(e: &ev::PointerEvent) {
-    if e.pointer_type() != "mouse" {
-        return;
-    }
-    let Some(el) = e
-        .current_target()
-        .and_then(|t| t.dyn_into::<web_sys::HtmlElement>().ok())
-    else {
-        return;
-    };
-    let k = el.get_bounding_client_rect();
-    let x = (f64::from(e.client_x()) - k.left()) / k.width().max(1.0) - 0.5;
-    let y = (f64::from(e.client_y()) - k.top()) / k.height().max(1.0) - 0.5;
-    let gaya = el.style();
-    let _ = gaya.set_property("--mx", &format!("{x:.3}"));
-    let _ = gaya.set_property("--my", &format!("{y:.3}"));
 }
 fn kartu(
     urut: usize,
@@ -275,7 +299,7 @@ fn kartu(
             }
             style=format!("--i:{urut}")
         >
-            <div class="pus-alas" on:pointermove=move |e| miring(&e)>
+            <div class="pus-alas">
                 <div class="pus-buku" aria-hidden="true">
                     <div class="lembar"></div>
                     <div class="punggung">
@@ -318,11 +342,6 @@ fn keterangan(kini: impl Fn() -> Keadaan + Copy + Send + Sync + 'static) -> impl
     view! {
         <ul class="pus-status">
             <li>{gembok()}{move || kini().label()}</li>
-            <li>"Dokumen internal madrasah"</li>
-            <li>"Akses terbatas"</li>
-            <li>"Telaah internal"</li>
-            <li>"Usulan, belum disahkan"</li>
-            <li>"Hanya baca"</li>
         </ul>
     }
 }
@@ -377,35 +396,10 @@ fn tombol(k: Keadaan, kunci: &str, nama: &str) -> AnyView {
         }
     }
 }
-fn gabungan(keadaan: impl Fn(&str) -> Keadaan + Copy + Send + Sync + 'static) -> impl IntoView {
-    let kini = move || keadaan(GABUNGAN);
-    view! {
-        <section
-            class=move || {
-                if kini() == Keadaan::Siap { "pus-gabungan terbuka" } else { "pus-gabungan" }
-            }
-            id="buku-gabungan"
-        >
-            <div class="pus-kotak" aria-hidden="true">
-                {BUKU
-                    .iter()
-                    .map(|b| view! { <i class=format!("p{}", b.kunci)>{b.romawi}</i> })
-                    .collect_view()}
-            </div>
-            <div class="pus-info">
-                <p class="pus-nomor">"Edisi lengkap"<span>{cap(HAL_TERPADU)}</span></p>
-                <h2>{TERPADU}</h2>
-                <p>"Seluruh jilid dalam satu naskah, untuk staf yang berhak membaca keenam bukunya."</p>
-                {keterangan(kini)}
-                {move || tombol(kini(), GABUNGAN, TERPADU)}
-            </div>
-        </section>
-    }
-}
 /// Bahan kerja staf yang bukan buku.
 fn lampiran() -> AnyView {
     use crate::halaman::unduh;
-    let sop = api::ambil("api/media/sop.json");
+    let sop = RwSignal::new(None::<Sinyal>);
     view! {
         <section class="pus-lampiran">
             <h2>"Formulir dan bahan kerja"</h2>
@@ -414,9 +408,13 @@ fn lampiran() -> AnyView {
                 {unduh("formulir.zip", "Semua formulir")}{unduh("paparan.pdf", "Paparan PDF")}
                 {unduh("audit.pdf", "Catatan audit")}
             </div>
-            <div class="duo">
+            <button class="garis" hidden=move || sop.get().is_some()
+             on:click=move |_| sop.set(Some(api::ambil("api/media/sop.json")))> "Pilih formulir satu per satu" </button>
+            <div class="duo" role="status">
                 {move || {
-                    sop.with(|v| {
+                    sop.get().map(|data| data.with(|v| {
+                        if v.is_null(){return view!{<p>"Memuat formulir…"</p>}.into_any();}
+                        if v.get("error").is_some(){return view!{<p>"Daftar formulir belum tersedia."</p>}.into_any();}
                         v["forms"]
                             .as_object()
                             .map(|o| {
@@ -427,7 +425,7 @@ fn lampiran() -> AnyView {
                                     ))
                                     .collect_view()
                             })
-                    })
+                    .into_any()}))
                 }}
             </div>
         </section>
@@ -470,6 +468,7 @@ fn alih_izin(m: &mut Value, kunci: &str, daftar: &str, nilai: &Value) {
 fn kelola(v: &Value) -> AnyView {
     let aksi = Aksi::baru();
     let revisi = v["akses"]["revisi"].clone();
+    let awal = revisi == 0;
     let matriks = RwSignal::new(v["akses"]["buku"].clone());
     let orang = StoredValue::new(baris(&v["orang"]));
     let tautan = v["tautan"].clone();
@@ -500,7 +499,7 @@ fn kelola(v: &Value) -> AnyView {
                 <button class="btn" disabled=move || aksi.sibuk.get() on:click=simpan>
                     "Simpan izin"
                 </button>
-                <button class="garis" on:click=move |_| matriks.set(rancangan())>
+                <button class="garis" hidden=!awal on:click=move |_| matriks.set(rancangan())>
                     "Isi dengan rancangan awal"
                 </button>
             </div>
@@ -603,5 +602,27 @@ fn izin(
                 </select>
             </div>
         </fieldset>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cari_buku_dan_status() {
+        assert!(sesuai(&BUKU[2], "sop"));
+        assert!(sesuai(&BUKU[1], "buku ii anggaran"));
+        assert!(!sesuai(&BUKU[2], "jilid ii"));
+        assert!(sesuai(&BUKU[5], "beban guru"));
+        let user = json!({"user":{"must_change":false}});
+        assert!(
+            Keadaan::dari(
+                &user,
+                &json!({"buku":{"2":{"boleh":false,"siap":true}}}),
+                "2"
+            ) == Keadaan::TanpaIzin
+        );
+        assert!(Keadaan::dari(&Value::Null, &Value::Null, "1") == Keadaan::Memeriksa);
     }
 }

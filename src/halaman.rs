@@ -129,6 +129,7 @@ fn beranda() -> impl IntoView {
             </div>
             <span class="tahun">"TAHUN PELAJARAN " <b>{move||agenda.with(|k|k.tahun.clone())}</b></span>
         </section>
+        {crate::layanan::direktori()}
         <div class="baris">
             <h2>"Akses cepat"</h2>
             <a href=Halaman::Tim.jalur()>"Ruang tim"{ikon("right")}</a>

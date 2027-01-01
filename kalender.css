@@ -294,7 +294,6 @@ body:has(.kal-modal[open]){overflow:hidden}
 @media(forced-colors:active){.kal-sampul h1 em{color:CanvasText}}
 
 /* Nama bulan dan tanggal Hijriah */
-@font-face{font-family:Amiri;src:url(/kurikulum/fonts/amiri.ttf) format("truetype");font-display:swap;font-weight:400}
 .kal [lang=ar]{font-family:Amiri,"Traditional Arabic",serif;font-weight:400;line-height:1.35;letter-spacing:normal}
 .kal-khat{font-size:25px;text-align:left;color:#ffdf9d;margin:-12px 0 10px}
 .kal-hilal{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;color:var(--jade);margin:-6px 0 16px;font-size:14px;font-weight:600}
