@@ -52,14 +52,24 @@ impl Jam {
         opsi
     }
 
-    fn teks(self, banyak: usize) -> String {
+    fn rentang(self, banyak: usize) -> String {
         let s = self.slot();
         let rentang = if banyak == 1 {
             s.jp.to_string()
         } else {
             format!("{}–{}", s.jp, usize::from(s.jp) + banyak - 1)
         };
-        format!("{} · JP {rentang} · {}", HARI[self.h], s.kelas[self.k].1)
+        format!("{} · JP {rentang}", HARI[self.h])
+    }
+
+    fn teks(self, banyak: usize) -> String {
+        format!("{} · {}", self.rentang(banyak), self.slot().kelas[self.k].1)
+    }
+
+    fn rincian(self, banyak: usize) -> String {
+        let s = self.slot();
+        let akhir = &pekan().hari[self.h][self.posisi + banyak - 1];
+        format!("{} · {}–{} WIB", s.kelas[self.k].1, s.mulai, akhir.akhir)
     }
 }
 
@@ -107,9 +117,10 @@ fn opsi(awal: Jam, jp: usize) -> AnyView {
     }
     let n = calon.len();
     let ganti = RwSignal::new(0_usize);
-    let tujuan_tersedia = calon.clone();
+    let tujuan_tersedia = StoredValue::new(calon.clone());
+    let dipilih = move || tujuan_tersedia.with_value(|daftar| daftar[ganti.get()]);
     let url = move || {
-        let tujuan = tujuan_tersedia[ganti.get()];
+        let tujuan = dipilih();
         let encode = |s: &str| {
             js_sys::encode_uri_component(s)
                 .as_string()
@@ -127,10 +138,11 @@ fn opsi(awal: Jam, jp: usize) -> AnyView {
         <label>{format!("{n} pilihan tanpa bentrok mengajar")}
             <select on:change=move|e|{if let Ok(i)=event_target_value(&e).parse::<usize>(){if i<n{ganti.set(i);}}}>
                 {calon.iter().enumerate().map(|(i,j)|view!{
-                    <option value=i.to_string()>{format!("{} · {}",j.teks(jp),kode(j.slot().kelas[j.k].0))}</option>
+                    <option value=i.to_string()>{format!("{} · {}",kode(j.slot().kelas[j.k].0),j.rentang(jp))}</option>
                 }).collect_view()}
             </select>
         </label>
+        <output aria-live="polite">{move ||dipilih().rincian(jp)}</output>
         <p>"Simulasi memeriksa kedua pengampu pada jadwal reguler. Periksa tanggal, piket, dan izin. Rekan guru dan Wakakur tetap perlu menyetujui."</p>
         <a href=url>"Siapkan tukar jam"</a>
     }.into_any()

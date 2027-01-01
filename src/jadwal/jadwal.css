@@ -64,6 +64,7 @@
 .kb-tukar{width:100%;min-width:0;padding:16px;background:var(--surface);border-radius:12px;border:1px solid var(--tepi)}
 .kb-tukar label,.kb-tukar p{display:block;color:var(--muted);font-size:14px;margin-block:12px}
 .kb-tukar select{margin-top:5px}
+.kb-tukar output{display:block;color:var(--laut);font-size:14px;font-weight:600}
 .kb-tukar a{display:inline-flex;background:var(--laut);color:var(--surface)}
 .kb-tukar a:hover{color:var(--laut)}
 .kb-sisi{display:grid;gap:20px;min-width:0}
@@ -178,7 +179,8 @@
 @media(max-width:370px){.kb-pilih button{padding-inline:8px;font-size:12px}.kb-hari button{padding-inline:1px}.kb-navigasi{font-size:12px}.kb-cetak{min-width:26px}}
 @media(prefers-reduced-motion:reduce){.kbm *,.kbm *::after{animation:none!important;transition:none!important}}
 @media print{
- @page{size:A4 landscape;margin:10mm}
+ @page{size:A4 landscape;margin:10mm;background:white}
+ :root,:root[data-theme=dark]{color-scheme:light;--bg:white;--surface:white;--ink:#000}
  html,body,main.wrap{margin:0;padding:0;background:white!important;width:100%}
  .kbm *{animation:none!important;box-shadow:none!important}
  .kb-navigasi,.kb-filter,.kb-langit,.kb-hari,.kb-detail,.kb-sisi,.kb-hero [lang=ar],.kb-alat,.kb-klinik .btn,.kb-klinik small,.kb-kepala+.kb-panduan,.kb-hero:before,.kb-catatan:has(a[href*="/kalender/"]){display:none!important}
