@@ -164,7 +164,7 @@ pub fn halaman() -> AnyView {
     });
     let jeda = RwSignal::new(false);
     view! {
-        <div class="pus" class:pus-jeda=move || jeda.get()>
+        <div class="pus" class:jeda=move || jeda.get()>
             {pembuka(keadaan,jeda)}
             <div class="pus-cari" id="koleksi">
                 <h2>"Koleksi per jilid"</h2>
@@ -245,7 +245,9 @@ fn pembuka(
                 <p class="pus-edisi">{format!("MA ICN   /   {TAHUN}   /   {EDISI}")}</p>
                 <h1>"Pustaka "<em>"Kurikulum"</em></h1>
                 <p class="pus-judul">{TERPADU} <span>{format!(" · {HAL_TERPADU} halaman")}</span></p>
-                <p class="pus-ringkas">"Usulan untuk telaah internal, belum disahkan. Hanya dapat dibaca di Google Drive oleh akun yang diizinkan."</p>
+                <p class="pus-ringkas">
+                    "Buku kurikulum merupakan dokumen internal madrasah. Pembacaan hanya tersedia bagi akun yang telah memperoleh izin. Edisi ini masih usulan untuk telaah internal, belum disahkan."
+                </p>
                 {keterangan(kini)}
                 <div class="pus-aksi">
                     {move || tombol(kini(), GABUNGAN, TERPADU)}
@@ -266,11 +268,7 @@ fn pembuka(
                     </div>
                 </div>
             </div>
-            <button class="pus-putar" type="button" aria-pressed=move || jeda.get().to_string()
-                aria-label="Jeda animasi" title=move || if jeda.get() {"Lanjutkan animasi"} else {"Jeda animasi"}
-                on:click=move |_| jeda.update(|x| *x = !*x)>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d=move || if jeda.get() {"M6 4L20 12L6 20Z"} else {"M5 4H10V20H5ZM14 4H19V20H14Z"}/></svg>
-            </button>
+            {crate::visual::jeda(jeda)}
         </section>
     }
 }

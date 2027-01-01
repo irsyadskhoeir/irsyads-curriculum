@@ -1,6 +1,24 @@
 //! Navigasi ke halaman resmi. Sesi dan data tetap dikelola oleh layanan asal.
-use crate::visual::ikon;
+use crate::{api::Sinyal, visual::ikon};
 use leptos::{ev, html, prelude::*};
+
+/// Halaman asal yang meminta login portal akademik.
+const MASUK: [&str; 12] = [
+    "murid",
+    "presensi",
+    "jurnal",
+    "karakter",
+    "buku-kerja",
+    "rapor",
+    "asesmen",
+    "struktur",
+    "program-kurikulum",
+    "kurikulum",
+    "admin",
+    "buku-admin",
+];
+/// Hanya ditawarkan kepada pengelola yang sudah masuk. Halaman asal tetap memeriksa sesinya sendiri.
+const PENGELOLA: [&str; 3] = ["kurikulum", "admin", "buku-admin"];
 
 struct Bagian(
     &'static str,
@@ -48,6 +66,12 @@ const BAGIAN: &[Bagian] = &[
             ("Program kurikulum", "program", "rencana"),
             ("Kalender madrasah", "kalender", "akademik agenda"),
             ("Layanan akademik", "layanan", "informasi"),
+            (
+                "Monitoring program",
+                "program-kurikulum",
+                "pemantauan evaluasi",
+            ),
+            ("Administrasi buku", "buku-admin", "pengaturan"),
             ("Studio kurikulum", "kurikulum", "peninjau"),
             ("Admin kurikulum", "admin", "monitoring pengaturan"),
             ("Beranda akademik", "index", "utama"),
@@ -69,7 +93,19 @@ fn alamat(slug: &str) -> String {
     }
 }
 
+fn tampak(slug: &str, pengelola: bool) -> bool {
+    pengelola || !PENGELOLA.contains(&slug)
+}
+
 pub fn direktori() -> impl IntoView {
+    let sesi = expect_context::<Sinyal>();
+    let pengelola = Memo::new(move |_| {
+        sesi.with(|s| {
+            let u = &s["user"];
+            u["must_change"] == false
+                && ["admin", "wakakur", "kepala"].contains(&u["role"].as_str().unwrap_or_default())
+        })
+    });
     let cari = NodeRef::<html::Input>::new();
     let buka = RwSignal::new(false);
     let kueri = RwSignal::new(String::new());
@@ -110,9 +146,10 @@ pub fn direktori() -> impl IntoView {
                 <div class="lay-isi">
                     {move || {
                         let q=kueri.get().to_lowercase();
+                        let kelola=pengelola.get();
                         let grup = BAGIAN.iter().filter_map(|Bagian(judul, isi)|{
-                            let tautan = isi.iter().filter(|(n,_,k)| cocok(n,k,&q)).map(|(n,s,_)|view!{
-                                <a href=alamat(s)>{*n}{ikon("right")}</a>
+                            let tautan = isi.iter().filter(|(n,s,k)| tampak(s,kelola) && cocok(n,k,&q)).map(|(n,s,_)|view!{
+                                <a href=alamat(s)><span>{*n}{MASUK.contains(s).then(||view!{<small>{ikon("lock")}"Login portal"</small>})}</span>{ikon("right")}</a>
                             }).collect::<Vec<_>>();
                             (!tautan.is_empty()).then(||view!{<div><h3>{*judul}</h3>{tautan}</div>})
                         }).collect::<Vec<_>>();
@@ -140,6 +177,13 @@ mod tests {
                 assert!(rute.insert(url));
             }
         }
+        for khusus in MASUK.iter().chain(&PENGELOLA) {
+            assert!(rute.contains(&alamat(khusus)));
+        }
+        for khusus in PENGELOLA {
+            assert!(!tampak(khusus, false) && tampak(khusus, true));
+        }
+        assert!(tampak("jadwal", false));
         assert!(cocok("Jadwal mengajar", "kbm kelas guru", "jadwal guru"));
     }
 }

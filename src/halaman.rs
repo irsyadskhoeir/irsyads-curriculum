@@ -55,6 +55,7 @@ fn tanda(s: Status) -> impl IntoView {
 }
 fn beranda() -> impl IntoView {
     let agenda = agenda_terbaru();
+    let jeda = RwSignal::new(false);
     let pintu = [
         (
             "calendar",
@@ -93,7 +94,7 @@ fn beranda() -> impl IntoView {
     });
     on_cleanup(move || tombol.remove());
     view! {
-        <section class="hero">
+        <section class="hero" class:jeda=move || jeda.get()>
             <div class="panorama" aria-hidden="true">
                 <div class="awan"></div>
                 <div class="rasi"><i></i><i></i><i></i><i></i><i></i></div>
@@ -128,6 +129,7 @@ fn beranda() -> impl IntoView {
                 </div>
             </div>
             <span class="tahun">"TAHUN PELAJARAN " <b>{move||agenda.with(|k|k.tahun.clone())}</b></span>
+            {crate::visual::jeda(jeda)}
         </section>
         {crate::layanan::direktori()}
         <div class="baris">

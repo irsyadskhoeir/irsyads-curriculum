@@ -382,8 +382,11 @@ output{display:block;padding:12px;background:var(--surface);font-family:monospac
 .lay-isi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px;margin-top:22px}
 .lay-isi h3{font:600 22px var(--font-serif);margin-bottom:14px}
 .lay-isi a{justify-content:space-between;min-height:44px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.lay-isi a svg{width:16px;transition:transform .25s}
-.lay-isi a:is(:hover,:focus-visible) svg{transform:translateX(5px)}
+.lay-isi a>svg{width:16px;transition:transform .25s}
+.lay-isi a>span{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px}
+.lay-isi small{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
+.lay-isi small svg{width:13px;height:13px}
+.lay-isi a:is(:hover,:focus-visible)>svg{transform:translateX(5px)}
 @media(max-width:960px){.lay-cepat{display:none}.lay-isi{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:690px){.lay-head{align-items:stretch;flex-direction:column;gap:8px}.lay-head label{margin:0}.lay-head button svg:last-child{margin-left:auto}.lay-isi{grid-template-columns:1fr}.lay-head kbd{display:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -398,3 +401,17 @@ output{display:block;padding:12px;background:var(--surface);font-family:monospac
  @keyframes ganti-tema{from{transform:rotate(-70deg) scale(.65);opacity:0}}
 }
 @media print{.layanan{display:none}}
+
+/* Jeda untuk gerak yang terus berjalan */
+.putar{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff4;border-radius:50%;background:#0b1d35a6;color:#fffaf0}
+.putar:hover{background:#fffaf0;color:#0b1d35}
+.putar svg{width:16px;height:16px;fill:currentColor}
+.jeda *,.jeda *:before,.jeda *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.putar{display:none}}
+@media print{.putar{display:none}}
+/* Selama aplikasi dimuat, ikuti tema perangkat dan tampilkan lambang madrasah. */
+@media(prefers-color-scheme:dark){html:not([data-theme]){--bg:#09172b;--surface:#102640;color-scheme:dark}}
+body:not(:has(>:not(noscript,script)))::before{content:"";position:fixed;inset:0;margin:auto;width:72px;height:72px;background:url(/kurikulum/seni/icn.png) center/contain no-repeat;clip-path:polygon(50% 9%,63% 22%,78% 22%,78% 37%,91% 50%,78% 63%,78% 78%,63% 78%,50% 91%,37% 78%,22% 78%,22% 63%,9% 50%,22% 37%,22% 22%,37% 22%);animation:muat-masuk .5s .25s both,muat-denyut 1.8s .75s ease-in-out infinite alternate}
+@keyframes muat-masuk{from{opacity:0}}
+@keyframes muat-denyut{to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){body:not(:has(>:not(noscript,script)))::before{animation:none}}
