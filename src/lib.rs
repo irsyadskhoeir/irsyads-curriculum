@@ -4,6 +4,7 @@ mod api;
 mod cari;
 pub mod data;
 mod halaman;
+mod jadwal;
 mod kalender;
 mod muat;
 mod presentasi;
@@ -22,6 +23,10 @@ pub const DASAR: &str = "/kurikulum";
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Halaman {
     Beranda,
+    Jadwal,
+    Matriks,
+    Asrama,
+    Klinik,
     Kalender,
     Sunting,
     Pustaka,
@@ -46,6 +51,10 @@ impl Halaman {
         let bagian: Vec<&str> = sisa.trim_matches('/').split('/').collect();
         match bagian[..] {
             [""] => Self::Beranda,
+            ["jadwal"] => Self::Jadwal,
+            ["matriks"] => Self::Matriks,
+            ["asrama"] => Self::Asrama,
+            ["klinik"] => Self::Klinik,
             ["sunting"] => Self::Sunting,
             ["kalender"] => Self::Kalender,
             ["pustaka"] => Self::Pustaka,
@@ -63,6 +72,10 @@ impl Halaman {
     pub fn jalur(&self) -> String {
         match self {
             Self::Beranda | Self::TidakAda => format!("{DASAR}/"),
+            Self::Jadwal => format!("{DASAR}/jadwal/"),
+            Self::Matriks => format!("{DASAR}/matriks/"),
+            Self::Asrama => format!("{DASAR}/asrama/"),
+            Self::Klinik => format!("{DASAR}/klinik/"),
             Self::Sunting => format!("{DASAR}/sunting/"),
             Self::Kalender => format!("{DASAR}/kalender/"),
             Self::Pustaka => format!("{DASAR}/pustaka/"),
@@ -79,6 +92,10 @@ impl Halaman {
     pub fn judul(&self) -> String {
         match self {
             Self::Beranda => "Irsyads Curriculum".into(),
+            Self::Jadwal => "Jadwal mengajar · MA ICN".into(),
+            Self::Matriks => "Matriks guru · MA ICN".into(),
+            Self::Asrama => "Rutinitas asrama · MA ICN".into(),
+            Self::Klinik => "Klinik pembelajaran · MA ICN".into(),
             Self::Sunting => "Sunting isi · Irsyads Curriculum".into(),
             Self::Kalender => "Kalender Akademik · MA Insan Cendekia Nusantara".into(),
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
@@ -107,6 +124,10 @@ impl Halaman {
     pub fn semua() -> Vec<Self> {
         let mut daftar = vec![
             Self::Beranda,
+            Self::Jadwal,
+            Self::Matriks,
+            Self::Asrama,
+            Self::Klinik,
             Self::Kalender,
             Self::Sunting,
             Self::Dokumen("r36a-47".into()),
@@ -132,7 +153,8 @@ fn App() -> impl IntoView {
     let halaman = Halaman::dari(&window().location().pathname().unwrap_or_default());
     document().set_title(&halaman.judul());
     let kini = |tujuan: &Halaman| match (&halaman, tujuan) {
-        (Halaman::Dokumen(_), Halaman::Sop) => Some("true"),
+        (Halaman::Matriks | Halaman::Asrama | Halaman::Klinik, Halaman::Jadwal)
+        | (Halaman::Dokumen(_), Halaman::Sop) => Some("true"),
         (a, b) if a == b => Some("page"),
         _ => None,
     };
@@ -142,6 +164,7 @@ fn App() -> impl IntoView {
     let buka = RwSignal::new(false);
     let menu = [
         (Halaman::Beranda, "Beranda"),
+        (Halaman::Jadwal, "Jadwal"),
         (Halaman::Kalender, "Kalender"),
         (Halaman::Sop, "Cari SOP"),
         (Halaman::Pustaka, "Pustaka"),

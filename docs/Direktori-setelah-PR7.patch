@@ -1,0 +1,72 @@
+diff --git a/src/layanan.rs b/src/layanan.rs
+index 7183e44..28258cd 100644
+--- a/src/layanan.rs
++++ b/src/layanan.rs
+@@ -1,3 +1,3 @@
+ //! Navigasi ke halaman resmi. Sesi dan data tetap dikelola oleh layanan asal.
+-use crate::visual::ikon;
++use crate::{visual::ikon, Halaman};
+ use leptos::{ev, html, prelude::*};
+@@ -14,7 +14,5 @@ const BAGIAN: &[Bagian] = &[
+             ("Jadwal mengajar", "jadwal", "kbm kelas guru"),
+-            (
+-                "Matriks guru",
+-                "jadwal.html#tab-matriks",
+-                "direktori pengampu pelajaran",
+-            ),
++            ("Matriks guru", "matriks", "direktori pengampu pelajaran"),
++            ("Rutinitas asrama", "asrama", "jadwal harian"),
++            ("Jadwal klinik", "jadwal-klinik", "jam layanan pendampingan"),
+             ("Info murid", "info-murid", "siswa"),
+@@ -24,3 +22,7 @@ const BAGIAN: &[Bagian] = &[
+             ("Perkembangan murid", "karakter", "siswa"),
+-            ("Klinik pembelajaran", "klinik", "pendampingan"),
++            (
++                "Klinik pembelajaran · portal lama",
++                "klinik",
++                "pendampingan",
++            ),
+         ],
+@@ -64,6 +66,8 @@ fn cocok(nama: &str, kata: &str, q: &str) -> bool {
+ fn alamat(slug: &str) -> String {
+-    if slug == "jadwal.html#tab-matriks" {
+-        format!("/{slug}")
+-    } else {
+-        format!("/{slug}.html")
++    match slug {
++        "jadwal" => Halaman::Jadwal.jalur(),
++        "matriks" => Halaman::Matriks.jalur(),
++        "asrama" => Halaman::Asrama.jalur(),
++        "jadwal-klinik" => Halaman::Klinik.jalur(),
++        _ => format!("/{slug}.html"),
+     }
+@@ -96,3 +100,3 @@ pub fn direktori() -> impl IntoView {
+                 <div class="lay-cepat">
+-                    <a href="/jadwal.html">"Jadwal"</a>
++                    <a href=Halaman::Jadwal.jalur()>"Jadwal"</a>
+                     <a href="/presensi.html">"Presensi"</a>
+@@ -108,3 +112,3 @@ pub fn direktori() -> impl IntoView {
+             <div hidden=move || !tampil() id="lay-daftar">
+-                <p>"Layanan ini dibuka di portal akademik. Gunakan akun portal untuk halaman yang memerlukan login."</p>
++                <p>"Jadwal dan matriks tersedia di sini. Gunakan akun portal asal untuk layanan yang masih memerlukannya."</p>
+                 <div class="lay-isi">
+@@ -137,4 +141,11 @@ mod tests {
+                 let url = alamat(slug);
+-                assert!(url.starts_with('/') && !url[1..].contains('/'));
+-                assert!(url.contains(".html") && !url.contains('?'));
++                if url.starts_with("/kurikulum/") {
++                    assert!(matches!(
++                        Halaman::dari(&url),
++                        Halaman::Jadwal | Halaman::Matriks | Halaman::Asrama | Halaman::Klinik
++                    ));
++                } else {
++                    assert!(url.starts_with('/') && !url[1..].contains('/'));
++                    assert_eq!(url, format!("/{slug}.html"));
++                }
+                 assert!(rute.insert(url));
+@@ -143,2 +154,5 @@ mod tests {
+         assert!(cocok("Jadwal mengajar", "kbm kelas guru", "jadwal guru"));
++        assert_eq!(alamat("jadwal"), Halaman::Jadwal.jalur());
++        assert_eq!(alamat("matriks"), Halaman::Matriks.jalur());
++        assert_eq!(alamat("presensi"), "/presensi.html");
+     }

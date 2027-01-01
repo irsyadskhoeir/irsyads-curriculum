@@ -80,6 +80,18 @@ fn main() -> Result<(), Box<dyn Error>> {
                 1,
             );
         }
+        if !matches!(
+            h,
+            Halaman::Jadwal | Halaman::Matriks | Halaman::Asrama | Halaman::Klinik
+        ) {
+            halaman = halaman
+                .split_inclusive('>')
+                .filter(|tag| {
+                    !tag.trim_start().starts_with("<link rel=\"stylesheet\"")
+                        || !tag.contains("href=\"/kurikulum/jadwal-")
+                })
+                .collect();
+        }
         fs::write(tempat.join("index.html"), halaman)?;
     }
     let hilang = format!(

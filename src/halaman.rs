@@ -11,6 +11,9 @@ use leptos::{ev, html};
 pub(crate) fn tampil(h: &Halaman) -> AnyView {
     match h {
         Halaman::Beranda => beranda().into_any(),
+        Halaman::Jadwal | Halaman::Matriks | Halaman::Asrama | Halaman::Klinik => {
+            crate::jadwal::halaman(h, agenda_terbaru)
+        }
         Halaman::Sunting => {
             view! {<section class="penyunting"><crate::sunting::Sunting/></section>}.into_any()
         }
@@ -53,29 +56,41 @@ pub(crate) fn hari_ini() -> String {
 fn tanda(s: Status) -> impl IntoView {
     view! { <span class=s.kelas()>{s.label()}</span> }
 }
+const PINTU: [(&str, &str, &str, Halaman); 6] = [
+    (
+        "jadwal",
+        "Jadwal mengajar",
+        "Kelas, hari, dan jam pelajaran",
+        Halaman::Jadwal,
+    ),
+    (
+        "matriks",
+        "Matriks guru",
+        "Pengampu dan beban mingguan",
+        Halaman::Matriks,
+    ),
+    (
+        "calendar",
+        "Kalender akademik",
+        "Agenda dan tanggal penting",
+        Halaman::Kalender,
+    ),
+    (
+        "sop",
+        "Pencarian SOP",
+        "Prosedur sesuai kejadian",
+        Halaman::Sop,
+    ),
+    ("book", "Pustaka", "Buku dan formulir", Halaman::Pustaka),
+    (
+        "meet",
+        "Rapat kerja",
+        "Paparan dan hasil rapat",
+        Halaman::Paparan,
+    ),
+];
 fn beranda() -> impl IntoView {
     let agenda = agenda_terbaru();
-    let pintu = [
-        (
-            "calendar",
-            "Kalender akademik",
-            "Agenda dan tanggal penting",
-            Halaman::Kalender,
-        ),
-        (
-            "sop",
-            "Pencarian SOP",
-            "Prosedur sesuai kejadian",
-            Halaman::Sop,
-        ),
-        ("book", "Pustaka", "Buku dan formulir", Halaman::Pustaka),
-        (
-            "meet",
-            "Rapat kerja",
-            "Paparan dan hasil rapat",
-            Halaman::Paparan,
-        ),
-    ];
     let cari = NodeRef::<html::Input>::new();
     let tombol = window_event_listener(ev::keydown, move |e| {
         if e.key() == "/"
@@ -134,7 +149,7 @@ fn beranda() -> impl IntoView {
             <a href=Halaman::Tim.jalur()>"Ruang tim"{ikon("right")}</a>
         </div>
         <div class="pintu">
-            {pintu
+            {PINTU
                 .map(|(i, n, s, h)| {
                     view! {
                         <a href=h.jalur() class=format!("pintuitem {i}")>
