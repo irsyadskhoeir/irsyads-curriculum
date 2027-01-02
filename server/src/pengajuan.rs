@@ -75,16 +75,33 @@ pub async fn buat(
     Extension(s): Extension<Session>,
     Json(b): Json<ajuan::Baru>,
 ) -> Result<Json<Value>> {
-    app.write(s, move |db, u| {
-        let id = db.query_row("SELECT coalesce(max(id),0)+1 FROM ajuan", [], |r| r.get(0))?;
-        let a = ajuan::buat(db, u, &b, id, waktu(db)?)?;
-        db.execute(
-            "INSERT INTO ajuan(id,data) VALUES(?,?)",
-            params![id, serde_json::to_string(&a)?],
-        )?;
-        catat(db, u, &a, "Mengirim", "")
-    })
-    .await
+    app.write(s, move |db, u| buat_di_db(db, u, &b)).await
+}
+fn buat_di_db(db: &Connection, u: &User, b: &ajuan::Baru) -> Result<Json<Value>> {
+    let id = db.query_row("SELECT coalesce(max(id),0)+1 FROM ajuan", [], |r| r.get(0))?;
+    let a = ajuan::buat(db, u, b, id, waktu(db)?)?;
+    db.execute(
+        "INSERT INTO ajuan(id,data) VALUES(?,?)",
+        params![id, serde_json::to_string(&a)?],
+    )?;
+    catat(db, u, &a, "Mengirim", "")
+}
+impl guru::Simpan for Connection {
+    const AKUN: &'static str = "SELECT id,name AS nama FROM users";
+    fn baca_guru(&self, sql: &str, args: &[String]) -> Result<Vec<Value>> {
+        baris(self, sql, rusqlite::params_from_iter(args))
+    }
+    fn terbitkan(&self, u: &User, b: ajuan::Baru) -> Result<Value> {
+        Ok(buat_di_db(self, u, &b)?.0)
+    }
+}
+pub async fn guru(
+    State(app): State<App>,
+    Extension(s): Extension<Session>,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>> {
+    app.write(s, move |db, u| guru::proses(db, u, body).map(Json))
+        .await
 }
 pub async fn ubah(
     State(app): State<App>,

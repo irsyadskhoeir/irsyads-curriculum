@@ -1,0 +1,106 @@
+.gr{--gr-utama:#125f55;--gr-lapis:#e3f1e9;--gr-garis:#a9cbbf;--gr-bahaya:#a83d2a;--gr-emas:#99561c;--gr-sorot:#fff3d9;font-variant-numeric:tabular-nums;padding-block:6px 32px}
+[data-theme=dark] .gr{--gr-utama:#95e8cd;--gr-lapis:#163c43;--gr-garis:#386462;--gr-bahaya:#ffab96;--gr-emas:#ffce91;--gr-sorot:#443225}
+.gr svg{width:18px;height:18px;flex:none}
+.gr .toolbar{color:var(--muted);background:none;gap:9px 20px;padding:7px 0;font-size:14px}
+.gr .toolbar button{padding:6px 14px;border-radius:12px;border:1px solid var(--line)}
+.gr .toolbar :is(a,button):hover,.gr-link:hover,.gr-nav a:hover{color:var(--gr-utama);text-decoration:underline;text-underline-offset:4px}
+.gr-sampul{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;padding:clamp(28px,4vw,55px);display:flex;gap:24px;justify-content:space-between;align-items:center;color:#fff9e8;background:linear-gradient(108deg,#112d42,#08514c 64%,#0d2838);box-shadow:0 18px 42px -35px #081b33}
+.gr-sampul:before,.gr-sampul:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.gr-sampul:before{background:url(/kurikulum/seni/kampus.svg) right 46% / cover;mask-image:linear-gradient(95deg,transparent 17%,#000 75%);opacity:.34}
+.gr-sampul:after{background:radial-gradient(ellipse 27% 110% at 73% 0%,#ffe0a770,transparent);animation:gr-luz 8s ease-in-out infinite alternate}
+.gr-sampul h1{margin:10px 0 12px;font:500 clamp(36px,4.4vw,66px)/1.1 var(--font-serif);letter-spacing:-.04em}
+.gr-sampul span,.gr .gr-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:#ffda99}
+.gr-sampul p{font-size:15px;line-height:1.6;color:#e1f4ef}
+.gr-sampul img{margin-right:6%;filter:drop-shadow(0 14px 16px #071b2980);transform:rotate(-6deg);animation:gr-buku 5s ease-in-out infinite alternate}
+.gr-nav,.gr-aksi,.gr-atas,.gr-kemajuan,.gr-buat{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.gr-nav{justify-content:flex-start;flex-wrap:wrap;gap:0 26px;border-bottom:1px solid var(--line);margin:8px 0 24px}
+.gr-nav a,.gr .gr-link{font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center;padding:10px 0;color:var(--gr-utama)}
+.gr-nav a{color:var(--muted);padding:18px 0}
+.gr-nav a:last-child{margin-left:auto}
+.gr-nav a[aria-current]{color:var(--gr-utama);box-shadow:inset 0 -3px var(--gr-utama)}
+.gr-ruang{display:grid;grid-template-columns:minmax(245px,.44fr) minmax(0,1fr);gap:24px;align-items:start}
+.gr-ruang.gr-editor{grid-template-columns:minmax(0,1fr) minmax(250px,.47fr)}
+.gr-box{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:clamp(20px,2.1vw,32px);box-shadow:0 15px 34px -32px #092a4766;animation:gr-in .32s ease-out;min-width:0;overflow-wrap:anywhere}
+.gr-box+.gr-box{margin-top:18px}
+.gr h2{font:600 clamp(22px,2.1vw,32px)/1.3 var(--font-serif);letter-spacing:-.026em}
+.gr h3{font:700 17px/1.4 var(--font-sans);margin:6px 0 4px}
+.gr .gr-label{color:var(--gr-utama);margin-bottom:16px}
+.gr-box p,.gr-box small{font-size:14px;line-height:1.65;color:var(--muted);white-space:pre-line}
+.gr-box small{display:block;font-size:13px}
+.gr-box p{margin-top:9px}
+.gr-buat,.gr-draf a{border-top:1px solid var(--line);padding-block:17px;color:var(--ink);transition:color .18s}
+.gr-buat svg{color:var(--gr-utama);transition:transform .18s}
+.gr-buat:hover svg{transform:translateX(4px)}
+.gr-buat:hover,.gr-draf a:hover{color:var(--gr-utama)}
+.gr-buat:last-child,.gr-draf a:last-child{padding-bottom:4px}
+.gr-buat small,.gr-draf small{margin-top:5px}
+.gr-draf a{display:grid;gap:3px}
+.gr-draf .gr-atas{margin-bottom:12px}
+.gr-atas{flex-wrap:wrap;gap:7px}
+.gr-atas>b{padding:5px 12px;background:var(--gr-lapis);color:var(--gr-utama);border-radius:8px}
+.gr-cari{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 10px}
+.gr-cari label{flex:1 1 142px;min-width:0}
+.gr-cari label:first-child{flex-grow:2;flex-basis:186px}
+.gr .gr-cari .btn{margin:0;padding:11px 16px}
+.gr label{display:block;font-size:14px;line-height:1.5;font-weight:600}
+.gr .gr-form>label{margin:18px 0}
+.gr label :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;max-width:100%;min-width:0;min-height:46px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 12px;border-radius:10px;margin-top:6px;font:400 16px/1.5 var(--font-sans)}
+.gr label textarea{min-height:108px;resize:vertical}
+.gr :is(input,textarea,select,a,button):focus-visible{outline:3px solid var(--gr-utama);outline-offset:3px}
+.gr-aksi{flex-wrap:wrap;justify-content:flex-start;gap:8px 20px;padding-top:8px}
+.gr .gr-tombol{font-size:14px;font-weight:600;color:var(--gr-utama);background:var(--gr-lapis);padding:11px 16px;border-radius:13px}
+.gr .gr-tombol:hover{box-shadow:inset 0 0 0 1px var(--gr-utama)}
+.gr button:disabled{opacity:.65;cursor:progress}
+.gr .gr-hapus{color:var(--gr-bahaya);display:block;width:100%;text-align:left;border-top:1px solid var(--line);margin-top:18px;padding:14px 0 0;font-weight:600}
+.gr .gr-rekap{font-size:13px;padding:10px 0}
+.gr-kartu{display:flex;align-items:flex-start;border-top:1px solid var(--line);gap:18px;padding:22px 0 12px;break-inside:avoid}
+.gr-ikon,.gr-kosong svg{background:var(--gr-lapis);color:var(--gr-utama);border-radius:14px}
+.gr-ikon{display:grid;min-width:56px;min-height:60px;place-items:center;padding:6px;line-height:1.1}
+.gr-ikon b{font-size:21px}
+.gr-ikon small{color:inherit}
+.gr-ikon svg{width:25px;height:25px}
+.gr-isi{flex:1;min-width:0}
+.gr-isi .gr-catatan{color:var(--ink);font-size:13px}
+.gr-kosong{text-align:center;padding:35px 0 24px;border-top:1px solid var(--line)}
+.gr-kosong svg{margin:0 auto 12px;width:48px;height:48px;padding:11px}
+.gr-komponen{margin:24px 0;padding:18px;border:1px solid var(--gr-garis);min-width:0;border-radius:15px}
+.gr-komponen legend{padding:0 6px;font-weight:700}
+.gr-kemajuan progress{flex:1;min-width:0;height:12px;accent-color:var(--gr-utama)}
+.gr-kemajuan strong{font-size:13px;color:var(--gr-utama)}
+.gr-dua{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:12px}
+.gr .gr-centang{display:flex;align-items:center;gap:10px;padding-block:9px;font-weight:500}
+.gr .gr-centang input{accent-color:var(--gr-utama);width:18px;height:18px;flex:none;margin:0}
+@keyframes gr-in{from{opacity:.35;transform:translateY(6px)}}
+@keyframes gr-luz{to{transform:translateX(13%);opacity:.6}}
+@keyframes gr-buku{to{transform:translateY(-6px) rotate(-3deg)}}
+@media(max-width:850px){
+ .gr-ruang,.gr-ruang.gr-editor{grid-template-columns:minmax(0,1fr);gap:16px}
+ .gr .toolbar{font-size:13px;gap:8px 14px}
+ .gr .toolbar strong{width:100%}
+ .gr-sampul img{width:100px;margin:0}
+ .gr-samping{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .gr-box+.gr-box{margin-top:0}
+}
+@media(max-width:560px){
+ .gr-sampul{border-radius:18px;padding:25px 20px;gap:0}
+ .gr-sampul span{font-size:10px}.gr-sampul p{font-size:13px}
+ .gr-sampul img{display:none}
+ .gr-nav{gap:0 clamp(8px,3vw,15px);margin-bottom:16px}
+ .gr-nav a{font-size:13px;padding:13px 0}
+ .gr-nav svg{display:none}
+ .gr-samping,.gr-dua{grid-template-columns:minmax(0,1fr)}
+ .gr-buat{padding-block:12px}.gr-buat small{font-size:12px}
+ .gr-kartu{gap:9px}.gr-ikon{min-width:43px;min-height:50px}.gr-ikon b{font-size:17px}
+ .gr-aksi{gap:6px 12px}.gr-kartu .gr-link{padding:5px 0;font-size:13px}
+ .gr-cari label:first-child{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.gr-box,.gr-sampul img,.gr-sampul:after{animation:none}.gr *{transition:none!important}}
+@media print{
+ body:has(.gr) :is(header,footer),.gr>*:not(.gr-ruang),.gr-ruang>*:not(.gr-riwayat),.gr-riwayat :is(.gr-cari,.gr-aksi,button){display:none!important}
+ .gr-ruang{display:block}
+ .gr-riwayat{padding:0;background:white;color:black;border:0;box-shadow:none;animation:none}
+ .gr-riwayat:before{content:"MA ICN  /  Ruang guru";display:block;font:600 10pt sans-serif;letter-spacing:.08em;margin-bottom:10px}
+ .gr-riwayat :is(.gr-ikon,h2,h3,.gr-atas){color:black}
+ .gr-riwayat :is(p,small,.gr-catatan){color:#222}
+ .gr-kartu{padding:12px 0}
+}

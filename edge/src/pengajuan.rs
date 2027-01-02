@@ -2,6 +2,16 @@
 use super::*;
 use ajuan::{Ajuan, Kontak};
 
+impl guru::Simpan for Board {
+    const AKUN: &'static str = "SELECT id,json_extract(data,'$.name') AS nama FROM people";
+    fn baca_guru(&self, sql: &str, args: &[String]) -> Result<Vec<Value>> {
+        self.rows(sql, args.iter().cloned().map(Into::into).collect())
+    }
+    fn terbitkan(&self, u: &User, b: ajuan::Baru) -> Result<Value> {
+        self.buat_ajuan(u, json!({"jenis":b.jenis,"isi":b.isi}))
+    }
+}
+
 impl Board {
     fn waktu(&self) -> Result<i64> {
         self.number("SELECT unixepoch() AS n", vec![])

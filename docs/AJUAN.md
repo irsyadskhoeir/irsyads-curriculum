@@ -2,6 +2,8 @@
 
 Alamat: `/kurikulum/ajuan/`. Memakai akun Ruang tim.
 
+Untuk membuat draf dan menelusuri catatan, lihat [Jurnal mengajar dan Buku kerja guru](RUANG_GURU.md).
+
 ## Alur
 
 1. Pilih **Buat ajuan**, isi formulir, lalu **Kirim ajuan**. Sistem memberi nomor, misalnya `AJ-0007`.
@@ -27,6 +29,8 @@ Setiap perubahan tersimpan di riwayat. Tidak seorang pun dapat memutus ajuannya 
 | Perbaikan nilai | SOP 24 | Wakakur |
 | Telaah soal | SOP 23 | Penelaah yang dipilih |
 | Pengesahan perangkat ajar | SOP 02 | Wakakur, lalu Kepala Madrasah |
+| Buku Kerja 3, ringkasan proses dan asesmen | Rujukan SOP 23 | Wakakur (usulan) |
+| Buku Kerja 4, evaluasi diri | Rujukan SOP 43 | Langsung tercatat (usulan) |
 | Permintaan tanda tangan | – | Penanda tangan yang dipilih |
 | Izin membaca buku pustaka | – | Wakakur; admin menetapkan izinnya secara terpisah |
 | Permohonan surat | – | Wakakur, lalu Kepala Madrasah |

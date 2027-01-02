@@ -66,3 +66,15 @@ CREATE TABLE IF NOT EXISTS ttd_log (
   data TEXT NOT NULL CHECK(json_valid(data))
 );
 CREATE INDEX IF NOT EXISTS ttd_timeline ON ttd_log(ttd,id);
+
+-- Draf jurnal dan buku kerja. Hanya penulis yang dapat membaca isinya.
+CREATE TABLE IF NOT EXISTS guru_draf (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pemilik INTEGER NOT NULL,
+  jenis TEXT NOT NULL CHECK(jenis IN ('jurnal','perangkat','hasil-ajar','evaluasi-diri')),
+  isi TEXT NOT NULL CHECK(json_valid(isi)),
+  revisi INTEGER NOT NULL DEFAULT 1,
+  diubah INTEGER NOT NULL DEFAULT(unixepoch())
+);
+CREATE INDEX IF NOT EXISTS draf_penulis ON guru_draf(pemilik,diubah);
+CREATE INDEX IF NOT EXISTS ajuan_jenis_pengaju ON ajuan(json_extract(data,'$.jenis'),json_extract(data,'$.pengaju'),id);

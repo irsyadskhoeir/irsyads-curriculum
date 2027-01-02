@@ -12,6 +12,8 @@ use worker::{
 mod ajuan;
 #[path = "../../shared/cap.rs"]
 mod cap;
+#[path = "../../shared/guru.rs"]
+mod guru;
 #[path = "../../shared/identity.rs"]
 mod identity;
 mod pengajuan;
@@ -27,6 +29,7 @@ mod ttd_rules;
 use identity::User;
 use store::Board;
 
+#[cfg_attr(test, derive(Debug))]
 struct ErrMsg(StatusCode, &'static str);
 type Result<T> = std::result::Result<T, ErrMsg>;
 const FORBID: ErrMsg = ErrMsg(StatusCode::FORBIDDEN, "Diperlukan izin staf Curriculum.");
@@ -381,6 +384,7 @@ impl RuangTim {
                         .map_err(|_| ABSENT)
                         .and_then(|id| db.manage(&user, Some(id), &body)),
                     "api/entries" => db.create(&user, body),
+                    "api/guru" => guru::proses(&db, &user, body),
                     "api/ajuan" => db.buat_ajuan(&user, body),
                     "api/kontak" => db.ubah_kontak(&user, body),
                     "api/pustaka" => db.atur_buku(&user, body),

@@ -379,3 +379,6 @@ async fn perubahan_tugas_mencabut_izin_pribadi_dan_menjaga_riwayat() {
     assert_eq!(akhir["akses"]["buku"]["2"]["akun"], json!([]));
     assert_eq!(akhir["akses"]["revisi"], 4);
 }
+
+#[path = "tests_guru.rs"]
+mod uji_guru;

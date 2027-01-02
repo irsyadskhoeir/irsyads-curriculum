@@ -86,6 +86,10 @@ fn gaya(html: &str, halaman: &Halaman) -> String {
     let khusus = [
         ("kalender", *halaman == Halaman::Kalender),
         ("pustaka", *halaman == Halaman::Pustaka),
+        (
+            "guru",
+            matches!(halaman, Halaman::Jurnal | Halaman::BukuKerja),
+        ),
         ("ttd", matches!(halaman, Halaman::Ttd | Halaman::Cek)),
     ];
     html.split_inclusive('>')
@@ -151,6 +155,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             kepala
         };
         let mut halaman = gaya(&kerangka, h).replace(&judul, &(kepala + pramuat(h)));
+        if matches!(h, Halaman::Jurnal | Halaman::BukuKerja) {
+            halaman = halaman.replacen("</head>", &format!("{NOINDEX}</head>"), 1);
+        }
         if *h == Halaman::Kalender {
             halaman = halaman.replacen(
                 "</head>",
