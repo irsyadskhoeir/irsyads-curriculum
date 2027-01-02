@@ -7,12 +7,23 @@ use crate::{
 };
 use leptos::{ev, prelude::*, task::spawn_local};
 use serde_json::{json, Value};
+use wasm_bindgen::{closure::Closure, JsCast};
+use web_sys::BroadcastChannel;
 mod editor;
 mod riwayat;
 
 const JURNAL: &str = "/kurikulum/jurnal/";
 const BUKU: &str = "/kurikulum/buku-kerja/";
 const HASIL: &str = "/kurikulum/ajuan/?id={id}";
+const KANAL: &str = "ruang-icn-periksa-sesi";
+
+/// Pemberitahuan kosong. Identitas dan token tidak pernah dibagikan antartab.
+pub(crate) fn perubahan_sesi() {
+    if let Ok(kanal) = BroadcastChannel::new(KANAL) {
+        let _ = kanal.post_message(&wasm_bindgen::JsValue::NULL);
+        kanal.close();
+    }
+}
 
 pub(crate) fn tujuan(jenis: &str) -> Option<&'static str> {
     match jenis {
@@ -72,6 +83,18 @@ fn ruang() -> AnyView {
     };
     let fokus = window_event_listener(ev::focus, move |_| cek());
     on_cleanup(move || fokus.remove());
+    // Selalu validasi terhadap server, termasuk saat tab tersembunyi.
+    if let Ok(kanal) = BroadcastChannel::new(KANAL) {
+        let periksa = Closure::<dyn FnMut()>::new(cek);
+        kanal.set_onmessage(Some(periksa.as_ref().unchecked_ref()));
+        let langganan = StoredValue::new_local((kanal, periksa));
+        on_cleanup(move || {
+            langganan.try_with_value(|(kanal, _)| {
+                kanal.set_onmessage(None);
+                kanal.close();
+            });
+        });
+    }
     if let Ok(timer) = set_interval_with_handle(cek, std::time::Duration::from_secs(60)) {
         on_cleanup(move || timer.clear());
     }
@@ -101,7 +124,7 @@ fn ruang() -> AnyView {
     };
     view!{
         <div class="gr">
-            {toolbar()}
+            {move || (!terkunci.get()).then(toolbar)}
             <section class="gr-sampul">
                 <div><span>{ikon("lock")}"Ruang guru · MA ICN"</span>
                     <h1>{judul}</h1>
