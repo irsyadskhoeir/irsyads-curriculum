@@ -332,9 +332,48 @@ pub const JENIS: &[Jenis] = &[
             k("mapel", "Mapel dan kelas", Teks, true),
             k("periode", "Semester dan tahun pelajaran", Teks, true),
             k("tautan", "Tautan dokumen", Tautan, true),
+            k("kelengkapan", "Komponen yang disiapkan", Panjang, false),
             k("catatan", "Keterangan", Panjang, false),
         ],
         kepala: true,
+        ..DASAR
+    },
+    Jenis {
+        kunci: "hasil-ajar",
+        nama: "Buku Kerja 3 · Proses dan asesmen",
+        kelompok: ADMIN,
+        ringkas: "Sampaikan ringkasan pembelajaran dan tindak lanjut tanpa data per murid.",
+        sop: "sop-kur-23",
+        kolom: &[
+            k("mapel", "Mapel dan kelas", Teks, true),
+            k("periode", "Semester dan tahun pelajaran", Teks, true),
+            k("proses", "Pelaksanaan pembelajaran", Panjang, true),
+            k("hasil", "Capaian kelas secara umum", Panjang, true),
+            k(
+                "lanjut",
+                "Susulan, remedial, atau pengayaan",
+                Panjang,
+                false,
+            ),
+            k("tautan", "Tautan laporan terbatas", Tautan, false),
+        ],
+        ..DASAR
+    },
+    Jenis {
+        kunci: "evaluasi-diri",
+        nama: "Buku Kerja 4 · Evaluasi diri",
+        kelompok: ADMIN,
+        ringkas: "Catat refleksi dan rencana perbaikan untuk pembinaan berikutnya.",
+        sop: "sop-kur-43",
+        kolom: &[
+            k("mapel", "Mapel dan kelas", Teks, true),
+            k("periode", "Semester dan tahun pelajaran", Teks, true),
+            k("refleksi", "Evaluasi diri", Panjang, true),
+            k("lanjut", "Rencana tindak lanjut", Panjang, true),
+            k("tenggat", "Target penyelesaian", Tanggal, false),
+            k("tautan", "Tautan portofolio terbatas", Tautan, false),
+        ],
+        catatan: true,
         ..DASAR
     },
     Jenis {
@@ -487,8 +526,16 @@ pub const JENIS: &[Jenis] = &[
         kolom: &[
             k("tanggal", "Tanggal", Tanggal, true),
             k("kelas", "Kelas, mapel, dan jam ke-", Teks, true),
+            k(
+                "sesi",
+                "Jenis pertemuan",
+                Pilih(&["Reguler", "Pengganti"]),
+                false,
+            ),
+            k("tujuan", "Tujuan pembelajaran", Panjang, false),
             k("materi", "Materi dan kegiatan", Panjang, true),
             k("hadir", "Jumlah murid hadir", Angka, false),
+            k("refleksi", "Refleksi pembelajaran", Panjang, false),
             k("lanjut", "Kendala dan tindak lanjut", Panjang, false),
         ],
         catatan: true,
@@ -600,7 +647,13 @@ fn rapikan(s: &str, batas: usize) -> Result<String> {
     Ok(s.into())
 }
 /// Memeriksa isian terhadap kolom jenisnya, lalu mengembalikan akun rekan bila ada.
-fn periksa(db: &impl Lookup, u: &User, j: &Jenis, mentah: &Isian) -> Result<(Isian, Option<i64>)> {
+pub(super) fn periksa(
+    db: &impl Lookup,
+    u: &User,
+    j: &Jenis,
+    mentah: &Isian,
+    lengkap: bool,
+) -> Result<(Isian, Option<i64>)> {
     if mentah
         .keys()
         .any(|x| !j.kolom.iter().any(|c| c.kunci == x.as_str()))
@@ -613,7 +666,7 @@ fn periksa(db: &impl Lookup, u: &User, j: &Jenis, mentah: &Isian) -> Result<(Isi
         let batas = if c.bentuk == Panjang { 2000 } else { 300 };
         let v = rapikan(mentah.get(c.kunci).map_or("", String::as_str), batas)?;
         if v.is_empty() {
-            if c.wajib {
+            if lengkap && c.wajib {
                 return Err(bad("Lengkapi semua isian yang wajib."));
             }
             continue;
@@ -666,7 +719,7 @@ fn awal(j: &Jenis) -> &'static str {
 }
 pub fn buat(db: &impl Lookup, u: &User, b: &Baru, id: i64, waktu: i64) -> Result<Ajuan> {
     let j = jenis(&b.jenis)?;
-    let (isi, rekan) = periksa(db, u, j, &b.isi)?;
+    let (isi, rekan) = periksa(db, u, j, &b.isi, true)?;
     Ok(Ajuan {
         id,
         kode: format!("AJ-{id:04}"),
@@ -759,7 +812,7 @@ pub fn ubah(db: &impl Lookup, u: &User, lama: &Ajuan, b: &Aksi, waktu: i64) -> R
         "komentar" => "Mengomentari",
         "simpan" => {
             let isi = b.isi.as_ref().ok_or(bad("Isian belum tersedia."))?;
-            (a.isi, a.rekan) = periksa(db, u, j, isi)?;
+            (a.isi, a.rekan) = periksa(db, u, j, isi, true)?;
             a.tahap = awal(j).into();
             a.tugas = None;
             // Peran dapat berubah sejak ajuan pertama dikirim.

@@ -85,9 +85,19 @@ fn cocok(nama: &str, kata: &str, q: &str) -> bool {
         .all(|k| judul.contains(k) || kata.contains(k))
 }
 
+fn guru(slug: &str) -> Option<crate::Halaman> {
+    match slug {
+        "jurnal" => Some(crate::Halaman::Jurnal),
+        "buku-kerja" => Some(crate::Halaman::BukuKerja),
+        _ => None,
+    }
+}
+
 fn alamat(slug: &str) -> String {
     if slug == "jadwal.html#tab-matriks" {
         format!("/{slug}")
+    } else if let Some(h) = guru(slug) {
+        h.jalur()
     } else {
         format!("/{slug}.html")
     }
@@ -148,9 +158,13 @@ pub fn direktori() -> impl IntoView {
                         let q=kueri.get().to_lowercase();
                         let kelola=pengelola.get();
                         let grup = BAGIAN.iter().filter_map(|Bagian(judul, isi)|{
+                            let (staf,isi):(Vec<_>,Vec<_>)=isi.iter().copied().partition(|(_,s,_)|guru(s).is_some());
                             let tautan = isi.iter().filter(|(n,s,k)| tampak(s,kelola) && cocok(n,k,&q)).map(|(n,s,_)|view!{
                                 <a href=alamat(s)><span>{*n}{MASUK.contains(s).then(||view!{<small>{ikon("lock")}"Login portal"</small>})}</span>{ikon("right")}</a>
                             }).collect::<Vec<_>>();
+                            let tautan = staf.into_iter().filter(|(n,_,k)|cocok(n,k,&q)).map(|(n,s,_)|view!{
+                                <a href=alamat(s)><span>{n}<small>{ikon("lock")}"Ruang tim"</small></span>{ikon("right")}</a>
+                            }.into_any()).chain(tautan.into_iter().map(IntoAny::into_any)).collect::<Vec<_>>();
                             (!tautan.is_empty()).then(||view!{<div><h3>{*judul}</h3>{tautan}</div>})
                         }).collect::<Vec<_>>();
                         if grup.is_empty(){
@@ -171,6 +185,11 @@ mod tests {
         let mut rute = std::collections::HashSet::new();
         for Bagian(_, isi) in BAGIAN {
             for (_, slug, _) in *isi {
+                if let Some(h) = guru(slug) {
+                    assert_eq!(crate::Halaman::dari(&alamat(slug)), h);
+                    assert!(rute.insert(alamat(slug)));
+                    continue;
+                }
                 let url = alamat(slug);
                 assert!(url.starts_with('/') && !url[1..].contains('/'));
                 assert!(url.contains(".html") && !url.contains('?'));

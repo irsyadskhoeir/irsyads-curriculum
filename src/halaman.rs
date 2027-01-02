@@ -20,6 +20,7 @@ pub(crate) fn tampil(h: &Halaman) -> AnyView {
         Halaman::Pustaka => crate::pustaka::halaman(),
         Halaman::Wakakur => crate::profil::halaman(),
         Halaman::Tim => crate::tim::ruang(),
+        Halaman::Jurnal | Halaman::BukuKerja => crate::guru::halaman(),
         Halaman::Ajuan => crate::ajuan::halaman(),
         Halaman::Ttd => crate::ttd::ruang(),
         Halaman::Cek => crate::ttd::cek(),

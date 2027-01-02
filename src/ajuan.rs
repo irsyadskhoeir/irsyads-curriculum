@@ -58,7 +58,7 @@ fn nama_akun(d: &Value, id: &Value) -> String {
         .map_or_else(|| "Akun tidak tersedia".into(), |o| teks(&o["name"]))
 }
 /// Waktu server ke tanggal dan jam WIB.
-fn waktu(v: &Value) -> String {
+pub(crate) fn waktu(v: &Value) -> String {
     let ms = (v.as_f64().unwrap_or_default() + 25_200.) * 1000.;
     let s = js_sys::Date::new(&ms.into())
         .to_iso_string()
@@ -66,7 +66,7 @@ fn waktu(v: &Value) -> String {
         .unwrap_or_default();
     s.get(..16).unwrap_or_default().replace('T', " ")
 }
-fn tahap(a: &Value) -> impl IntoView {
+pub(crate) fn tahap(a: &Value) -> impl IntoView {
     let t = teks(&a["tahap"]);
     let selesai = matches!(t.as_str(), "Disetujui" | "Tercatat");
     let revisi = matches!(t.as_str(), "Perlu revisi" | "Ditolak" | "Dibatalkan");
@@ -219,8 +219,10 @@ fn pilih_jenis(d: &Value) -> AnyView {
                             .iter()
                             .filter(|j| j["kelompok"] == k)
                             .map(|j| {
+                                let kunci = teks(&j["kunci"]);
+                                let tujuan = crate::guru::tujuan(&kunci).unwrap_or(AJUAN);
                                 view! {
-                                    <a class="panel" href=format!("{AJUAN}?baru={}", teks(&j["kunci"]))>
+                                    <a class="panel" href=format!("{tujuan}?baru={kunci}")>
                                         <strong>{teks(&j["nama"])}</strong>
                                         <p>{teks(&j["ringkas"])}</p>
                                     </a>
@@ -250,7 +252,7 @@ fn opsi_akun(d: &Value, dipilih: &str, kecuali: &Value) -> Vec<AnyView> {
         })
         .collect()
 }
-fn kolom(d: &Value, k: &Value, nilai: String) -> AnyView {
+pub(crate) fn kolom(d: &Value, k: &Value, nilai: String) -> AnyView {
     let nama = teks(&k["kunci"]);
     let wajib = k["wajib"] == true;
     let label = if wajib {
@@ -486,6 +488,7 @@ fn lembar(d: &Value, j: &Value, a: &Value, jejak: &Value) -> AnyView {
         .collect_view();
     view! {
         <a class="balik" href=AJUAN>{ikon("left")}"Ajuan"</a>
+        {crate::guru::kembali(&teks(&a["jenis"]))}
         {kepala(&teks(&a["kode"]), &teks(&j["nama"]), &format!("Diajukan oleh {pengaju}"))}
         <div class="aksi">
             {tahap(a)}

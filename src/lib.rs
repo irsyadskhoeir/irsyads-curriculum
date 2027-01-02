@@ -3,6 +3,7 @@ mod ajuan;
 mod api;
 mod cari;
 pub mod data;
+mod guru;
 mod halaman;
 mod kalender;
 mod layanan;
@@ -28,6 +29,8 @@ pub enum Halaman {
     Sunting,
     Pustaka,
     Tim,
+    Jurnal,
+    BukuKerja,
     Ajuan,
     Ttd,
     Cek,
@@ -54,6 +57,8 @@ impl Halaman {
             ["kalender"] => Self::Kalender,
             ["pustaka"] => Self::Pustaka,
             ["tim"] => Self::Tim,
+            ["jurnal"] => Self::Jurnal,
+            ["buku-kerja"] => Self::BukuKerja,
             ["ajuan"] => Self::Ajuan,
             ["ttd"] => Self::Ttd,
             ["cek"] => Self::Cek,
@@ -73,6 +78,8 @@ impl Halaman {
             Self::Kalender => format!("{DASAR}/kalender/"),
             Self::Pustaka => format!("{DASAR}/pustaka/"),
             Self::Tim => format!("{DASAR}/tim/"),
+            Self::Jurnal => format!("{DASAR}/jurnal/"),
+            Self::BukuKerja => format!("{DASAR}/buku-kerja/"),
             Self::Ajuan => format!("{DASAR}/ajuan/"),
             Self::Ttd => format!("{DASAR}/ttd/"),
             Self::Cek => format!("{DASAR}/cek/"),
@@ -91,6 +98,8 @@ impl Halaman {
             Self::Kalender => "Kalender Akademik · MA Insan Cendekia Nusantara".into(),
             Self::Pustaka => "Pustaka · Irsyads Curriculum".into(),
             Self::Tim => "Ruang tim · Irsyads Curriculum".into(),
+            Self::Jurnal => "Jurnal mengajar · MA ICN".into(),
+            Self::BukuKerja => "Buku kerja guru · MA ICN".into(),
             Self::Ajuan => "Ajuan · Irsyads Curriculum".into(),
             Self::Ttd => "Tanda tangan · Irsyads Curriculum".into(),
             Self::Cek => "Periksa dokumen · Irsyads Curriculum".into(),
@@ -123,6 +132,8 @@ impl Halaman {
             Self::Sop,
             Self::Pustaka,
             Self::Tim,
+            Self::Jurnal,
+            Self::BukuKerja,
             Self::Ajuan,
             Self::Ttd,
             Self::Cek,

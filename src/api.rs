@@ -59,6 +59,9 @@ pub async fn kirim(path: &str, body: Option<Value>, token: &str) -> Result<Value
             .unwrap_or("Permintaan gagal. Periksa isian.")
             .to_owned());
     }
+    if matches!(path, "api/logout" | "api/login" | "api/password") {
+        crate::guru::perubahan_sesi();
+    }
     Ok(v)
 }
 pub fn ambil(path: &str) -> Sinyal {

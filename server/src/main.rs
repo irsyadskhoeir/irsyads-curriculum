@@ -25,6 +25,8 @@ use identity::User;
 #[cfg(test)]
 #[path = "../../shared/cap.rs"]
 mod cap;
+#[path = "../../shared/guru.rs"]
+mod guru;
 #[path = "../../shared/identity.rs"]
 mod identity;
 #[path = "../../shared/rules.rs"]
@@ -227,6 +229,7 @@ fn router(app: App, dir: PathBuf, private: PathBuf) -> Router {
         .route("/api/entries", post(entries::create))
         .route("/api/entries/{id}", post(entries::modify))
         .route("/api/entries/{id}/history", get(entries::history))
+        .route("/api/guru", post(pengajuan::guru))
         .route("/api/ajuan", get(pengajuan::daftar).post(pengajuan::buat))
         .route(
             "/api/ajuan/{id}",
